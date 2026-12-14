@@ -1,3 +1,8 @@
+const configDestacados = {
+  cantidad: 3,         // cuántos destacados se muestran
+  diversificar: true   // true = mejor de cada clase; false = solo por puntaje
+};
+
 /* PROYECTOS
 es = Español
 en = English
@@ -48,26 +53,47 @@ const proyectos = [
     categoria: "animation-2d",
     etiqueta: { es: "Animación 2D", en: "2D Animation" },
 
-    titulo: { es: "Primera parte Countryballs", en: "First Part Countryballs" },
+    titulo: { es: "Parte 1: Countryballs, la vuelta al mundo", en: "Part 1: Countryballs, a trip round the world" },
     fecha: { es: "Trabajado en Agosto 2023", en: "Worked on in August 2023" },
     fechaISO: "2023-08",
+
     programas: { es: ["Tradicional", "Premiere Pro"], en: ["Traditional", "Premiere Pro"] },
     thumbnail: "assets/img/Animaciones/Parte1_Countryballs.png",
-    mediaUrl: "assets/video/Countryballs/Animación - Principio 1 y 8.mp4",
+    mediaUrl: "assets/video/Countryballs/Animation - Principio 1 y 8.mp4",
+    galeriaProceso: [ // opcional (varias fotos del proceso)
+      "assets/img/Animaciones/proceso_mesa_luz_1.jpg",
+      "assets/img/Animaciones/proceso_bocetos_2.jpg"
+    ],
+    videosExtra: [ // opcional (otro u otros videos)
+      "assets/video/Countryballs/prueba_lapiz.mp4"
+    ],
 
     resumen: {
-      es: "Primera parte de la Animación Countryballs",
-      en: "First part of the Countryballs Animation"
+      es: "Realizada mediante animación tradicional sobre papel, exploramos los principios de estirar, encoger y acción secundaria.",
+      en: "Created using traditional animation on paper, we explored the principles of Squash and Stretch, and secondary action."
     },
 
     tipoContenido: "animacion",
     chips: {
-      es: ["Animación", "Storyboard"],
-      en: ["Animation", "Storyboard"]
+      es: ["Animación", "Animación en papel", "Cuadro a cuadro"],
+      en: ["Animation", "Paper animation", "frame a frame"]
     },
     detalles: {
-      es: "Primera parte de la animación Countryballs, donde cuenta la historia de.",
-      en: "First part of the Countryballs animation, developed from a storyboard."
+      es: "<strong>✦ Sinopsis: </strong>\n" +
+          "En algún lugar de Asia Central, se encontraba la pequeña Uzbekistán pasando el rato cuando escuchó un ruido que le sobresaltó y le hizo mirar hacia arriba, solo para ver ¡a la gran Kazajistán cayendo del cielo! y lamentablemente cayendo encima de la pequeña Uzbekistán.\n" +
+          "Kirguistán la encuentra aplastada a Uzbekistán y decide ayudarla al sacar una bomba de aire con el fin de volver a inflarla. Lamentablemente Kirguistán se distrae observando una nave alienígena pasar y termina inflando de más a Uzbekistán hasta que sale volando hacia un destino desconocido.\n\n" +
+          
+          "<strong>✦ Detalles: </strong>\n" +
+          "Realizada como parte de un ejercicio académico para mostrar los 12 principios de la animación, se realizaron 5 videos que representaban cada uno 2 principios de la animación con un límite de 3 segundos por historia. Y dentro de esto se sacaron 3 videos secuencias que contaban una misma historia.\n" +
+          "Creada utilizando la técnica de animación clásica de papel sobre mesa de luz, nació la primera parte de una historia de 3 partes sobre los “countryballs” que representa el principio 1 (estirar y encoger) y el principio 8 (acción secundaria).",
+
+      en: "<strong>✦ Synopsis: </strong>\n" +
+          "Somewhere in Central Asia, little Uzbekistan was hanging out when she heard a noise that startled her and made her look up, only to see big Kazakhstan falling from the sky! and unfortunately landing right on top of little Uzbekistan.\n" +
+          "Kyrgyzstan finds Uzbekistan squashed and decides to help her by pulling out an air pump in order to inflate her back up. Unfortunately, Kyrgyzstan gets distracted watching an alien spaceship pass by and ends up overinflating Uzbekistan until she goes flying off toward an unknown destination.\n\n" +
+          
+          "<strong>✦ Details: </strong>\n" +
+          "Created as part of an academic exercise to showcase the 12 principles of animation, 5 videos were produced, each representing 2 principles of animation with a limit of 3 seconds per story. Out of these, 3 sequence videos were extracted to tell a single story.\n" +
+          "Made using the classic animation technique of paper on a light table, this became the first part of a 3-part story about “countryballs,” representing Principle 1 (squash and stretch) and Principle 8 (secondary action)."
     }
   },
 
@@ -77,26 +103,39 @@ const proyectos = [
     categoria: "animation-2d",
     etiqueta: { es: "Animación 2D", en: "2D Animation" },
 
-    titulo: { es: "Segunda parte Countryballs", en: "Second Part Countryballs" },
+    titulo: { es: "Parte 2: Countryballs, vuelo a Londres", en: "Part 2: Countryballs, flight to London" },
     fecha: { es: "Trabajado en Agosto 2023", en: "Worked on in August 2023" },
     fechaISO: "2023-08",
     programas: { es: ["Tradicional", "Premiere Pro"], en: ["Traditional", "Premiere Pro"] },
     thumbnail: "assets/img/Animaciones/Parte2_Countryballs.png",
-    mediaUrl: "assets/video/Countryballs/Animación - Principio 5 y 12.mp4",
+    mediaUrl: "assets/video/Countryballs/Animation - Principio 5 y 12.mp4",
 
     resumen: {
-      es: "Segunda parte de la Animación Countryballs",
-      en: "Second part of the Countryballs Animation"
+      es: "Realizada mediante animación tradicional sobre papel, exploramos los principios de Acción continuada y superpuesta, y el atractivo",
+      en: "Created using traditional animation on paper, we explored the principles of Follow through & overlapping, and the Appeal"
     },
 
     tipoContenido: "animacion",
     chips: {
-      es: ["Animación", "Storyboard"],
-      en: ["Animation", "Storyboard"]
+      es: ["Animación", "Animación en papel", "Cuadro a cuadro"],
+      en: ["Animation", "Paper animation", "frame a frame"]
     },
     detalles: {
-      es: "Segunda parte de la animación Countryballs, trabajada a partir de un storyboard.",
-      en: "Second part of the Countryballs animation, developed from a storyboard."
+      es: "<strong>✦ Sinopsis:</strong>\n" +
+          "En Europa, Francia camina por el muelle a hablar con Inglaterra, que vino de visita, cuando de repente del cielo cae Uzbekistán aplastando a Francia. Inglaterra, molesto, saca su bastón y se lo lanza a Uzbekistán mientras intentaba huir, al tiempo que todo esto es observado por España, que se retira rápidamente.\n" +
+          "Inglaterra, al ver a Francia aplastada, saca una bomba de aire para ayudarla.\n\n" +
+
+          "<strong>✦ Detalles:</strong>\n" +
+          "Continuación de la secuencia narrativa realizada como ejercicio académico sobre los 12 principios de la animación bajo un límite de 3 segundos para contar la historia.\n" +
+          "Creada utilizando la técnica de animación clásica de papel sobre mesa de luz, esta segunda parte de la historia de 3 partes sobre los “countryballs” representa el principio 5 (acción continuada y superpuesta) y el principio 12 (atractivo).",
+
+      en: "<strong>✦ Synopsis:</strong>\n" +
+          "In Europe, France is walking along the pier to talk to England, who came for a visit, when suddenly Uzbekistan falls from the sky, squashing France. Annoyed, England pulls out his cane and throws it at Uzbekistan as she tries to flee, while all of this is watched by Spain, who quickly slips away.\n" +
+          "Seeing France squashed, England pulls out an air pump to help her.\n\n" +
+
+          "<strong>✦ Details:</strong>\n" +
+          "Continuation of the narrative sequence created as an academic exercise on the 12 principles of animation under a 3-second limit to tell the story.\n" +
+          "Made using the classic animation technique of paper on a light table, this second part of the 3-part “countryballs” story represents Principle 5 (follow-through and overlapping action) and Principle 12 (appeal)."
     }
   },
 
@@ -106,26 +145,39 @@ const proyectos = [
     categoria: "animation-2d",
     etiqueta: { es: "Animación 2D", en: "2D Animation" },
 
-    titulo: { es: "Tercera parte Countryballs", en: "Third Part Countryballs" },
+    titulo: { es: "Parte 3: Countryballs, tierra magica", en: "Part 3: Countryballs, Magicaland" },
     fecha: { es: "Trabajado en Agosto 2023", en: "Worked on in August 2023" },
     fechaISO: "2023-08",
     programas: { es: ["Tradicional", "Premiere Pro"], en: ["Traditional", "Premiere Pro"] },
     thumbnail: "assets/img/Animaciones/Parte3_Countryballs.png",
-    mediaUrl: "assets/video/Countryballs/Animación - Principio 3 y 10.mp4",
+    mediaUrl: "assets/video/Countryballs/Animation - Principio 3 y 10.mp4",
 
     resumen: {
-      es: "Tercera parte de la Animación Countryballs",
-      en: "Third part of the Countryballs Animation"
+      es: "Realizada mediante animación tradicional sobre papel, exploramos los principios de exageración y puesta en escena",
+      en: "Created using traditional animation on paper, we explored the principles of exaggeration and staging"
     },
 
     tipoContenido: "animacion",
     chips: {
-      es: ["Animación", "Storyboard"],
-      en: ["Animation", "Storyboard"]
+      es: ["Animación", "Animación en papel", "Cuadro a cuadro"],
+      en: ["Animation", "Paper animation", "frame a frame"]
     },
     detalles: {
-      es: "Tercera parte de la animación Countryballs, trabajada a partir de un storyboard.",
-      en: "Third part of the Countryballs animation, developed from a storyboard."
+      es: "<strong>✦ Sinopsis:</strong>\n" +
+          "En el norte de Sur América, se encuentra Colombia dándole un regalo a la pequeña Panamá cuando llega Francia y lo aplasta sobre la cabeza de Panamá.\n" +
+          "Situación que molesta mucho a Colombia que crece enojado y ataca a Francia hasta mandarla lejos para consolar a la pequeña Panamá.\n\n" +
+
+          "<strong>✦ Detalles:</strong>\n" +
+          "Continuación de la secuencia narrativa realizada como ejercicio académico sobre los 12 principios de la animación bajo un límite de 3 segundos para contar la historia.\n" +
+          "Creada utilizando la técnica de animación clásica de papel sobre mesa de luz, esta tercera parte de la historia de 3 partes sobre los “countryballs” representa el principio 3 (exageración) y el principio 10 (puesta en escena).",
+
+      en: "<strong>✦ Synopsis:</strong>\n" +
+          "In northern South America, Colombia is seen giving a present to little Panama when France arrives and smashes it right on Panama’s head.\n" +
+          "This situation greatly annoys Colombia, which, growing angry, attacks France until it drives it away to console little Panama.\n\n" +
+
+          "<strong>✦ Details:</strong>\n" +
+          "Continuation of the narrative sequence created as an academic exercise on the 12 principles of animation under a 3-second limit to tell the story.\n" +
+          "Made using the classic animation technique of paper on a light table, this third part of the 3-part “countryballs” story represents Principle 3 (exaggeration) and Principle 10 (staging)."
     }
   },
 
@@ -245,26 +297,29 @@ const proyectos = [
     categoria: "animation-2d",
     etiqueta: { es: "Animación 2D", en: "2D Animation" },
 
-    titulo: { es: "Principios 2 y 4 de la animación", en: "Animation Principles 2 and 4" },
+    titulo: { es: "Gimnasia con stickman ", en: "Exercises with Stickman" },
     fecha: { es: "Trabajado en Agosto 2023", en: "Worked on in August 2023" },
     fechaISO: "2023-08",
     programas: { es: ["Tradicional", "Premiere Pro"], en: ["Traditional", "Premiere Pro"] },
     thumbnail: "assets/img/Animaciones/Principios_2y4.png",
-    mediaUrl: "assets/video/Animación - Principio 2 y 4.mp4",
+    mediaUrl: "assets/video/Animation - Principio 2 y 4.mp4",
 
     resumen: {
-      es: "Animación ejemplo de los principios de la animación",
-      en: "Example animation of the principles of animation"
+      es: "Realizada mediante animación tradicional sobre papel, exploramos los principios de anticipación y pose a pose",
+      en: "Created using traditional animation on paper, we explored the principles of anticipation and pose-to-pose animation"
     },
 
     tipoContenido: "animacion",
     chips: {
-      es: ["Animación"],
-      en: ["Animation"]
+      es: ["Animación", "Animación en papel", "Cuadro a cuadro"],
+      en: ["Animation", "Paper animation", "frame a frame"]
     },
     detalles: {
-      es: "El principio de la animación...",
-      en: "The principle of animation..."
+      es: "Continuación de la secuencia narrativa realizada como ejercicio académico sobre los 12 principios de la animación bajo un límite de 3 segundos para contar la historia.\n" +
+          "Creada utilizando la técnica de animación clásica de papel sobre mesa de luz, como animacion independiente representa el principio 2 (Anticipación) y el principio 4 (Animación pose a pose).",
+
+      en: "Continuation of the narrative sequence created as an academic exercise on the 12 principles of animation under a 3-second limit to tell the story.\n" +
+          "Made using the classic animation technique of paper on a light table, as an independent animation, it represents Principle 2 (anticipation) and Principle 4 (pose to pose)."
     }
   },
 
@@ -374,26 +429,29 @@ const proyectos = [
     categoria: "animation-2d",
     etiqueta: { es: "Animación 2D", en: "2D Animation" },
 
-    titulo: { es: "Principios 6 y 11 de la animación", en: "Animation Principles 6 and 11" },
+    titulo: { es: "Gota de lluvia", en: "Raindrop" },
     fecha: { es: "Trabajado en Agosto 2023", en: "Worked on in August 2023" },
     fechaISO: "2023-08",
     programas: { es: ["Tradicional", "Premiere Pro"], en: ["Traditional", "Premiere Pro"] },
     thumbnail: "assets/img/Animaciones/Principios_6y11.png",
-    mediaUrl: "assets/video/Animación - Principio 6 y 11.mp4",
+    mediaUrl: "assets/video/Animation - Principio 6 y 11.mp4",
 
     resumen: {
-      es: "Animación ejemplo de los principios de la animación",
-      en: "Example animation of the principles of animation"
+      es: "Realizada mediante animación tradicional sobre papel, exploramos los principios de acelerar, desacelerar y dibujo sólido",
+      en: "Created using traditional animation on paper, we explored the principles of Slow in & slow out and solid drawings"
     },
 
     tipoContenido: "animacion",
     chips: {
-      es: ["Animación"],
-      en: ["Animation"]
+      es: ["Animación", "Animación en papel", "Cuadro a cuadro"],
+      en: ["Animation", "Paper animation", "frame a frame"]
     },
     detalles: {
-      es: "El principio de la animación...",
-      en: "The principle of animation..."
+      es: "Continuación de la secuencia narrativa realizada como ejercicio académico sobre los 12 principios de la animación bajo un límite de 3 segundos para contar la historia.\n" +
+          "Creada utilizando la técnica de animación clásica de papel sobre mesa de luz, como animacion independiente representa el principio 6 (acelerar y desacelerar) y el principio 11 (dibujo sólido).",
+
+      en: "Continuation of the narrative sequence created as an academic exercise on the 12 principles of animation under a 3-second limit to tell the story.\n" +
+          "Made using the classic animation technique of paper on a light table, as an independent animation, it represents Principle 6 (Slow in & slow out) and Principle 11 (solid drawings)."
     }
   },
 
@@ -411,8 +469,8 @@ const proyectos = [
     mediaUrl: "assets/video/Blueprint Vs. Modelado.mp4",
 
     resumen: {
-      es: "Animación ejemplo de los principios de la animación",
-      en: "Example animation of the principles of animation"
+      es: "Muestra de muñeco base modelado a mano con su plano técnico",
+      en: "Sample of a hand-modelled base doll with its blueprint "
     },
 
     tipoContenido: "animacion",
@@ -424,32 +482,44 @@ const proyectos = [
       es: "El principio de la animación...",
       en: "The principle of animation..."
     }
-  }
+  },
+  {
+    id: 13,
+    puntaje: 9,
+    categoria: "character-illustration",
+    etiqueta: { es: "Personaje ilustrado", en: "Character Illustration" },
+    
+    titulo: { es: "Ilustración Janus Cat", en: "Illustration Janus Cat" },
+    fecha: { es: "Trabajado en Noviembre 2026", en: "Worked on in November 2026" },
+    fechaISO: "2026-11",
+    programas: {es:["Clip Studio Paint"], en:["Clip Studio Paint"]},
+    thumbnail: "assets/img/Ilustraciones/Janus Cat/Janus cat.jpg",
+    
+    galeria: ["assets/img/Ilustraciones/Janus Cat/Janus cat.jpg", "assets/img/Ilustraciones/Janus Cat/Janus cat_silueta.jpg",
+              "assets/img/Ilustraciones/Janus Cat/Janus cat_Blackwhite.jpg", "assets/img/Ilustraciones/Janus Cat/Janus cat_lineart.jpg"],
+    resumen: {
+      es: "Ilustración digital de un gato de dos cabezas, explorando nuevos estilos y modelos",
+      en: "Digital illustration of a two-headed cat, exploring new styles and designs"
+    },
+    tipoContenido: "galeria",
+    chips: {
+      es: ["Ilustración", "Animales"],
+      en: ["Illustration", "Animals"]
+    },
+    detalles: {
+      es: "Esta ilustración nació a partir de un pedido bonus dejado en los comentarios de Tumblr, donde un usuario pidió ver cómo se vería"+
+      "un gato de dos cabezas (Janus Cat) dibujado en mi estilo.\n\n" +
+      "Funciono como medio para explorar distintas elecciones  del diseño y modelo de lo tipico donde se termino desarrollando diferentes"+
+      "acabados como lo seria la version blanco y negro, siluetas en colore y colores solidos con lineart.",
+
+      en: "This illustration came about as a result of a bonus request left in the comments on Tumblr, where a user asked to see what a two"+
+      "headed cat (Janus Cat) would look like drawn in my style.\n\n" +
+      "It served as a way to explore different design and stylistic choices within the typical framework, which led to the development of"+
+      "various finishes, such as the black-and-white version, coloured silhouettes and solid colours with line art."
+    }
+  },
 ];
 
-/* =====================================================================
-   SISTEMA DE DESTACADOS (simple)
-
-   1) Cada proyecto tiene un "puntaje" del 1 al 10. Tú decides qué tan bueno
-      te parece: 10 = lo mejor que has hecho, 1 = el que menos quieres mostrar.
-
-   2) TOP 3 GENERAL: se toma el mejor proyecto de cada "clase"
-      (la PRIMERA categoría de "categoria") y se muestran los 3 con
-      mayor puntaje. Así los destacados cubren distintas áreas.
-      Si dos empatan, gana el más reciente.
-
-   3) POR ÁREA (botón del embudo): los 3 con mayor puntaje de esa categoría.
-
-   4) fijarDestacado: true en un proyecto lo fuerza dentro del Top 3 general.
-
-   5) Para ver el ranking: abre la consola del navegador (F12) y escribe
-      verRankingDestacados()
-   ===================================================================== */
-
-const configDestacados = {
-  cantidad: 3,         // cuántos destacados se muestran
-  diversificar: true   // true = mejor de cada clase; false = solo por puntaje
-};
 
 
 
@@ -483,29 +553,6 @@ Ideas de proyectos anteriores (guardadas como referencia; ya no se usan):
     }
   },
 
-  {
-    id: 5,
-    destacadoGeneral: false,
-    categoria: "character-illustration",
-    etiqueta: { es: "Character Illustration", en: "Character Illustration" },
-    titulo: { es: "Ilustración de Personaje a Color", en: "Full Color Character Illustration" },
-    fecha: { es: "Trabajado en Julio 2026", en: "Worked on in July 2026" },
-    thumbnail: "assets/img/char-illus-1.webp",
-    galeria: ["assets/img/char-illus-1.webp", "assets/img/char-illus-2.webp"],
-    resumen: {
-      es: "Ilustraciones narrativas enfocadas en iluminación, pose, expresión y acabado.",
-      en: "Narrative illustrations focused on lighting, pose, expression, and finish."
-    },
-    tipoContenido: "galeria",
-    chips: {
-      es: ["Character Illustration", "Iluminación", "Arte e ilustración", "Composición"],
-      en: ["Character Illustration", "Lighting", "Art & Illustration", "Composition"]
-    },
-    detalles: {
-      es: "Ilustración final de personaje cuidando atmósfera, color, pose dinámica y expresividad.",
-      en: "Finished character artwork emphasizing mood, color, dynamic posing, and expressiveness."
-    }
-  },
   {
     id: 6,
     destacadoGeneral: false,
