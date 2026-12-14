@@ -479,8 +479,8 @@ const proyectos = [
       en: ["Animation"]
     },
     detalles: {
-      es: "El principio de la animación...",
-      en: "The principle of animation..."
+      es: "En proceso...",
+      en: "In process..."
     }
   },
   {
