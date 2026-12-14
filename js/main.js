@@ -24,9 +24,7 @@ const senderNameInput = document.getElementById('sender-name');
 const messageSubjectInput = document.getElementById('message-subject');
 const preferredChannelSelect = document.getElementById('preferred-channel');
 const senderContactInput = document.getElementById('sender-contact');
-const paymentPreferenceSelect = document.getElementById('payment-preference');
 const messageBodyInput = document.getElementById('message-body');
-const copyMessageBtn = document.getElementById('copy-message-btn');
 const acceptTermsInput = document.getElementById('accept-terms-checkbox');
 const formFeedback = document.getElementById('form-feedback');
 
@@ -161,65 +159,27 @@ function applyStaticTranslations() {
   }
 }
 
-// Pantalla de bienvenida
-(function initWelcomeCurtain() {
-  const reducirMovimiento = window.matchMedia &&
-    window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  if (reducirMovimiento) return;
-
-  // Detecta si estamos en la página de inicio (index.html o raíz)
-  const path = window.location.pathname.toLowerCase();
-  const esInicio = path === '/' || path.endsWith('/index.html') || path.endsWith('index.html');
-  if (!esInicio) return;
-
-  const STORAGE_KEY = 'patataKaliWelcomeSeen';
-  if (sessionStorage.getItem(STORAGE_KEY)) return;
-  sessionStorage.setItem(STORAGE_KEY, '1');
-
-  const overlay = document.createElement('div');
-  overlay.id = 'welcome-curtain';
-  overlay.className = 'welcome-curtain';
-  overlay.setAttribute('aria-hidden', 'false');
-
-  overlay.innerHTML = `
-    <div class="welcome-spark s1">✦</div>
-    <div class="welcome-spark s2">✦</div>
-    <div class="welcome-spark s3">✦</div>
-    <div class="welcome-curtain-inner">
-      <span class="welcome-badge">@Karidream075</span>
-      <h2 class="welcome-title">Patata <span>Kali</span></h2>
-      <div class="welcome-bar-track" aria-label="Welcome progress">
-        <!-- Futuro espacio para personaje chibi caminando sobre la barra -->
-        <div class="welcome-chibi-slot" id="welcome-chibi-slot" aria-hidden="true"></div>
-        <div class="welcome-bar-fill"></div>
-      </div>
-    </div>
-  `;
-
-  document.documentElement.classList.add('welcome-locked');
-  document.body.appendChild(overlay);
-
-  let cerrado = false;
-  function cerrarBienvenida() {
-    if (cerrado) return;
-    cerrado = true;
-    overlay.classList.add('is-leaving');
-    document.documentElement.classList.remove('welcome-locked');
-    setTimeout(() => {
-      overlay.remove();
-    }, 750);
-  }
-
-  // Duración más pausada para apreciar la bienvenida antes de abrir
-  setTimeout(cerrarBienvenida, 2800);
-})();
-
-// Forzar inicio arriba de la página al cargar
+// Al cargar: va a la sección del enlace (#demo-reel, #portfolio...) o, si no hay, al inicio de la página
 if ('scrollRestoration' in history) {
   history.scrollRestoration = 'manual';
 }
-window.addEventListener('load', () => {
+function irAlDestinoDelEnlace() {
+  if (location.hash) {
+    let destino = null;
+    try {
+      destino = document.querySelector(location.hash);
+    } catch (err) {
+      destino = null;
+    }
+    if (destino) {
+      destino.scrollIntoView();
+      return;
+    }
+  }
   window.scrollTo(0, 0);
+}
+window.addEventListener('load', () => {
+  setTimeout(irAlDestinoDelEnlace, 0);
 });
 
 // Menú móvil
@@ -261,45 +221,22 @@ function showFormFeedback(msg) {
   formFeedback.classList.remove('hidden');
 }
 
-function buildFormattedMessage() {
-  const name = senderNameInput ? senderNameInput.value.trim() : '';
-  const subject = messageSubjectInput ? messageSubjectInput.value.trim() : '';
-  const channel = preferredChannelSelect ? preferredChannelSelect.value : '';
-  const contactDetail = senderContactInput ? senderContactInput.value.trim() : '';
-  const paymentPref = paymentPreferenceSelect ? paymentPreferenceSelect.value : '';
-  const body = messageBodyInput ? messageBodyInput.value.trim() : '';
-
-  const text = [
-    `${t('msg_to')}: patata Kali (@Karidream075)`,
-    `${t('msg_name')}: ${name}`,
-    `${t('msg_subject')}: ${subject}`,
-    `${t('msg_channel')}: ${channel}`,
-    `${t('msg_contact')}: ${contactDetail}`,
-    `${t('msg_payment')}: ${paymentPref}`,
-    ``,
-    `${t('msg_body')}:`,
-    body
-  ].join('\n');
-
-  return { name, subject, channel, contactDetail, paymentPref, body, text };
+function getFormData() {
+  return {
+    name: senderNameInput ? senderNameInput.value.trim() : '',
+    subject: messageSubjectInput ? messageSubjectInput.value.trim() : '',
+    channel: preferredChannelSelect ? preferredChannelSelect.value : '',
+    contactDetail: senderContactInput ? senderContactInput.value.trim() : '',
+    body: messageBodyInput ? messageBodyInput.value.trim() : ''
+  };
 }
 
-if (copyMessageBtn) {
-  copyMessageBtn.addEventListener('click', async () => {
-    const data = buildFormattedMessage();
-    try {
-      await navigator.clipboard.writeText(data.text);
-      showFormFeedback(t('msg_copied'));
-    } catch {
-      showFormFeedback(data.text);
-    }
-  });
-}
+const ENDPOINT_ENVIO = 'https://formsubmit.co/ajax/karidash2002@gmail.com';
 
 if (contactForm) {
   contactForm.addEventListener('submit', async (e) => {
     e.preventDefault();
-    const data = buildFormattedMessage();
+    const data = getFormData();
 
     if (!data.name || !data.subject || !data.channel || !data.contactDetail || !data.body) {
       showFormFeedback(t('msg_missing_fields'));
@@ -312,51 +249,42 @@ if (contactForm) {
       return;
     }
 
-    const cfg = typeof configuracionContacto !== 'undefined' ? configuracionContacto : {};
-
-    if (cfg.endpointEnvio) {
-      const submitBtn = contactForm.querySelector('button[type="submit"]');
-      if (submitBtn) submitBtn.disabled = true;
-      try {
-        const res = await fetch(cfg.endpointEnvio, {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
-          body: JSON.stringify({
-            name: data.name,
-            subject: data.subject,
-            preferred_channel: data.channel,
-            contact: data.contactDetail,
-            payment_method: data.paymentPref,
-            message: data.body,
-            terms_accepted: 'yes',
-            language: currentLang,
-            _subject: `Nuevo mensaje del portafolio: ${data.subject}`,
-            _template: 'table',
-            _captcha: 'false'
-          })
-        });
-        const result = await res.json().catch(() => ({}));
-        const rechazado = result.success === false || result.success === 'false';
-        if (res.ok && !rechazado) {
-          showFormFeedback(t('msg_endpoint_sent'));
-          contactForm.reset();
-        } else {
-          showFormFeedback(t('msg_endpoint_error'));
-        }
-      } catch {
-        showFormFeedback(t('msg_endpoint_error'));
-      } finally {
-        if (submitBtn) submitBtn.disabled = false;
-      }
-      return;
-    }
+    const submitBtn = contactForm.querySelector('button[type="submit"]');
+    if (submitBtn) submitBtn.disabled = true;
+    showFormFeedback(t('msg_sending'));
 
     try {
-      await navigator.clipboard.writeText(data.text);
-    } catch {
-      // Si el navegador bloquea el portapapeles, el texto igual se muestra abajo
+      const res = await fetch(ENDPOINT_ENVIO, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+        body: JSON.stringify({
+          name: data.name,
+          subject: data.subject,
+          preferred_channel: data.channel,
+          contact: data.contactDetail,
+          message: data.body,
+          terms_accepted: 'yes',
+          language: currentLang,
+          _subject: `Nuevo mensaje del portafolio: ${data.subject}`,
+          _template: 'table',
+          _captcha: 'false'
+        })
+      });
+      const result = await res.json().catch(() => ({}));
+      const rechazado = result.success === false || result.success === 'false';
+      if (res.ok && !rechazado) {
+        contactForm.reset();
+        showFormFeedback(t('msg_endpoint_sent'));
+      } else {
+        console.warn('No se pudo enviar el formulario:', result.message || res.status);
+        showFormFeedback(t('msg_endpoint_error'));
+      }
+    } catch (err) {
+      console.warn('No se pudo enviar el formulario:', err);
+      showFormFeedback(t('msg_endpoint_error'));
+    } finally {
+      if (submitBtn) submitBtn.disabled = false;
     }
-    showFormFeedback(t('msg_ready_copy') + data.text);
   });
 }
 
@@ -1088,12 +1016,6 @@ allFilterBtns.forEach(btn => {
       });
     });
   }
-
-  window.addEventListener('load', () => {
-    if (!location.hash) return;
-    const destino = document.querySelector(location.hash);
-    if (destino) setTimeout(() => destino.scrollIntoView(), 0);
-  });
 })();
 
 //Animación de aparición al bajar

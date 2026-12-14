@@ -1,8 +1,3 @@
-// CONFIGURACIÓN DE CONTACTO
-const configuracionContacto = {
-  endpointEnvio: "https://formsubmit.co/ajax/karidash2002@gmail.com"
-};
-
 // REDES SOCIALES
 const perfilesProfesionales = [
   { nombre: "Sketchfab", desc: { es: "Modelos 3D interactivos", en: "Interactive 3D models" }, url: "https://sketchfab.com/Karidream075", excluirEn: ["contacto"] },
