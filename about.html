@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title data-i18n="title_about">Sobre mi uwu| patata Kali (@Karidream075)</title>
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+
+  <!-- Menú de navegación -->
+  <header class="navbar">
+    <a href="index.html" class="logo">Patata <span>Kali</span> <small class="logo-handle">@Karidream075</small></a>
+
+    <nav id="nav-menu">
+      <a href="about.html" data-i18n="nav_about">Sobre mí</a>
+      <a href="index.html#demo-reel" data-i18n="nav_reel">Demo Reel</a>
+      <a href="index.html#portfolio" data-i18n="nav_featured">Destacados</a>
+      <a href="proyectos.html" data-i18n="nav_projects">Proyectos</a>
+      <a href="comisiones.html" data-i18n="nav_commissions">Comisiones</a>
+      <a href="contacto.html" data-i18n="nav_contact">Contacto</a>
+      <a href="cv.html" data-i18n="nav_cv">CV</a>
+      <button type="button" class="lang-btn_Traducido" id="lang-toggle" aria-label="Cambiar idioma" data-i18n-aria="aria_lang">EN</button>
+    </nav>
+
+    <button type="button" class="menu-toggle" id="menu-toggle" aria-label="Abrir menú" data-i18n-aria="aria_menu" aria-expanded="false">☰</button>
+  </header>
+
+  <!-- Presentacion -->
+  <main class="section-container">
+    <div class="about-card">
+      <div class="about-info">
+        <h1 class="display-title" data-i18n="about_title">Introducción ✦</h1>
+        <p class="intro-text" data-i18n="about_p1">
+          ¡Hallo! Soy Patata Kali, artista y diseñadora multimedia apasionada por la creación de contenido visual,
+          creación de personajes, mundos, la construcción de historias y el desarrollo de videojuegos, áreas en
+          las que combino mi visión artística con mis conocimientos técnicos.
+        </p>
+        <p class="intro-text" data-i18n="about_p2">
+          Estoy en constante búsqueda de nuevos retos y oportunidades para seguir creciendo profesionalmente y
+          aportar mis habilidades a proyectos ilustrados, animación, videojuegos y producción multimedia.
+        </p>
+
+        <h2 class="sub-title" data-i18n="about_areas">Áreas de Especialización</h2>
+        <ul class="exp-list">
+          <li>
+            <strong data-i18n="area1_title">✦ Diseño de personajes e ilustración</strong>
+            <span data-i18n="area1_desc">Identidad visual, diseño de personajes originales,
+              paleta de colores, expresiones, escenarios e
+              ilustraciones con estilo adaptable.
+            </span>
+          </li>
+          <li>
+            <strong data-i18n="area2_title">✦ Animación y producción audiovisual</strong>
+            <span data-i18n="area2_desc">Creación de animaciones 2D y 3D, animación de personajes,
+              expresión corporal y sincronización labial.
+            </span>
+          </li>
+          <li>
+            <strong data-i18n="area3_title">✦ Narrativa y diseño de historias</strong>
+            <span data-i18n="area3_desc">
+              Construcción de mundos, desarrollo de trasfondos y
+              personalidades de personajes, creación de historias,
+              guiones y storyboards para proyectos.
+            </span>
+          </li>
+          <li>
+            <strong data-i18n="area4_title">✦ Desarrollo de videojuegos y multimedia</strong>
+            <span data-i18n="area4_desc">
+              Diseño de mecánicas de juego, creación de assets 2D y 3D,
+              integración de elementos visuales, modelado 3D y creación
+              de experiencias interactivas.
+            </span>
+          </li>
+        </ul>
+
+        <div class="about-page-actions">
+          <a href="cv.html" class="btn-primary" data-i18n="about_btn_cv">Ver hoja de vida</a>
+          <a href="proyectos.html" class="btn-secondary" data-i18n="about_btn_projects">Ver todos los proyectos</a>
+          <a href="comisiones.html" class="btn-secondary" data-i18n="about_btn_comm">Comisiones y precios</a>
+        </div>
+      </div>
+
+      <!-- PNG de su mua -->
+      <div class="about-character">
+        <img src="assets/img/tu-personaje.png" alt="Ilustración de personaje de patata Kali" data-i18n-alt="about_img_alt" onerror="this.style.display='none'">
+      </div>
+    </div>
+
+
+    <!-- Habilidades tecnicas y blandas -->
+    <section id="skills-layout" class="skills-hub">
+      <div class="skills-split-layout">
+        <div class="tech-panel">
+          <h3 class="panel-title" data-i18n="tech_title">Habilidades Técnicas</h3>
+          <div class="tech-grid" id="tech-grid"></div>
+        </div>
+
+        <aside class="soft-panel">
+          <h3 class="panel-title" data-i18n="soft_title">Habilidades Blandas</h3>
+          <ul class="soft-detailed-list" id="soft-skills-list"></ul>
+        </aside>
+      </div>
+    </section>
+  </main>
+
+  <script src="js/traducciones.js"></script>
+  <script src="js/data.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>

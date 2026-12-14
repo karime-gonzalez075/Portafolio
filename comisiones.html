@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title data-i18n="title_commissions">Comisiones & Precios | patata Kali (@Karidream075)</title>
+  <link rel="stylesheet" href="css/styles.css">
+  <link rel="stylesheet" href="css/modal.css">
+</head>
+<body>
+
+  <!-- Menú de navegación -->
+  <header class="navbar">
+    <a href="index.html" class="logo">Patata <span>Kali</span> <small class="logo-handle">@Karidream075</small></a>
+
+    <nav id="nav-menu">
+      <a href="about.html" data-i18n="nav_about">Sobre mí</a>
+      <a href="index.html#demo-reel" data-i18n="nav_reel">Demo Reel</a>
+      <a href="index.html#portfolio" data-i18n="nav_featured">Destacados</a>
+      <a href="proyectos.html" data-i18n="nav_projects">Proyectos</a>
+      <a href="comisiones.html" class="active-link" data-i18n="nav_commissions">Comisiones</a>
+      <a href="contacto.html" data-i18n="nav_contact">Contacto</a>
+      <a href="cv.html" data-i18n="nav_cv">CV</a>
+      <button type="button" class="lang-btn_Traducido" id="lang-toggle" aria-label="Cambiar idioma" data-i18n-aria="aria_lang">EN</button>
+    </nav>
+
+    <button type="button" class="menu-toggle" id="menu-toggle" aria-label="Abrir menú" data-i18n-aria="aria_menu" aria-expanded="false">☰</button>
+  </header>
+
+  <main class="section-container">
+    <div class="comm-header-box">
+      <h1 class="comm-title" data-i18n="comm_title">✦ Comisiones y Tabla de Precios ✦</h1>
+    </div>
+
+    <!-- Carrusel -->
+    <section class="comm-carousel-section" aria-label="Ejemplos de comisiones y precios" data-i18n-aria="aria_carousel_section">
+      <div class="carousel-stage">
+
+        <button type="button" class="carousel-btn carousel-btn-prev" id="comm-carousel-prev" aria-label="Ejemplo anterior" data-i18n-aria="aria_carousel_prev">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16 4 6 12l10 8z"/></svg>
+        </button>
+
+        <div class="carousel-viewport">
+          <div class="carousel-track" id="comm-carousel-track"></div>
+        </div>
+
+        <button type="button" class="carousel-btn carousel-btn-next" id="comm-carousel-next" aria-label="Siguiente ejemplo" data-i18n-aria="aria_carousel_next">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m8 4 10 8-10 8z"/></svg>
+        </button>
+
+        <div class="carousel-dots" id="comm-carousel-dots"></div>
+
+      </div>
+    </section>
+
+    <!-- Tabla de precios -->
+    <section class="pricing-wrapper" style="margin-top: 2rem;">
+      <h2 class="panel-title" data-i18n="price_table_title">Tabla de Precios</h2>
+      <div class="table-responsive">
+        <table class="price-table">
+          <thead>
+            <tr>
+              <th data-i18n="th_service">Tipo de Comisión</th>
+              <th data-i18n="th_includes">Incluye</th>
+              <th data-i18n="th_time">Tiempo Estimado</th>
+              <th data-i18n="th_price">Tarifa Base</th>
+            </tr>
+          </thead>
+          <tbody id="pricing-table-body"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Métodos de pago (money money money) -->
+    <section class="pricing-wrapper" style="margin-top: 2rem;">
+      <h2 class="panel-title" data-i18n="payment_title">Métodos de Pago</h2>
+      <div class="payment-methods-grid" id="payment-methods-grid"></div>
+    </section>
+
+
+    <!-- Condiciones y toda esa wea final -->
+    <section class="commissions-grid" style="margin-top: 2.2rem;">
+      <div class="comm-card">
+        <h3 data-i18n="proc_title">Proceso de Trabajo</h3>
+        <ul>
+          <li data-i18n="proc_step1">Revisión de referencias</li>
+          <li data-i18n="proc_step2">Boceto y ajustes</li>
+          <li data-i18n="proc_step3">Render final</li>
+          <li data-i18n="proc_step4">Entrega de archivos</li>
+        </ul>
+        <span class="meta-note" data-i18n="proc_note">Cambios mayores se solicitan en etapa de boceto</span>
+      </div>
+
+      <!-- Solicitar comisión -->
+      <div class="comm-card">
+        <h3 data-i18n="order_title">¿Listo para pedir tu comisión?</h3>
+        <p data-i18n="order_desc">
+          Escríbeme desde la página de contacto con el asunto <strong>"Comisión de Arte"</strong> y cuéntame tu idea. Te responderé con detalles, presupuesto y tiempos estimados.
+        </p>
+        <a href="contacto.html?asunto=Comisi%C3%B3n%20de%20Arte" class="btn-primary btn-small" data-i18n="btn_request_comm" data-i18n-asunto="subject_art_commission">
+          Solicitar Comisión
+        </a>
+      </div>
+
+      <!-- Términos y condiciones -->
+      <div class="comm-card">
+        <h3 data-i18n="terms_heading">Términos y Condiciones</h3>
+        <p data-i18n="terms_summary">
+          Revisa límites de encargo, pagos, revisiones, licencias de uso y políticas antes de realizar tu pedido.
+        </p>
+        <span class="meta-note" data-i18n="terms_note">Anticipo del 50% al iniciar el encargo</span>
+        <button type="button" class="btn-primary" data-open-terms data-i18n="btn_view_terms">
+          Ver Términos y Condiciones
+        </button>
+      </div>
+    </section>
+  </main>
+
+  <script src="js/traducciones.js"></script>
+  <script src="js/data.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>

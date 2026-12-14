@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title data-i18n="title_cv">CV | Estudios, Experiencia y Diplomados</title>
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+
+  <!-- Menú de navegación -->
+  <header class="navbar">
+    <a href="index.html" class="logo">Patata <span>Kali</span> <small class="logo-handle">@Karidream075</small></a>
+
+    <nav id="nav-menu">
+      <a href="about.html" data-i18n="nav_about">Sobre mí</a>
+      <a href="index.html#demo-reel" data-i18n="nav_reel">Demo Reel</a>
+      <a href="index.html#portfolio" data-i18n="nav_featured">Destacados</a>
+      <a href="proyectos.html" data-i18n="nav_projects">Proyectos</a>
+      <a href="comisiones.html" data-i18n="nav_commissions">Comisiones</a>
+      <a href="contacto.html" data-i18n="nav_contact">Contacto</a>
+      <a href="cv.html" data-i18n="nav_cv">CV</a>
+      <button type="button" class="lang-btn_Traducido" id="lang-toggle" aria-label="Cambiar idioma" data-i18n-aria="aria_lang">EN</button>
+    </nav>
+
+    <button type="button" class="menu-toggle" id="menu-toggle" aria-label="Abrir menú" data-i18n-aria="aria_menu" aria-expanded="false">☰</button>
+  </header>
+
+  <main class="section-container cv-page">
+    <header class="cv-hero-card">
+      <!-- Columna izquierda: Png de su mua -->
+       <div class="cv-hero-sidebar">
+        <div class="cv-hero-photo-ring">
+          <img src="assets/img/Perfil_ilustrado.jpg" alt="Luz Karime Bonilla González">
+        </div>
+      </div>
+      
+      <!-- Columna derecha: resumen -->
+        <div class="cv-hero-main">
+          <div class="cv-hero-title-group">
+            <h1 class="cv-hero-name">
+              <span class="cv-hero-name-first">Luz Karime</span>
+              <span class="cv-hero-name-last">Bonilla González</span>
+            </h1>
+            <p class="cv-hero-role" data-i18n="cv_role">Técnico en diseño e integración multimedia</p>
+          </div>
+
+          <hr class="cv-hero-divider">
+
+          <div class="cv-hero-bio">
+            <p data-i18n="cv_bio1">
+              Estudiante de decimo semestre de ingeniería en multimedia, de la Universidad Militar
+              Nueva Granada. Me caracterizo por mi creatividad, atención
+              al detalle, adaptabilidad y aprendizaje continuo. Disfruto dar vida a personajes, mundos
+              y narrativas, explorando la conexión entre el diseño visual y la interactividad. 
+            </p>
+            <p data-i18n="cv_bio2">
+              También cuento con experiencia realizando comisiones y proyectos independientes,
+              lo que me ha permitido desarrollar habilidades de comunicación, organización y adaptación
+              a diferentes estilos y necesidades creativas.
+            </p>
+          </div>
+
+          <div class="cv-actions">
+            <button type="button" id="print-cv-btn" class="btn-primary" data-i18n="btn_save_pdf">Guardar PDF</button>
+            <a href="contacto.html" class="btn-secondary" data-i18n="btn_contact">Contactar</a>
+          </div>
+        </div>
+      </header>
+      
+      <div class="cv-sections-stack">
+        
+      <!-- Estudios -->
+      <section class="cv-block">
+        <h2 class="panel-title" data-i18n="cv_studies_title">Estudios</h2>
+        <div class="cv-timeline" id="cv-studies-list"></div>
+      </section>
+
+      <!-- Experiencia -->
+      <section class="cv-block">
+        <h2 class="panel-title" data-i18n="cv_experience_title">Experiencia</h2>
+        <div class="cv-timeline" id="cv-experience-list"></div>
+      </section>
+
+      <!-- Diplomados -->
+      <section class="cv-block">
+        <h2 class="panel-title" data-i18n="cv_diplomas_title">Diplomados</h2>
+        <div class="cv-timeline" id="cv-diplomas-list"></div>
+      </section>
+    </div>
+  </main>
+
+  <script src="js/traducciones.js"></script>
+  <script src="js/data.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>

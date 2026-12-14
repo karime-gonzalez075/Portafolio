@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title data-i18n="title_projects">Compilado de Proyectos | Patata Kali</title>
+  <link rel="stylesheet" href="css/styles.css" />
+  <link rel="stylesheet" href="css/modal.css" />
+</head>
+<body>
+
+  <!-- Menú de navegación -->
+  <header class="navbar">
+    <a href="index.html" class="logo">Patata <span>Kali</span> <small class="logo-handle">@Karidream075</small></a>
+
+    <nav id="nav-menu">
+      <a href="about.html" data-i18n="nav_about">Sobre mí</a>
+      <a href="index.html#demo-reel" data-i18n="nav_reel">Demo Reel</a>
+      <a href="index.html#portfolio" data-i18n="nav_featured">Destacados</a>
+      <a href="proyectos.html" class="active-link" data-i18n="nav_projects">Proyectos</a>
+      <a href="comisiones.html" data-i18n="nav_commissions">Comisiones</a>
+      <a href="contacto.html" data-i18n="nav_contact">Contacto</a>
+      <a href="cv.html" data-i18n="nav_cv">CV</a>
+      <button type="button" class="lang-btn_Traducido" id="lang-toggle" aria-label="Cambiar idioma" data-i18n-aria="aria_lang">EN</button>
+    </nav>
+
+    <button type="button" class="menu-toggle" id="menu-toggle" aria-label="Abrir menú" data-i18n-aria="aria_menu" aria-expanded="false">☰</button>
+  </header>
+
+  <main class="section-container projects-page">
+    <div class="projects-card">
+      <div class="projects-header">
+        <h1 class="projects-title" data-i18n="nav_projects">Proyectos</h1>
+        <!-- Contador de proyectos-->
+        <span class="projects-counter" id="all-projects-counter">0 proyectos</span>
+      </div>
+
+      <!-- Filtros por categoria-->
+      <div class="projects-toolbar">
+        <button type="button" id="advanced-filter-toggle" class="btn-secondary advanced-filter-btn"
+                aria-expanded="false" aria-controls="advanced-filter-panel" aria-label="Filtrar proyectos" title="Filtrar proyectos" data-i18n-aria="af_title" data-i18n-title="af_title">
+          <svg class="filter-icon" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor"
+               stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <polygon points="22 3 2 3 10 12.46 10 19 14 21 14 12.46 22 3"/>
+          </svg>
+          <span class="advanced-filter-count hidden" id="active-advanced-count">0</span>
+        </button>
+
+        <!-- Categorías -->
+        <div class="projects-categories" id="all-filter-container">
+          <button type="button" class="filter-btn active" data-filter="all" data-i18n="f_all">Todos</button>
+          <button type="button" class="filter-btn" data-filter="character-design" data-i18n="f_char_design">Diseño de Personajes</button>
+          <button type="button" class="filter-btn" data-filter="character-illustration" data-i18n="f_illustration">Ilustración</button>
+          <button type="button" class="filter-btn" data-filter="3d-model" data-i18n="f_3d_models">Modelos 3D</button>
+          <button type="button" class="filter-btn" data-filter="games" data-i18n="f_games">Videojuegos</button>
+          <button type="button" class="filter-btn" data-filter="animation-2d" data-i18n="f_anim2d">Animación 2D</button>
+          <button type="button" class="filter-btn" data-filter="animation-3d" data-i18n="f_anim3d">Animación 3D</button>
+        </div>
+
+        <!-- Panel del filtro de a otra wea -->
+        <div id="advanced-filter-panel" class="advanced-filter-panel hidden" role="region" aria-label="Filtros de proyectos" data-i18n-aria="aria_filters_region">
+          <p class="af-title" data-i18n="af_title">Filtrar proyectos</p>
+
+          <div class="af-fields">
+            <div class="form-group">
+              <label for="sort-date-select" data-i18n="af_sort">Ordenar por fecha</label>
+              <select id="sort-date-select">
+                <option value="desc" data-i18n="opt_newest">Más recientes</option>
+                <option value="asc" data-i18n="opt_oldest">Más antiguos</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label for="filter-chip-select" data-i18n="af_tags">Etiquetas</label>
+              <select id="filter-chip-select">
+                <option value="all">Todas</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label for="filter-tool-select" data-i18n="af_tool">Programa o técnica</label>
+              <select id="filter-tool-select">
+                <option value="all">Todos</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="af-actions">
+            <button type="button" id="reset-advanced-filters" class="btn-secondary btn-small" data-i18n="af_reset">Limpiar filtros</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Cuadrícula de proyectos -->
+      <div class="projects-grid" id="all-projects-grid"></div>
+
+    </div>
+  </main>
+
+  <!-- Ventana modal con los proyectos -->
+  <div id="project-modal" class="modal hidden" role="dialog" aria-modal="true">
+    <div class="modal-content">
+      <button type="button" class="close-modal" id="close-modal" aria-label="Cerrar" data-i18n-aria="aria_close">&times;</button>
+      <div id="modal-body"></div>
+    </div>
+  </div>
+
+  <script src="js/traducciones.js"></script>
+  <script src="js/data.js"></script>
+  <script src="js/data_proyectos.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>

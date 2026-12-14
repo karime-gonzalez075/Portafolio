@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title data-i18n="title_home">Portafolio Multimedia | Patata Kali</title>
+  <link rel="stylesheet" href="css/styles.css" />
+  <link rel="stylesheet" href="css/modal.css" />
+</head>
+
+<body>
+
+  <!-- Menú de navegación -->
+  <header class="navbar">
+    <a href="index.html" class="logo">Patata <span>Kali</span> <small class="logo-handle">@Karidream075</small></a>
+
+    <nav id="nav-menu">
+      <a href="about.html" data-i18n="nav_about">Sobre mí</a>
+      <a href="index.html#demo-reel" data-i18n="nav_reel">Demo Reel</a>
+      <a href="index.html#portfolio" data-i18n="nav_featured">Destacados</a>
+      <a href="proyectos.html" data-i18n="nav_projects">Proyectos</a>
+      <a href="comisiones.html" data-i18n="nav_commissions">Comisiones</a>
+      <a href="contacto.html" data-i18n="nav_contact">Contacto</a>
+      <a href="cv.html" data-i18n="nav_cv">CV</a>
+      <button type="button" class="lang-btn_Traducido" id="lang-toggle" aria-label="Cambiar idioma" data-i18n-aria="aria_lang">EN</button>
+    </nav>
+
+    <button type="button" class="menu-toggle" id="menu-toggle" aria-label="Abrir menú" data-i18n-aria="aria_menu" aria-expanded="false">☰</button>
+  </header>
+
+
+  <!-- Primera seccion, video introductorio (en proceso, ni pta idea de como, pero en proceso)-->
+  <section class="section-container home-section home-hero-section" id="inicio">
+    <div class="home-hero-card reveal-block">
+
+      <!-- Columna derecha con el video -->
+      <div class="home-hero-sidebar" id="demo-reel">
+        <div class="embed-container reel-box">
+          <video
+            id="demo-reel-video"
+            src="assets/video/demo-reel.mp4"
+            autoplay
+            loop
+            muted
+            playsinline
+            controls
+            preload="metadata">
+          </video>
+        </div>
+      </div>
+
+      <!-- Columna izquieda con la presentación -->
+      <div class="home-hero-main">
+        <div class="home-hero-text">
+          <p class="home-greeting-text" data-i18n="home_greeting">
+            ¡Saludos! Soy Karime González, artista y diseñadora multimedia, también conocida como Patata Kali.
+            Aquí encontrarás una selección de mis trabajos, ideas y proyectos en ilustración, animación y desarrollo multimedia.
+          </p>
+          <p data-i18n="home_welcome_msg">¡Bienvenido!</p>
+        </div>
+
+        <div class="home-hero-actions">
+          <a href="proyectos.html" class="btn-primary" data-i18n="btn_view_projects">Ver Proyectos</a>
+          <a href="comisiones.html" class="btn-secondary" data-i18n="btn_commissions">Comisiones</a>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+
+  <!-- Proyectos destacados (cuales? xd) -->
+  <section class="section-container home-section" id="portfolio">
+    <div class="home-featured-card reveal-block">
+      <h2 class="home-section-title" data-i18n="featured_heading">Proyectos Destacados</h2>
+
+      <div class="featured-panel">
+
+        <!-- filtros -->
+        <div class="featured-toolbar">
+          <button type="button" id="advanced-filter-toggle" class="btn-secondary advanced-filter-btn"
+                  aria-expanded="false" aria-controls="advanced-filter-panel" aria-label="Filtrar por categoría" title="Filtrar por categoría" data-i18n-aria="aria_filter_category" data-i18n-title="aria_filter_category">
+            <svg class="filter-icon" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor"
+                 stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polygon points="22 3 2 3 10 12.46 10 19 14 21 14 12.46 22 3"/>
+            </svg>
+          </button>
+
+          <span class="home-top-badge" id="featured-current-label">Top 3</span>
+
+          <a href="proyectos.html" class="btn-secondary" data-i18n="btn_explore_all">Explorar todos los proyectos</a>
+
+          <!-- Menú desplegable de categorías -->
+          <div id="advanced-filter-panel" class="featured-filter-panel hidden" role="region" aria-label="Filtrar destacados por categoría" data-i18n-aria="aria_filter_featured">
+            <div class="featured-filter-list" id="featured-filter-container">
+              <button type="button" class="filter-btn active" data-filter="general" data-i18n="f_top3">Top 3</button>
+              <button type="button" class="filter-btn" data-filter="character-design" data-i18n="f_char_design">Diseño de Personajes</button>
+              <button type="button" class="filter-btn" data-filter="3d-model" data-i18n="f_3d_modeling">Modelado 3D</button>
+              <button type="button" class="filter-btn" data-filter="games" data-i18n="f_games">Videojuegos</button>
+              <button type="button" class="filter-btn" data-filter="animation-2d" data-i18n="f_anim2d">Animación 2D</button>
+              <button type="button" class="filter-btn" data-filter="animation-3d" data-i18n="f_anim3d">Animación 3D</button>
+            </div>
+          </div>
+        </div>
+        <div class="projects-grid featured-grid" id="featured-grid"></div>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- Redes sociales y programas -->
+  <section class="section-container home-section" id="redes-habilidades">
+    <div class="home-bottom-showcase reveal-block">
+
+      <!-- Columna izquierda: redes -->
+      <div class="home-socials-col">
+        <h2 class="home-bottom-title" data-i18n="socials_title">Redes Sociales</h2>
+        <div class="profiles-grid profiles-grid-compact" id="profiles-grid"></div>
+      </div>
+
+      <!-- Centro: ilustración (cuando exista :'v) -->
+      <div class="home-showcase-art" aria-hidden="true">
+        <img src="assets/img/" alt=""
+             onerror="this.closest('.home-bottom-showcase').classList.add('no-art')">
+      </div>
+
+      <!-- Columna derecha: programas  -->
+      <div class="home-skills-col">
+        <h2 class="home-bottom-title" data-i18n="programs_title">Programas</h2>
+        <div class="home-skills-logos-grid">
+
+          <div class="skill-logo-card" title="Clip Studio Paint">
+            <img src="assets/img/logos/clip-studio.png" alt="" onerror="this.style.display='none'">
+            <span>Clip Studio</span>
+          </div>
+
+          <div class="skill-logo-card" title="Adobe Animate">
+            <img src="assets/img/logos/adobe-animate.png" alt="" onerror="this.style.display='none'">
+            <span>Adobe Animate</span>
+          </div>
+
+          <div class="skill-logo-card" title="Visual Studio Code">
+            <img src="assets/img/logos/vscode.png" alt="" onerror="this.style.display='none'">
+            <span>VS Code</span>
+          </div>
+
+          <div class="skill-logo-card" title="Unity">
+            <img src="assets/img/logos/unity.png" alt="" onerror="this.style.display='none'">
+            <span>Unity</span>
+          </div>
+
+          <div class="skill-logo-card" title="Autodesk Maya 3D">
+            <img src="assets/img/logos/maya.png" alt="" onerror="this.style.display='none'">
+            <span>Maya 3D</span>
+          </div>
+
+          <div class="skill-logo-card" title="Adobe Substance">
+            <img src="assets/img/logos/substance.png" alt="" onerror="this.style.display='none'">
+            <span>Adobe Substance</span>
+          </div>
+
+        </div>
+      </div>
+    </div>
+
+    <!-- wea de contacto-->
+    <div class="contact-box reveal-block">
+      <h3 class="sub-title" data-i18n="ready_title">¿Listo para empezar un nuevo proyecto?</h3>
+      <div class="contact-actions">
+        <a href="contacto.html" class="btn-secondary" data-i18n="btn_go_contact">Ir a Contacto</a>
+        <button type="button" class="btn-primary" data-open-terms data-i18n="btn_view_terms">Ver Términos y Condiciones</button>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- MODAL -->
+  <div id="project-modal" class="modal hidden" role="dialog" aria-modal="true">
+    <div class="modal-content">
+      <button type="button" class="close-modal" id="close-modal" aria-label="Cerrar" data-i18n-aria="aria_close">&times;</button>
+      <div id="modal-body"></div>
+    </div>
+  </div>
+
+  <script src="js/traducciones.js"></script>
+  <script src="js/data.js"></script>
+  <script src="js/data_proyectos.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>
