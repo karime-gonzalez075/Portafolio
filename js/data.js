@@ -129,15 +129,15 @@ const cvDiplomados = [
 // CARRUSEL DE IMAGENES
 const ejemplosComisiones = [
   {
-    imagen: "assets/img/Comision1.jpg",
+    imagen: "assets/img/Commission_1.jpg",
     titulo: { es: "Tabla Base por personaje", en: "Base Rate per Character" },
   },
   {
-    imagen: "assets/img/Comision1.jpg",
+    imagen: "assets/img/",
     titulo: { es: "Ilustración de Personaje a Color", en: "Full Color Character Illustration" },
   },
   {
-    imagen: "assets/img/Comision1.jpg",
+    imagen: "assets/img/",
     titulo: { es: "Character Sheet de Referencia", en: "Reference Character Sheet" },
   },
   {
