@@ -27,6 +27,7 @@ const senderContactInput = document.getElementById('sender-contact');
 const paymentPreferenceSelect = document.getElementById('payment-preference');
 const messageBodyInput = document.getElementById('message-body');
 const copyMessageBtn = document.getElementById('copy-message-btn');
+const acceptTermsInput = document.getElementById('accept-terms-checkbox');
 const formFeedback = document.getElementById('form-feedback');
 
 const featuredFilterBtns = document.querySelectorAll('#featured-filter-container .filter-btn');
@@ -53,7 +54,7 @@ const TRADUCCIONES_ACTIVAS = true; // Cambiar a true si se quiere usar traduccio
 let currentLang = TRADUCCIONES_ACTIVAS ? (localStorage.getItem('portfolioLang') || 'es') : 'es';
 let currentFeaturedFilter = 'general';
 let currentAllFilter = 'all';
-let currentDateSort = 'desc'; // 'desc' = más reciente primero, 'asc' = más antigua primero
+let currentDateSort = 'score'; // 'score' = mejor calificado primero, 'desc' = más reciente primero, 'asc' = más antigua primero
 let currentChipFilter = 'all';
 let currentToolFilter = 'all';
 let currentCarouselIndex = 0;
@@ -305,9 +306,17 @@ if (contactForm) {
       return;
     }
 
+    if (acceptTermsInput && !acceptTermsInput.checked) {
+      showFormFeedback(t('terms_required'));
+      acceptTermsInput.focus();
+      return;
+    }
+
     const cfg = typeof configuracionContacto !== 'undefined' ? configuracionContacto : {};
 
     if (cfg.endpointEnvio) {
+      const submitBtn = contactForm.querySelector('button[type="submit"]');
+      if (submitBtn) submitBtn.disabled = true;
       try {
         const res = await fetch(cfg.endpointEnvio, {
           method: 'POST',
@@ -318,17 +327,26 @@ if (contactForm) {
             preferred_channel: data.channel,
             contact: data.contactDetail,
             payment_method: data.paymentPref,
-            message: data.body
+            message: data.body,
+            terms_accepted: 'yes',
+            language: currentLang,
+            _subject: `Nuevo mensaje del portafolio: ${data.subject}`,
+            _template: 'table',
+            _captcha: 'false'
           })
         });
-        if (res.ok) {
+        const result = await res.json().catch(() => ({}));
+        const rechazado = result.success === false || result.success === 'false';
+        if (res.ok && !rechazado) {
           showFormFeedback(t('msg_endpoint_sent'));
           contactForm.reset();
-          return;
+        } else {
+          showFormFeedback(t('msg_endpoint_error'));
         }
-        showFormFeedback(t('msg_endpoint_error'));
       } catch {
         showFormFeedback(t('msg_endpoint_error'));
+      } finally {
+        if (submitBtn) submitBtn.disabled = false;
       }
       return;
     }
@@ -348,18 +366,6 @@ function buildSlideArticle(item, realIndex, isActive) {
   return `
     <article class="carousel-slide ${isActive ? 'is-active' : ''}" data-real-index="${realIndex}">
       <img src="${item.imagen}" alt="${t(item.titulo)}" loading="lazy">
-      <div class="carousel-slide-info">
-        <span class="card-tag">${t(item.etiqueta)}</span>
-        <h3>${t(item.titulo)}</h3>
-        <div class="carousel-price-row">
-          <span class="price-badge">${item.precio}</span>
-          <span class="meta-note">${t(item.tiempo)}</span>
-        </div>
-        <p>${t(item.descripcion)}</p>
-        <a href="contacto.html?asunto=${encodeURIComponent(t('subject_commission') + ': ' + t(item.titulo) + ' (' + item.precio + ')')}" class="btn-primary btn-small">
-          ${t('btn_request_comm')}
-        </a>
-      </div>
     </article>
   `;
 }
@@ -469,7 +475,7 @@ if (commCarouselNext) {
   }
 
   const acceptTermsCheckbox = document.getElementById('accept-terms-checkbox');
-  const contactForm = document.getElementById('contact-form');
+  const contactForm = document.getElementById('contact-message-form');
   const formFeedback = document.getElementById('form-feedback');
   const openTriggers = document.querySelectorAll('[data-open-terms]');
 
@@ -525,21 +531,6 @@ if (commCarouselNext) {
     }
   });
 
-  if (contactForm && acceptTermsCheckbox) {
-    contactForm.addEventListener('submit', (e) => {
-      if (!acceptTermsCheckbox.checked) {
-        e.preventDefault();
-        e.stopImmediatePropagation();
-
-        if (formFeedback) {
-          formFeedback.textContent = t('terms_required');
-          formFeedback.classList.remove('hidden');
-        }
-
-        acceptTermsCheckbox.focus();
-      }
-    }, true);
-  }
 })();
 
 // CV
@@ -739,7 +730,7 @@ function updateAdvancedBadge() {
   let activeCount = 0;
   if (currentChipFilter !== 'all') activeCount += 1;
   if (currentToolFilter !== 'all') activeCount += 1;
-  if (currentDateSort !== 'desc') activeCount += 1;
+  if (currentDateSort !== 'score') activeCount += 1;
 
   activeAdvancedCount.textContent = String(activeCount);
   activeAdvancedCount.classList.toggle('hidden', activeCount === 0);
@@ -762,8 +753,9 @@ function renderAllProjects(filtro = currentAllFilter) {
     filtrados = filtrados.filter(p => getProjectTools(p).includes(currentToolFilter));
   }
 
-  // Ordenar por fecha ascendente o descendente; si empatan, conserva orden por id
+  // Ordenar por calificación (de 10 a 1) o por fecha; si empatan, conserva orden por id
   filtrados.sort((a, b) => {
+    if (currentDateSort === 'score') return compareByScore(a, b);
     const diff = getProjectTimestamp(a) - getProjectTimestamp(b);
     if (diff !== 0) {
       return currentDateSort === 'asc' ? diff : -diff;
@@ -814,10 +806,10 @@ if (filterToolSelect) {
 
 if (resetAdvancedFiltersBtn) {
   resetAdvancedFiltersBtn.addEventListener('click', () => {
-    currentDateSort = 'desc';
+    currentDateSort = 'score';
     currentChipFilter = 'all';
     currentToolFilter = 'all';
-    if (sortDateSelect) sortDateSelect.value = 'desc';
+    if (sortDateSelect) sortDateSelect.value = 'score';
     if (filterChipSelect) filterChipSelect.value = 'all';
     if (filterToolSelect) filterToolSelect.value = 'all';
     renderAllProjects(currentAllFilter);

@@ -1,6 +1,6 @@
 // CONFIGURACIÓN DE CONTACTO
 const configuracionContacto = {
-  endpointEnvio: ""
+  endpointEnvio: "https://formsubmit.co/ajax/karidash2002@gmail.com"
 };
 
 // REDES SOCIALES
@@ -58,7 +58,7 @@ const habilidadesBlandas = [
 // HABILIDADES TÉCNICAS
 const habilidadesTecnicas = [
   {
-    area: { es: "Motores, codigo y desarrollo", en: "Engines, code & development" },
+    area: { es: "Motores, código y desarrollo", en: "Engines, code & development" },
     items: ["Unity", "HTML5", "CSS3", "JavaScript", "Python", "GitHub", "Visual Studio Code" ]
   },
   {
@@ -67,7 +67,7 @@ const habilidadesTecnicas = [
   },
   {
     area: { es: "Ilustración y animación", en: "Illustration & animation" },
-    items: ["Clip Studio", "Adobe Phothoshop", "Adobe Illustrator", "Adobe animate", { es: "Guiones y Storyboards", en: "Scripts & Storyboards" }]
+    items: ["Clip Studio", "Adobe Photoshop", "Adobe Illustrator", "Adobe Animate", { es: "Guiones y Storyboards", en: "Scripts & Storyboards" }]
   },
   {
     area: { es: "Edición audiovisual", en: "Audiovisual editing" },
@@ -91,7 +91,7 @@ const cvEstudios = [
     titulo: { es: "Técnico en Diseño e Integración Multimedia", en: "Technician in Multimedia Design & Integration" },
     organizacion: { es: "SENA: Servicio Nacional de Aprendizaje", en: "SENA: National Learning Service" },
     descripcion: {
-      es: "Capacitado para planear, crear y ensamblar piezas visuales, sonoras e interactivas para medios digitales y audiovisuales",
+      es: "Capacitado para planear, crear y ensamblar piezas visuales, sonoras e interactivas para medios digitales y audiovisuales.",
       en: "Trained to plan, create, and assemble visual, sound, and interactive pieces for digital and audiovisual media."
     }
   }
@@ -100,7 +100,7 @@ const cvEstudios = [
 const cvExperiencia = [
   {
     periodo: { es: "Actual", en: "Current" },
-    titulo: { es: " Artista Digital Independiente", en: "Independent Digital Artist" },
+    titulo: { es: "Artista Digital Independiente", en: "Independent Digital Artist" },
     organizacion: { es: "Comisiones & Proyectos Creativos", en: "Commissions & Creative Projects" },
     descripcion: {
       es: "Creación de ilustraciones y animaciones personalizadas por encargo para clientes particulares, cumpliendo plazos de entrega y adaptación a distintos estilos visuales según los requerimientos del cliente.",
@@ -108,7 +108,7 @@ const cvExperiencia = [
     }
   },
   {
-    periodo: { es: "2026-2 ", en: "2026-2 " },
+    periodo: { es: "2026-2", en: "2026-2" },
     titulo: { es: "Desarrolladora principal de Videojuego / UI", en: "Lead Video Game Developer / UI" },
     organizacion: { es: "Proyecto Académico 'La Leyenda del Sombrerón'", en: "Academic Project 'The Legend of the Sombrerón'" },
     descripcion: {
@@ -124,7 +124,7 @@ const cvDiplomados = [
     titulo: { es: "Diplomado en Creación y Producción de Cómics y Novelas Gráficas", en: "Diploma in Creation and Production of Comics and Graphic Novels" },
     organizacion: { es: "Universidad de Salamanca y la Fundación UVirtual", en: "University of Salamanca and the UVirtual Foundation" },
     descripcion: {
-      es: "Se aprendio la combinación narrativa escrita, arte secuencial y diseño editorial para llevar una historia desde una idea inicial hasta una obra lista para leer o publicar",
+      es: "Se aprendió la combinación narrativa escrita, arte secuencial y diseño editorial para llevar una historia desde una idea inicial hasta una obra lista para leer o publicar",
       en: "Learned the combination of written narrative, sequential art, and editorial design to take a story from an initial idea to a work ready to read or publish."
     }
   }
