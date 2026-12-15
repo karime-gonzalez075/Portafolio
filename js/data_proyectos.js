@@ -247,20 +247,29 @@ const proyectos = [
     thumbnail: "assets/img/Portadas/Sketchfab/Game Boy.png",
     
     resumen: {
-      es: "Se asignó la tarea de modelar un objeto retro y, para ello, se eligió una consola Game Boy desarrollada en 1989 por Nintendo.",
-      en: "The task was to model a retro object and, for that, a Game Boy console developed in 1989 by Nintendo was chosen."
+      es: "Réplica 3D de la clásica consola portátil Nintendo Game Boy de 1989, desarrollada como reto de modelado y texturizado de objetos retro.",
+      en: "A 3D replica of the classic Nintendo Game Boy handheld console from 1989, created as a challenge in modelling and texturing retro objects."
     },
 
     tipoContenido: "sketchfab",
     embedUrl: "https://sketchfab.com/models/c854664700d74d45a8e4d5f910efe105/embed",
     chips: {
-      es: ["Modelos 3D", "Render", "Mapas de UV", "Texturizado"],
-      en: ["3D Models", "Render", "UV Mapping", "Texturing"]
+      es: ["Modelos 3D", "Texturizado"],
+      en: ["3D Models","Texturing"]
     },
 
     detalles: {
-      es: "",
-      en: ""
+      es: "Para este proyecto, modelé y organicé la consola como un grupo compuesto por sus piezas independientes: carcasa principal, "+
+      "cruceta direccional (D-pad), botones A y B, y los botones Select y Start.\n\n"+
+      "Posteriormente, desarrollé todo el acabado visual en Adobe Substance Painter, combinando generadores procedurales y máscaras para"+
+      "simular el desgaste y la suciedad acumulada en los bordes por su antigüedad, además de integrar los detalles tipográficos más"+
+      "cercanos al original y un mapa emisivo para recrear el brillo de la pantalla encendida.",
+      
+      en: "For this project, I modelled and organised the controller as a group comprising its individual parts: the main casing, "+
+      "the directional pad (D-pad), the A and B buttons, and the Select and Start buttons.\n\n"+
+      "I then developed the entire visual finish in Adobe Substance Painter, combining procedural generators and masks to simulate"+
+      "the wear and tear and accumulated grime on the edges due to its age, as well as integrating typographic details that were as"+
+      "close as possible to the original and an emissive map to recreate the glow of the screen when switched on."
     }
   },
 
@@ -274,19 +283,19 @@ const proyectos = [
     fecha: { es: "Trabajado en Agosto 2026", en: "Worked on in August 2026" },
     fechaISO: "2026-08",
     programas: ["Clip Studio Paint"],
-    thumbnail: "assets/img/Game/DobleTrago/Mockaup.png",
+    thumbnail: "assets/img/Portadas/Games/Mockaup.png",
     galeria: [
       {
-        es: "assets/img/Game/DobleTrago/Personajes_Argentina.png",
-        en: "assets/img/Game/DobleTrago/Personajes_Argentina_en.png"
+        es: "",
+        en: ""
       },
       {
-        es: "assets/img/Game/DobleTrago/Personajes_Colombia.png",
-        en: "assets/img/Game/DobleTrago/Personajes_Colombia_en.png"
+        es: "",
+        en: ""
       },
       {
-        es: "assets/img/Game/DobleTrago/Personajes_México.png",
-        en: "assets/img/Game/DobleTrago/Personajes_Mexico_en.png"
+        es: "",
+        en: ""
       }
     ],
 
