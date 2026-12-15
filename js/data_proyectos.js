@@ -18,8 +18,11 @@ titulo: Título del proyecto.
 fecha: Fecha de realización del proyecto (texto visible).
 fechaISO: Fecha en formato "AAAA-MM".
 programas: Programas o herramientas utilizadas.
-thumbnail: Imagen de vista previa del proyecto.
-galeria: Las imágenes del proyecto.
+thumbnail: Imagen de portada de la tarjeta. Es una sola ruta "ruta.png" y NO cambia con el idioma.
+galeria: Las imágenes del proyecto (dentro del modal).
+         Si una imagen tiene texto, puede llevar versión en inglés: { es: "ruta.png", en: "ruta_en.png" }
+         (sirve igual para galeria, galeriaProceso, imagenStoryboard y mediaUrl).
+         Si no tiene texto, basta con "ruta.png".
 resumen: Breve descripción del proyecto.
 
 tipoContenido: Tipo de contenido del proyecto (galeria, sketchfab, animacion).
@@ -58,7 +61,7 @@ const proyectos = [
     fechaISO: "2023-08",
 
     programas: { es: ["Tradicional", "Premiere Pro"], en: ["Traditional", "Premiere Pro"] },
-    thumbnail: "assets/img/Animaciones/Parte1_Countryballs.png",
+    thumbnail: "assets/img/Portadas/Animaciones/Parte1_Countryballs.png",
     mediaUrl: "assets/video/Countryballs/Animation - Principio 1 y 8.mp4",
     galeriaProceso: [ // opcional (varias fotos del proceso)
       "assets/img/Animaciones/proceso_mesa_luz_1.jpg",
@@ -76,13 +79,13 @@ const proyectos = [
     tipoContenido: "animacion",
     chips: {
       es: ["Animación", "Animación en papel", "Cuadro a cuadro"],
-      en: ["Animation", "Paper animation", "frame a frame"]
+      en: ["Animation", "Paper animation", "Frame by frame"]
     },
     detalles: {
       es: "<strong>✦ Sinopsis: </strong>\n" +
           "En algún lugar de Asia Central, se encontraba la pequeña Uzbekistán pasando el rato cuando escuchó un ruido que le sobresaltó y le hizo mirar hacia arriba, solo para ver ¡a la gran Kazajistán cayendo del cielo! y lamentablemente cayendo encima de la pequeña Uzbekistán.\n" +
           "Kirguistán la encuentra aplastada a Uzbekistán y decide ayudarla al sacar una bomba de aire con el fin de volver a inflarla. Lamentablemente Kirguistán se distrae observando una nave alienígena pasar y termina inflando de más a Uzbekistán hasta que sale volando hacia un destino desconocido.\n\n" +
-          
+
           "<strong>✦ Detalles: </strong>\n" +
           "Realizada como parte de un ejercicio académico para mostrar los 12 principios de la animación, se realizaron 5 videos que representaban cada uno 2 principios de la animación con un límite de 3 segundos por historia. Y dentro de esto se sacaron 3 videos secuencias que contaban una misma historia.\n" +
           "Creada utilizando la técnica de animación clásica de papel sobre mesa de luz, nació la primera parte de una historia de 3 partes sobre los “countryballs” que representa el principio 1 (estirar y encoger) y el principio 8 (acción secundaria).",
@@ -90,7 +93,7 @@ const proyectos = [
       en: "<strong>✦ Synopsis: </strong>\n" +
           "Somewhere in Central Asia, little Uzbekistan was hanging out when she heard a noise that startled her and made her look up, only to see big Kazakhstan falling from the sky! and unfortunately landing right on top of little Uzbekistan.\n" +
           "Kyrgyzstan finds Uzbekistan squashed and decides to help her by pulling out an air pump in order to inflate her back up. Unfortunately, Kyrgyzstan gets distracted watching an alien spaceship pass by and ends up overinflating Uzbekistan until she goes flying off toward an unknown destination.\n\n" +
-          
+
           "<strong>✦ Details: </strong>\n" +
           "Created as part of an academic exercise to showcase the 12 principles of animation, 5 videos were produced, each representing 2 principles of animation with a limit of 3 seconds per story. Out of these, 3 sequence videos were extracted to tell a single story.\n" +
           "Made using the classic animation technique of paper on a light table, this became the first part of a 3-part story about “countryballs,” representing Principle 1 (squash and stretch) and Principle 8 (secondary action)."
@@ -107,7 +110,7 @@ const proyectos = [
     fecha: { es: "Trabajado en Agosto 2023", en: "Worked on in August 2023" },
     fechaISO: "2023-08",
     programas: { es: ["Tradicional", "Premiere Pro"], en: ["Traditional", "Premiere Pro"] },
-    thumbnail: "assets/img/Animaciones/Parte2_Countryballs.png",
+    thumbnail: "assets/img/Portadas/Animaciones/Parte2_Countryballs.png",
     mediaUrl: "assets/video/Countryballs/Animation - Principio 5 y 12.mp4",
 
     resumen: {
@@ -118,7 +121,7 @@ const proyectos = [
     tipoContenido: "animacion",
     chips: {
       es: ["Animación", "Animación en papel", "Cuadro a cuadro"],
-      en: ["Animation", "Paper animation", "frame a frame"]
+      en: ["Animation", "Paper animation", "Frame by frame"]
     },
     detalles: {
       es: "<strong>✦ Sinopsis:</strong>\n" +
@@ -145,11 +148,11 @@ const proyectos = [
     categoria: "animation-2d",
     etiqueta: { es: "Animación 2D", en: "2D Animation" },
 
-    titulo: { es: "Parte 3: Countryballs, tierra magica", en: "Part 3: Countryballs, Magicaland" },
+    titulo: { es: "Parte 3: Countryballs, tierra mágica", en: "Part 3: Countryballs, Magicaland" },
     fecha: { es: "Trabajado en Agosto 2023", en: "Worked on in August 2023" },
     fechaISO: "2023-08",
     programas: { es: ["Tradicional", "Premiere Pro"], en: ["Traditional", "Premiere Pro"] },
-    thumbnail: "assets/img/Animaciones/Parte3_Countryballs.png",
+    thumbnail: "assets/img/Portadas/Animaciones/Parte3_Countryballs.png",
     mediaUrl: "assets/video/Countryballs/Animation - Principio 3 y 10.mp4",
 
     resumen: {
@@ -160,7 +163,7 @@ const proyectos = [
     tipoContenido: "animacion",
     chips: {
       es: ["Animación", "Animación en papel", "Cuadro a cuadro"],
-      en: ["Animation", "Paper animation", "frame a frame"]
+      en: ["Animation", "Paper animation", "Frame by frame"]
     },
     detalles: {
       es: "<strong>✦ Sinopsis:</strong>\n" +
@@ -186,28 +189,48 @@ const proyectos = [
     puntaje: 8,
     categoria: "3d-model",
     etiqueta: { es: "Modelos 3D", en: "3D Models" },
+
     titulo: { es: "Walkman Deportivo todo clima", en: "Walkman Sport all weather" },
     fecha: { es: "Trabajado en Noviembre 2026", en: "Worked on in November 2026" },
     fechaISO: "2026-11",
     programas: ["Maya 3D", "Substance Painter", "Sketchfab"],
-    thumbnail: "assets/img/Sketchfab/Walkman.png",
+    thumbnail: "assets/img/Portadas/Sketchfab/Walkman.png",
+
     resumen: {
-      es: "Modelado, UV mapping, texturizado y renderizado",
-      en: "Modeling, UV mapping, texturing and rendering."
+      es: "Se recreó digitalmente desde cero este reproductor portátil de casetes" +
+          " para el museo digital de multimedia UMNG en Sketchfab.",
+
+      en: "This portable cassette player was digitally recreated from scratch for " +
+          "the UMNG digital multimedia museum in Sketchfab."
     },
 
     tipoContenido: "sketchfab",
     embedUrl: "https://sketchfab.com/models/3dff32a4294e4f978d7e49e38241c854/embed",
+    galeriaProceso: [
+      {
+        es: "assets/img/ES/Walkman_Referencia.png",
+        en: "assets/img/EN/Walkman_Reference.png"
+      }
+    ],
     chips: {
-      es: ["Modelos 3D", "Render", "Mapas de UV", "Texturizado"],
-      en: ["3D Models", "Render", "UV Mapping", "Texturing"]
+      es: ["Modelos 3D", "Texturizado"],
+      en: ["3D Models", "Texturing"]
     },
 
     detalles: {
-      es: "Se recreó digitalmente desde cero este reproductor portátil de casetes y radio AM/FM " +
-          "para el museo digital de multimedia UMNG en Sketchfab como una actividad de la clase de Render.",
-      en: "This portable cassette and AM/FM radio player was digitally recreated from scratch for " +
-          "the UMNG digital multimedia museum in Sketchfab as an activity for the Rendering class."
+      es: "Esta pieza representa un gemelo digital del icónico Walkman Sport All Weather amarillo con radio AM/FM, " +
+          "desarrollado como proyecto final de render para el museo virtual de telecomunicaciones de la UMNG en Sketchfab. " +
+          "Elegí este modelo por su valor personal y técnico: al haber tenido mi madre uno en su juventud, pude estudiar de cerca " +
+          "su funcionamiento real para lograr la mayor fidelidad posible en la réplica.\n\n" +
+          "Para su producción, realicé el modelado tanto en baja como en alta poligonización y el despliegue de mapas UV en " +
+          "Autodesk Maya, preparando la geometría para el texturizado y la creación de materiales PBR en Adobe Substance Painter.",
+
+      en: "This piece represents a digital twin of the iconic yellow Walkman Sport All Weather with AM/FM radio, developed as " +
+          "a final rendering project for the UMNG virtual telecommunications museum on Sketchfab. I chose this model for its personal " +
+          "and technical value: since my mother had one in her youth, I was able to closely study how it works in real life to achieve " +
+          "the highest possible fidelity in the replica.\n\n" +
+          "For its production, I handled both low- and high-poly modeling and UV unwrapping in Autodesk Maya, preparing the geometry " +
+          "for texturing and PBR material creation in Adobe Substance Painter."
     }
   },
 
@@ -216,14 +239,16 @@ const proyectos = [
     puntaje: 8,
     categoria: "3d-model",
     etiqueta: { es: "Modelos 3D", en: "3D Models" },
+
     titulo: { es: "Nintendo Game Boy 1989", en: "Nintendo Game Boy 1989" },
     fecha: { es: "Trabajado en Octubre 2026", en: "Worked on in October 2026" },
     fechaISO: "2026-10",
     programas: ["Maya 3D", "Substance Painter", "Sketchfab"],
-    thumbnail: "assets/img/Sketchfab/Game Boy.png",
+    thumbnail: "assets/img/Portadas/Sketchfab/Game Boy.png",
+    
     resumen: {
-      es: "Modelado, UV mapping, texturizado y renderizado",
-      en: "Modeling, UV mapping, texturing and rendering."
+      es: "Se asignó la tarea de modelar un objeto retro y, para ello, se eligió una consola Game Boy desarrollada en 1989 por Nintendo.",
+      en: "The task was to model a retro object and, for that, a Game Boy console developed in 1989 by Nintendo was chosen."
     },
 
     tipoContenido: "sketchfab",
@@ -234,8 +259,8 @@ const proyectos = [
     },
 
     detalles: {
-      es: "Se asignó la tarea de modelar un objeto retro y, para ello, se eligió una consola Game Boy desarrollada en 1989 por Nintendo.",
-      en: "The task was to model a retro object and, for that, a Game Boy console developed in 1989 by Nintendo was chosen."
+      es: "",
+      en: ""
     }
   },
 
@@ -251,9 +276,18 @@ const proyectos = [
     programas: ["Clip Studio Paint"],
     thumbnail: "assets/img/Game/DobleTrago/Mockaup.png",
     galeria: [
-      "assets/img/Game/DobleTrago/Personajes_Argentina.png",
-      "assets/img/Game/DobleTrago/Personajes_Colombia.png",
-      "assets/img/Game/DobleTrago/Personajes_México.png"
+      {
+        es: "assets/img/Game/DobleTrago/Personajes_Argentina.png",
+        en: "assets/img/Game/DobleTrago/Personajes_Argentina_en.png"
+      },
+      {
+        es: "assets/img/Game/DobleTrago/Personajes_Colombia.png",
+        en: "assets/img/Game/DobleTrago/Personajes_Colombia_en.png"
+      },
+      {
+        es: "assets/img/Game/DobleTrago/Personajes_México.png",
+        en: "assets/img/Game/DobleTrago/Personajes_Mexico_en.png"
+      }
     ],
 
     linkExterno: "https://samb027.itch.io/doble-trago",
@@ -297,7 +331,7 @@ const proyectos = [
     categoria: "animation-2d",
     etiqueta: { es: "Animación 2D", en: "2D Animation" },
 
-    titulo: { es: "Gimnasia con stickman ", en: "Exercises with Stickman" },
+    titulo: { es: "Gimnasia con stickman", en: "Exercises with Stickman" },
     fecha: { es: "Trabajado en Agosto 2023", en: "Worked on in August 2023" },
     fechaISO: "2023-08",
     programas: { es: ["Tradicional", "Premiere Pro"], en: ["Traditional", "Premiere Pro"] },
@@ -312,11 +346,11 @@ const proyectos = [
     tipoContenido: "animacion",
     chips: {
       es: ["Animación", "Animación en papel", "Cuadro a cuadro"],
-      en: ["Animation", "Paper animation", "frame a frame"]
+      en: ["Animation", "Paper animation", "Frame by frame"]
     },
     detalles: {
       es: "Continuación de la secuencia narrativa realizada como ejercicio académico sobre los 12 principios de la animación bajo un límite de 3 segundos para contar la historia.\n" +
-          "Creada utilizando la técnica de animación clásica de papel sobre mesa de luz, como animacion independiente representa el principio 2 (Anticipación) y el principio 4 (Animación pose a pose).",
+          "Creada utilizando la técnica de animación clásica de papel sobre mesa de luz, como animación independiente representa el principio 2 (Anticipación) y el principio 4 (Animación pose a pose).",
 
       en: "Continuation of the narrative sequence created as an academic exercise on the 12 principles of animation under a 3-second limit to tell the story.\n" +
           "Made using the classic animation technique of paper on a light table, as an independent animation, it represents Principle 2 (anticipation) and Principle 4 (pose to pose)."
@@ -334,7 +368,12 @@ const proyectos = [
     fechaISO: "2026-07",
     programas: ["Unity", "C#"],
     thumbnail: "assets/img/Game/El_Sombreron/Intro.png",
-    galeria: ["assets/img/Game/El_Sombreron/Intro.png"],
+    galeria: [
+      {
+        es: "assets/img/Game/El_Sombreron/Intro.png",
+        en: "assets/img/Game/El_Sombreron/Intro_en.png"
+      }
+    ],
     linkExterno: "https://zergiopc.itch.io/la-leyenda-del-sombreron",
     resumen: {
       es: "Mecánicas interactivas, interfaz de usuario en Unity.",
@@ -444,11 +483,11 @@ const proyectos = [
     tipoContenido: "animacion",
     chips: {
       es: ["Animación", "Animación en papel", "Cuadro a cuadro"],
-      en: ["Animation", "Paper animation", "frame a frame"]
+      en: ["Animation", "Paper animation", "Frame by frame"]
     },
     detalles: {
       es: "Continuación de la secuencia narrativa realizada como ejercicio académico sobre los 12 principios de la animación bajo un límite de 3 segundos para contar la historia.\n" +
-          "Creada utilizando la técnica de animación clásica de papel sobre mesa de luz, como animacion independiente representa el principio 6 (acelerar y desacelerar) y el principio 11 (dibujo sólido).",
+          "Creada utilizando la técnica de animación clásica de papel sobre mesa de luz, como animación independiente representa el principio 6 (acelerar y desacelerar) y el principio 11 (dibujo sólido).",
 
       en: "Continuation of the narrative sequence created as an academic exercise on the 12 principles of animation under a 3-second limit to tell the story.\n" +
           "Made using the classic animation technique of paper on a light table, as an independent animation, it represents Principle 6 (Slow in & slow out) and Principle 11 (solid drawings)."
@@ -470,7 +509,7 @@ const proyectos = [
 
     resumen: {
       es: "Muestra de muñeco base modelado a mano con su plano técnico",
-      en: "Sample of a hand-modelled base doll with its blueprint "
+      en: "Sample of a hand-modelled base doll with its blueprint"
     },
 
     tipoContenido: "animacion",
@@ -488,13 +527,13 @@ const proyectos = [
     puntaje: 9,
     categoria: "character-illustration",
     etiqueta: { es: "Personaje ilustrado", en: "Character Illustration" },
-    
+
     titulo: { es: "Ilustración Janus Cat", en: "Illustration Janus Cat" },
     fecha: { es: "Trabajado en Noviembre 2026", en: "Worked on in November 2026" },
     fechaISO: "2026-11",
-    programas: {es:["Clip Studio Paint"], en:["Clip Studio Paint"]},
+    programas: { es: ["Clip Studio Paint"], en: ["Clip Studio Paint"] },
     thumbnail: "assets/img/Ilustraciones/Janus Cat/Janus cat.jpg",
-    
+
     galeria: ["assets/img/Ilustraciones/Janus Cat/Janus cat.jpg", "assets/img/Ilustraciones/Janus Cat/Janus cat_silueta.jpg",
               "assets/img/Ilustraciones/Janus Cat/Janus cat_Blackwhite.jpg", "assets/img/Ilustraciones/Janus Cat/Janus cat_lineart.jpg"],
     resumen: {
@@ -507,15 +546,15 @@ const proyectos = [
       en: ["Illustration", "Animals"]
     },
     detalles: {
-      es: "Esta ilustración nació a partir de un pedido bonus dejado en los comentarios de Tumblr, donde un usuario pidió ver cómo se vería"+
-      "un gato de dos cabezas (Janus Cat) dibujado en mi estilo.\n\n" +
-      "Funciono como medio para explorar distintas elecciones  del diseño y modelo de lo tipico donde se termino desarrollando diferentes"+
-      "acabados como lo seria la version blanco y negro, siluetas en colore y colores solidos con lineart.",
+      es: "Esta ilustración nació a partir de un pedido bonus dejado en los comentarios de Tumblr, donde un usuario pidió ver cómo se vería " +
+          "un gato de dos cabezas (Janus Cat) dibujado en mi estilo.\n\n" +
+          "Funcionó como medio para explorar distintas elecciones del diseño y modelo de lo típico, donde se terminó desarrollando diferentes " +
+          "acabados, como lo sería la versión blanco y negro, siluetas en colores y colores sólidos con lineart.",
 
-      en: "This illustration came about as a result of a bonus request left in the comments on Tumblr, where a user asked to see what a two"+
-      "headed cat (Janus Cat) would look like drawn in my style.\n\n" +
-      "It served as a way to explore different design and stylistic choices within the typical framework, which led to the development of"+
-      "various finishes, such as the black-and-white version, coloured silhouettes and solid colours with line art."
+      en: "This illustration came about as a result of a bonus request left in the comments on Tumblr, where a user asked to see what a " +
+          "two-headed cat (Janus Cat) would look like drawn in my style.\n\n" +
+          "It served as a way to explore different design and stylistic choices within the typical framework, which led to the development of " +
+          "various finishes, such as the black-and-white version, coloured silhouettes and solid colours with line art."
     }
   },
 ];

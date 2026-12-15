@@ -78,6 +78,15 @@ function toArray(val) {
   return val ? [val] : [];
 }
 
+// Ruta de imagen según el idioma: acepta "ruta.png" o { es: "ruta.png", en: "ruta_en.png" }
+// Si la imagen en inglés no carga, vuelve a mostrar la de español
+function imgAttrs(value) {
+  const src = t(value);
+  const original = typeof value === 'object' && value !== null ? value.es : src;
+  const fallback = src !== original ? ` onerror="this.onerror=null;this.src='${original}'"` : '';
+  return `src="${src}"${fallback}`;
+}
+
 // Funciona si categoria es string o array de strings
 function matchesCategory(p, filtro) {
   const cats = Array.isArray(p.categoria) ? p.categoria : [p.categoria];
@@ -850,10 +859,17 @@ function openProjectModal(p, listContext = proyectos, index = 0) {
           </iframe>`
       : `<img src="${p.thumbnail}" alt="${t(p.titulo)}" style="width:100%; border-radius:10px;">`;
 
+    // Imágenes adicionales de referencia o proceso del modelo 3D
+    const hasProceso = Array.isArray(p.galeriaProceso) && p.galeriaProceso.length > 0;
+    const procesoImgs = hasProceso
+      ? p.galeriaProceso.map(src => `<img ${imgAttrs(src)} alt="${t(p.titulo)}" loading="lazy" class="modal-proceso-img">`).join('')
+      : '';
+
     contentHTML = `
       <div class="modal-split-body">
-        <div class="modal-gallery-col modal-sketchfab-col">
+        <div class="modal-gallery-col modal-sketchfab-col ${hasProceso ? 'has-proceso' : ''}">
           ${viewerHTML}
+          ${procesoImgs}
         </div>
         <div class="modal-info-col">
           <h2 class="modal-project-title">${t(p.titulo)}</h2>
@@ -886,7 +902,7 @@ function openProjectModal(p, listContext = proyectos, index = 0) {
       : [p.mediaUrl || p.thumbnail];
 
     const galleryHTML = imgs
-      .map(src => `<img src="${src}" alt="${t(p.titulo)}" loading="lazy">`)
+      .map(src => `<img ${imgAttrs(src)} alt="${t(p.titulo)}" loading="lazy">`)
       .join('');
 
     contentHTML = `

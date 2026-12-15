@@ -95,6 +95,24 @@ body.modal-open {
   align-items: center;
 }
 
+.modal-gallery-col.modal-sketchfab-col.has-proceso {
+  justify-content: flex-start;
+  padding: 1rem;
+  gap: 1rem;
+}
+
+.modal-gallery-col.modal-sketchfab-col.has-proceso .modal-sketchfab-iframe {
+  flex-shrink: 0;
+}
+
+.modal-proceso-img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 10px;
+  flex-shrink: 0;
+}
+
 /* Animación: video contenido (nunca ocupa todo el modal) + storyboard debajo */
 .modal-gallery-col.modal-video-col {
   padding: 1rem;
