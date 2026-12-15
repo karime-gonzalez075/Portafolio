@@ -28,6 +28,15 @@ resumen: Breve descripción del proyecto.
 tipoContenido: Tipo de contenido del proyecto (galeria, sketchfab, animacion).
 embedUrl: https://sketchfab.com/models/ID_DEL_MODELO/embed
 imagenStoryboard: "assets/img/storyboard-1.webp",
+galeriaProceso: [ // opcional (varias fotos del proceso)
+// "assets/img/Animaciones/proceso_mesa_luz_1.jpg",
+// "assets/img/Animaciones/proceso_bocetos_2.jpg"
+// ],
+
+
+videosExtra: [ // opcional (otro u otros videos)
+      "assets/video/Countryballs/prueba_lapiz.mp4"
+    ],
 
 chips: Etiquetas o palabras clave que aparecen en el modal.
 detalles: Descripción detallada del proyecto.
@@ -63,13 +72,6 @@ const proyectos = [
     programas: { es: ["Tradicional", "Premiere Pro"], en: ["Traditional", "Premiere Pro"] },
     thumbnail: "assets/img/Portadas/Animaciones/Parte1_Countryballs.png",
     mediaUrl: "assets/video/Countryballs/Animation - Principio 1 y 8.mp4",
-    galeriaProceso: [ // opcional (varias fotos del proceso)
-      "assets/img/Animaciones/proceso_mesa_luz_1.jpg",
-      "assets/img/Animaciones/proceso_bocetos_2.jpg"
-    ],
-    videosExtra: [ // opcional (otro u otros videos)
-      "assets/video/Countryballs/prueba_lapiz.mp4"
-    ],
 
     resumen: {
       es: "Realizada mediante animación tradicional sobre papel, exploramos los principios de estirar, encoger y acción secundaria.",
@@ -286,23 +288,25 @@ const proyectos = [
     thumbnail: "assets/img/Portadas/Games/Mockaup.png",
     galeria: [
       {
-        es: "",
+        es: "assets/img/ES/Game/DobleTrago/Personajes_Argentina.png",
         en: ""
       },
       {
-        es: "",
+        es: "assets/img/ES/Game/DobleTrago/Personajes_Colombia.png",
         en: ""
       },
       {
-        es: "",
+        es: "assets/img/ES/Game/DobleTrago/Personajes_Mexico.png",
         en: ""
-      }
+      },
+      "assets/img/ES/Game/DobleTrago/Fondos del bar_barra.png",
+      "assets/img/ES/Game/DobleTrago/Assets_elementos.png",
+      "assets/img/ES/Game/DobleTrago/Fondos del bar.png"
     ],
 
     linkExterno: "https://samb027.itch.io/doble-trago",
     resumen: {
-      es: "Doble Trago es un videojuego educativo 2D para mayores de 14 años donde participé como " +
-          "diseñadora de personajes y assets.",
+      es: "Doble Trago es un videojuego educativo 2D para mayores de 14 años donde participé como diseñadora de personajes y assets.",
       en: "Double Shot is a 2D educational video game for ages 14 and up where I participated as a character and asset designer."
     },
 
@@ -312,25 +316,21 @@ const proyectos = [
       en: ["Character Design", "Art & Illustration"]
     },
     detalles: {
-      es: "Doble Trago es un videojuego educativo cuyo objetivo es mostrar " +
-          "las diferencias lingüísticas en los países hispanoamericanos, " +
-          "simulando un bar donde entran clientes de todos los países del " +
-          "continente americano con una solicitud. El objetivo del jugador es " +
-          "adoptar el rol de un bartender que hace cócteles con botellas que " +
-          "contienen palabras y jergas para dar respuesta a los pedidos de " +
-          "los diversos clientes, teniendo en cuenta su nacionalidad y edad.\n\n" +
-          "Mi rol durante el proyecto fue diseñar los personajes " +
-          "principales y secundarios, así como sus expresiones y atuendos, " +
-          "para cada país.",
+      es: "Doble Trago es un videojuego educativo diseñado para explorar la diversidad lingüística de Hispanoamérica a través "+
+      "de la simulación de un bar. En este espacio interactivo, el jugador asume el rol de un bartender que atiende a clientes "+
+      "de distintos países del continente, preparando cócteles a partir de botellas con palabras y jergas locales para responder "+
+      "a cada solicitud según la nacionalidad y la edad del personaje.\n\n"+
+      "Durante el desarrollo del proyecto, me encargué del diseño de los personajes principales y secundarios, así como de su "+
+      "sistema de expresiones faciales. Mi enfoque consistió en evitar estereotipos y lograr que lucieran como personas cotidianas "+
+      "y reales que podrías encontrarte en las calles de cada país.",
 
-      en: "Double Shot is an educational video game whose objective is to show " +
-          "the linguistic differences in Spanish-speaking countries, " +
-          "simulating a bar where customers from all over the American continent " +
-          "come with a request. The player's objective is to adopt the role of a bartender " +
-          "who makes cocktails with bottles containing words and slang to respond to the orders " +
-          "of the various customers, taking into account their nationality and age.\n\n" +
-          "My role during the project was to design the main and secondary characters, " +
-          "as well as their expressions and costumes, for each country."
+      en: "Double Shot is an educational video game designed to explore the linguistic diversity of Latin America through a "+
+      "bar simulation. In this interactive space, the player takes on the role of a barman who serves customers from different "+
+      "countries across the continent, mixing cocktails using bottles labelled with local words and slang to fulfil each request "+
+      "according to the character’s nationality and age.\n\n"+
+      "During the course of the project, I was responsible for designing the main and secondary characters, as well as their "+
+      "facial expression system. My approach was to avoid stereotypes and ensure they looked like ordinary, real people you "+
+      "might come across on the streets of each country."
     }
   },
 
@@ -344,7 +344,7 @@ const proyectos = [
     fecha: { es: "Trabajado en Agosto 2023", en: "Worked on in August 2023" },
     fechaISO: "2023-08",
     programas: { es: ["Tradicional", "Premiere Pro"], en: ["Traditional", "Premiere Pro"] },
-    thumbnail: "assets/img/Animaciones/Principios_2y4.png",
+    thumbnail: "assets/img/Portadas/Animaciones/GimnasiaStickman.png",
     mediaUrl: "assets/video/Animation - Principio 2 y 4.mp4",
 
     resumen: {
@@ -358,11 +358,23 @@ const proyectos = [
       en: ["Animation", "Paper animation", "Frame by frame"]
     },
     detalles: {
-      es: "Continuación de la secuencia narrativa realizada como ejercicio académico sobre los 12 principios de la animación bajo un límite de 3 segundos para contar la historia.\n" +
-          "Creada utilizando la técnica de animación clásica de papel sobre mesa de luz, como animación independiente representa el principio 2 (Anticipación) y el principio 4 (Animación pose a pose).",
+      es: "Corto de animación tradicional 2D centrado en una acrobacia sobre azoteas, desarrollado como continuación de una "+
+      "secuencia narrativa bajo el reto académico de contar una historia en un límite estricto de 3 segundos. A partir de un "+
+      "concepto espontáneo para estos dos principios de la animación, elegí un personaje tipo stickman para enfocar toda la "+
+      "atención en el movimiento y la física del salto frente a un entorno urbano dibujado a lápiz.\n\n"+
+      "Para su ejecución, dibujé la escena cuadro a cuadro en papel sobre mesa de luz y regleta, priorizando el ritmo visual "+
+      "y la claridad de la acción. En este fragmento apliqué el principio de Anticipación para cargar de impulso y peso al "+
+      "personaje antes de despegar, junto con el método de Animación Pose a Pose para estructurar con precisión los puntos "+
+      "clave de la acrobacia aérea antes de completar los cuadros intermedios.",
 
-      en: "Continuation of the narrative sequence created as an academic exercise on the 12 principles of animation under a 3-second limit to tell the story.\n" +
-          "Made using the classic animation technique of paper on a light table, as an independent animation, it represents Principle 2 (anticipation) and Principle 4 (pose to pose)."
+      en: "A traditional 2D animated short film centred on a rooftop stunt, developed as a continuation of a narrative sequence "+
+      "as part of an academic challenge to tell a story within a strict 3-second time limit. Starting from a spontaneous concept "+
+      "for these two animation pioneers, I chose a stickman-style character to focus all attention on the movement and physics of "+
+      "the jump against a pencil-drawn urban backdrop.\n\n"+
+      "To bring this to life, I drew the scene frame by frame on paper using a light table and a peg bar, prioritising visual "+
+      "timing and the clarity of the action. In this sequence, I applied the principle of Anticipation to imbue the character with "+
+      "momentum and weight before take-off, alongside the Pose-to-Pose animation method to precisely structure the key points of "+
+      "the acrobatic aerial movement before completing the in-between frames."
     }
   },
 
@@ -375,13 +387,20 @@ const proyectos = [
     titulo: { es: "La leyenda del Sombrerón", en: "The Legend of El Sombrerón" },
     fecha: { es: "Trabajado en Julio 2026", en: "Worked on in July 2026" },
     fechaISO: "2026-07",
-    programas: ["Unity", "C#"],
-    thumbnail: "assets/img/Game/El_Sombreron/Intro.png",
+    programas: ["Unity", "Visual Studio Code"],
+    thumbnail: "assets/img/Portadas/Games/Intro.png",
+
+    mediaUrl: "assets/video/TRAILER El Sombreron.mp4",
     galeria: [
-      {
-        es: "assets/img/Game/El_Sombreron/Intro.png",
-        en: "assets/img/Game/El_Sombreron/Intro_en.png"
-      }
+      "assets/img/ES/Game/El_Sombreron/Base.jpg",
+      "assets/img/ES/Game/El_Sombreron/Dama cantada.jpg",
+      "assets/img/ES/Game/El_Sombreron/El borracho.jpg",
+      "assets/img/ES/Game/El_Sombreron/El ladron.jpg",
+      "assets/img/ES/Game/El_Sombreron/El peleador.jpg",
+      "assets/img/ES/Game/El_Sombreron/el tramposo.jpg",
+      "assets/img/ES/Game/El_Sombreron/npc hombre.jpg",
+      "assets/img/ES/Game/El_Sombreron/npc mujer.jpg",
+      "assets/img/ES/Game/El_Sombreron/UI_assets.jpg"
     ],
     linkExterno: "https://zergiopc.itch.io/la-leyenda-del-sombreron",
     resumen: {
@@ -391,30 +410,167 @@ const proyectos = [
 
     tipoContenido: "galeria",
     chips: {
-      es: ["Unity", "C#", "Game Design", "UI / Narrativa"],
-      en: ["Unity", "C#", "Game Design", "UI / Narrative"]
+      es: ["Game Design", "UI", "Narrativa", "Character Design"],
+      en: ["Game Design", "UI", "Narrative", "Character Design"]
     },
     detalles: {
-      es: "En el frío altiplano cundiboyacense se encuentra la sombría figura de un jinete espectral de gran sombrero, " +
-          "que cabalga por los pueblos en las noches como un vigilante en búsqueda de los conflictivos, después de que el sol " +
-          "se oculta detrás de la cordillera, con el fin de restaurar el orden en la comunidad.\n\n" +
+      es: "Ambientado en el frío altiplano cundiboyacense, este videojuego sigue la sombría figura de un jinete espectral " +
+          "de gran sombrero, quien, después de que el sol se oculta detrás de la cordillera, recorre las calles como un vigilante " +
+          "en búsqueda de los conflictivos, con el fin de restaurar el orden en la comunidad.\n\n" +
           "Esta entidad no actúa por crueldad irracional; es una fuerza mística orientada a la corrección y la justicia comunitaria. " +
-          "Su objetivo no es llevarse las almas, sino 'cobijarse' bajo su sombrero para castigar y disolver sus vicios, actuando como " +
-          "la personificación física del remordimiento colectivizado de la región.\n\n" +
-          "Mi participación en el proyecto fue la de desarrolladora principal programando las mecánicas de juego, diseñadora de " +
-          "interfaz de usuario, la narrativa interactiva con desarrollo de personajes y creación de VFX.",
+          "Su objetivo no es llevarse las almas, sino ‘cobijarlas’ bajo su sombrero para castigar y disolver sus vicios, actuando " +
+          "como la personificación física del remordimiento colectivo de la región.\n\n" +
+          "Durante el proyecto, asumí el rol de desarrolladora principal, encargándome tanto de la arquitectura técnica como de " +
+          "programar las mecánicas de juego, además de asumir de emergencia el rol de diseño e integración de la interfaz de " +
+          "usuario (UI) para garantizar una entrega a tiempo. Paralelamente, desarrollé el trasfondo de los personajes (NPC), " +
+          "su aspecto y los efectos visuales (VFX) que ambientan el juego.",
 
-      en: "In the cold highlands of Cundiboyacense, there is the eerie figure of a spectral rider with a large hat, who rides " +
-          "through the towns at night as a vigilante in search of the unruly, after the sun sets behind the mountain range, in order " +
-          "to restore order in the community.\n\n" +
-          "This entity does not act out of irrational cruelty; it is a mystical force oriented towards correction and community justice. " +
-          "Its goal is not to take souls, but to 'shelter' under its hat to punish and dissolve their vices, acting as the physical " +
-          "personification of the collectivized remorse of the region.\n\n" +
-          "My participation in the project was as lead developer programming the game mechanics, user interface designer, " +
-          "interactive narrative with character development, and VFX creation."
+      en: "Set in the cold highlands of Cundiboyacense, this video game follows the sombre figure of a spectral horseman wearing " +
+          "a large hat, who, once the sun has set behind the mountain range, roams the streets like a night watchman in search of " +
+          "troublemakers, with the purpose of restoring order to the community.\n\n" +
+          "This entity does not act out of irrational cruelty; it is a mystical force dedicated to correction and communal justice. " +
+          "Its objective is not to take souls, rather to ‘shelter’ them under its hat in order to punish and eradicate their vices, " +
+          "acting as the physical embodiment of the region’s collective remorse.\n\n" +
+          "During the project, I took on the role of lead developer, handling both the technical architecture and the programming of " +
+          "the game mechanics, as well as stepping in at short notice to design and integrate the user interface (UI) to ensure " +
+          "on-time delivery. At the same time, I developed the backstories for the NPCs, their appearance and the visual effects (VFX) " +
+          "that set the atmosphere of the game."
     }
   },
 
+  
+  {
+    id: 9,
+    puntaje: 6,
+    categoria: "animation-2d",
+    etiqueta: { es: "Animación 2D", en: "2D Animation" },
+
+    titulo: { es: "Gota de lluvia", en: "Raindrop" },
+    fecha: { es: "Trabajado en Agosto 2023", en: "Worked on in August 2023" },
+    fechaISO: "2023-08",
+    programas: { es: ["Tradicional", "Premiere Pro"], en: ["Traditional", "Premiere Pro"] },
+    thumbnail: "assets/img/Portadas/Animaciones/GotadeAgua.png",
+    mediaUrl: "assets/video/Animation - Principio 6 y 11.mp4",
+
+    resumen: {
+      es: "Realizada mediante animación tradicional sobre papel, exploramos los principios de acelerar, desacelerar y dibujo sólido",
+      en: "Created using traditional animation on paper, we explored the principles of Slow in & slow out and solid drawings"
+    },
+
+    tipoContenido: "animacion",
+    chips: {
+      es: ["Animación", "Animación en papel", "Cuadro a cuadro"],
+      en: ["Animation", "Paper animation", "Frame by frame"]
+    },
+    detalles: {
+      es: "Corto independiente de animación tradicional 2D centrado en la caída de una gota de lluvia desde la rama "+
+      "de un árbol, desarrollado dentro de una serie de ejercicios académicos sobre los 12 principios de la animación "+
+      "bajo un límite estricto de 3 segundos. Concebida como una pieza autoconclusiva, la escena transmite la delicadeza "+
+      "y la física del agua en un entorno natural ilustrado a lápiz.\n\n"+
+      "Para su ejecución, trabajé cuadro a cuadro utilizando la técnica clásica de papel sobre mesa de luz y regleta, "+
+      "enfocándome en dominar dos principios fundamentales del movimiento: Acelerar y desacelerar, controlando la tensión "+
+      "inicial cuando la gota se forma y se desprende lentamente de la rama antes de ganar velocidad en caída libre; y "+
+      "Dibujo Sólido, manteniendo la tridimensionalidad, el volumen y la perspectiva tanto de la gota en movimiento como "+
+      "de la corteza y las ramas del árbol.",
+
+      en: "An independent 2D traditional animation short film focusing on a raindrop falling from a tree branch, created "+
+      "as part of a series of academic exercises on the 12 principles of animation, within a strict 3-second time limit. "+
+      "Conceived as a self-contained piece, the scene conveys the delicacy and physics of water in a natural setting "+
+      "illustrated in pencil.\n\n"+
+      "To create it, I worked frame by frame using the classic technique of paper on a light table and a ruler, focusing "+
+      "on mastering two fundamental principles of movement: Slow In and Slow Out, controlling the initial tension as the "+
+      "droplet forms and slowly detaches from the branch before gaining speed in free fall; and solid drawing, maintaining "+
+      "the three-dimensionality, volume and perspective of both the moving drop and the tree’s bark and branches."
+    }
+  },
+
+  {
+    id: 10,
+    puntaje: 5,
+    categoria: "animation-2d",
+    etiqueta: { es: "Animación 2D", en: "2D Animation" },
+
+    titulo: { es: "Blueprint Vs. Modelado de marioneta", en: "Blueprint Vs. Puppet Modeling" },
+    fecha: { es: "Trabajado en Agosto 2023", en: "Worked on in August 2023" },
+    fechaISO: "2023-08",
+    programas: { es: ["Tradicional", "Premiere Pro"], en: ["Traditional", "Premiere Pro"] },
+    thumbnail: "assets/img/Portadas/Animaciones/Blueprint VS Modelado.png",
+    mediaUrl: "assets/video/Blueprint Vs. Modelado.mp4",
+    galeria: [
+      {
+        es: "assets/img/ES/Marioneta_Peru.png",
+        en: "assets/img/EN/Puppet_Peru.png"
+      }
+    ],
+
+    resumen: {
+      es: "Muestra de muñeco base modelado a mano con su plano técnico",
+      en: "Sample of a hand-modelled base doll with its blueprint"
+    },
+
+    tipoContenido: "animacion",
+    chips: {
+      es: ["Animación"],
+      en: ["Animation"]
+    },
+    detalles: {
+      es: "Presentación comparativa entre el plano técnico y la marioneta física terminada para animación stop-motion, " +
+          "mostrada mediante un giro continuo de 360° sobre su propio eje. Esta rotación permite apreciar la fidelidad volumétrica " +
+          "entre el diseño 2D y la escultura desde todos sus ángulos: frente, tres cuartos frontal, perfil, tres cuartos posterior " +
+          "y espalda, tanto hacia la derecha como hacia la izquierda.\n\n" +
+          "Para la fabricación del personaje, construí primero un esqueleto interno articulado con alambre dulce que permite posar " +
+          "y animar sus extremidades con precisión. Sobre esta estructura base, modelé a mano los volúmenes, el rostro y el vestuario " +
+          "en porcelanicrón, cuidando cada proporción para trasladar fielmente las líneas guía del plano a un modelo tridimensional funcional.",
+
+      en: "A comparative presentation of the blueprint and the finished physical puppet for stop-motion animation, " +
+          "shown via a continuous 360° rotation around its own axis. This rotation allows the volumetric fidelity between " +
+          "the 2D design and the sculpture to be appreciated from all angles: front, three-quarter front, profile, three-quarter " +
+          "rear and back, both to the right and to the left.\n\n" +
+          "To create the character, I first constructed an internal articulated skeleton using soft wire, which allows the limbs " +
+          "to be posed and animated with precision. On top of this base structure, I hand-modelled the body, face and costume in " +
+          "Porcelanicrón, paying close attention to every proportion to faithfully translate the guide lines from the sketch into " +
+          "a functional three-dimensional model."
+    }
+  },
+  {
+    id: 11,
+    puntaje: 9,
+    categoria: "character-illustration",
+    etiqueta: { es: "Personaje ilustrado", en: "Character Illustration" },
+
+    titulo: { es: "Ilustración Janus Cat", en: "Illustration Janus Cat" },
+    fecha: { es: "Trabajado en Noviembre 2026", en: "Worked on in November 2026" },
+    fechaISO: "2026-11",
+    programas: { es: ["Clip Studio Paint"], en: ["Clip Studio Paint"] },
+    thumbnail: "assets/img/Ilustraciones/Janus Cat/Janus cat.jpg",
+
+    galeria: ["assets/img/Ilustraciones/Janus Cat/Janus cat.jpg", "assets/img/Ilustraciones/Janus Cat/Janus cat_silueta.jpg",
+              "assets/img/Ilustraciones/Janus Cat/Janus cat_Blackwhite.jpg", "assets/img/Ilustraciones/Janus Cat/Janus cat_lineart.jpg"],
+    resumen: {
+      es: "Ilustración digital de un gato de dos cabezas, explorando nuevos estilos y modelos",
+      en: "Digital illustration of a two-headed cat, exploring new styles and designs"
+    },
+    tipoContenido: "galeria",
+    chips: {
+      es: ["Ilustración"],
+      en: ["Illustration"]
+    },
+    detalles: {
+      es: "Esta ilustración nació a partir de un pedido bonus dejado en los comentarios de Tumblr, donde un usuario pidió ver cómo se vería " +
+          "un gato de dos cabezas (Janus Cat) dibujado en mi estilo.\n\n" +
+          "Funcionó como medio para explorar distintas elecciones del diseño y modelo de lo típico, donde se terminó desarrollando diferentes " +
+          "acabados, como lo sería la versión blanco y negro, siluetas en colores y colores sólidos con lineart.",
+
+      en: "This illustration came about as a result of a bonus request left in the comments on Tumblr, where a user asked to see what a " +
+          "two-headed cat (Janus Cat) would look like drawn in my style.\n\n" +
+          "It served as a way to explore different design and stylistic choices within the typical framework, which led to the development of " +
+          "various finishes, such as the black-and-white version, coloured silhouettes and solid colours with line art."
+    }
+  },
+];
+
+
+/*
   {
     id: 9,
     puntaje: 5,
@@ -423,25 +579,26 @@ const proyectos = [
     titulo: { es: "Diorama de fantasía", en: "Fantasy Diorama" },
     fecha: { es: "Trabajado en Noviembre 2026", en: "Worked on in November 2026" },
     fechaISO: "2026-11",
-    programas: ["Maya 3D", "Substance Painter", "Sketchfab"],
-    thumbnail: "assets/img/Sketchfab/DioramaFantasia.png",
+    programas: ["Maya 3D", "Sketchfab"],
+    thumbnail: "assets/img/Portadas/Sketchfab/DioramaFantasia.png",
     resumen: {
-      es: "Modelado, animado, UV mapping, texturizado y renderizado",
-      en: "Modeling, animating, UV mapping, texturing and rendering."
+      es: "Se diseñó, a partir de un sketch, un diorama de fantasía de la habitación de un castillo",
+      en: "A fantasy diorama of a castle room was designed from a sketch"
     },
 
     tipoContenido: "sketchfab",
     embedUrl: "https://sketchfab.com/models/8896f6e4c88e4d97b585d961f65726d0/embed",
     chips: {
-      es: ["Modelos 3D", "Animación 3D", "Render", "Mapas de UV", "Texturizado"],
-      en: ["3D Models", "3D Animation", "Render", "UV Mapping", "Texturing"]
+      es: ["Modelos 3D"],
+      en: ["3D Models"]
     },
 
     detalles: {
-      es: "Se diseñó, a partir de un sketch, un diorama de fantasía de la habitación de un castillo, con animación y renderizado de luces y materiales.",
-      en: "A fantasy diorama of a castle room was designed from a sketch, with animation and rendering of lights and materials."
+      es: "",
+      en: ""
     }
   },
+
 
   {
     id: 10,
@@ -471,105 +628,7 @@ const proyectos = [
     }
   },
 
-  {
-    id: 11,
-    puntaje: 6,
-    categoria: "animation-2d",
-    etiqueta: { es: "Animación 2D", en: "2D Animation" },
-
-    titulo: { es: "Gota de lluvia", en: "Raindrop" },
-    fecha: { es: "Trabajado en Agosto 2023", en: "Worked on in August 2023" },
-    fechaISO: "2023-08",
-    programas: { es: ["Tradicional", "Premiere Pro"], en: ["Traditional", "Premiere Pro"] },
-    thumbnail: "assets/img/Animaciones/Principios_6y11.png",
-    mediaUrl: "assets/video/Animation - Principio 6 y 11.mp4",
-
-    resumen: {
-      es: "Realizada mediante animación tradicional sobre papel, exploramos los principios de acelerar, desacelerar y dibujo sólido",
-      en: "Created using traditional animation on paper, we explored the principles of Slow in & slow out and solid drawings"
-    },
-
-    tipoContenido: "animacion",
-    chips: {
-      es: ["Animación", "Animación en papel", "Cuadro a cuadro"],
-      en: ["Animation", "Paper animation", "Frame by frame"]
-    },
-    detalles: {
-      es: "Continuación de la secuencia narrativa realizada como ejercicio académico sobre los 12 principios de la animación bajo un límite de 3 segundos para contar la historia.\n" +
-          "Creada utilizando la técnica de animación clásica de papel sobre mesa de luz, como animación independiente representa el principio 6 (acelerar y desacelerar) y el principio 11 (dibujo sólido).",
-
-      en: "Continuation of the narrative sequence created as an academic exercise on the 12 principles of animation under a 3-second limit to tell the story.\n" +
-          "Made using the classic animation technique of paper on a light table, as an independent animation, it represents Principle 6 (Slow in & slow out) and Principle 11 (solid drawings)."
-    }
-  },
-
-  {
-    id: 12,
-    puntaje: 5,
-    categoria: "animation-2d",
-    etiqueta: { es: "Animación 2D", en: "2D Animation" },
-
-    titulo: { es: "Blueprint Vs. Modelado de marioneta", en: "Blueprint Vs. Puppet Modeling" },
-    fecha: { es: "Trabajado en Agosto 2023", en: "Worked on in August 2023" },
-    fechaISO: "2023-08",
-    programas: { es: ["Tradicional", "Premiere Pro"], en: ["Traditional", "Premiere Pro"] },
-    thumbnail: "assets/img/Animaciones/Blueprint VS Modelado.png",
-    mediaUrl: "assets/video/Blueprint Vs. Modelado.mp4",
-
-    resumen: {
-      es: "Muestra de muñeco base modelado a mano con su plano técnico",
-      en: "Sample of a hand-modelled base doll with its blueprint"
-    },
-
-    tipoContenido: "animacion",
-    chips: {
-      es: ["Animación"],
-      en: ["Animation"]
-    },
-    detalles: {
-      es: "En proceso...",
-      en: "In process..."
-    }
-  },
-  {
-    id: 13,
-    puntaje: 9,
-    categoria: "character-illustration",
-    etiqueta: { es: "Personaje ilustrado", en: "Character Illustration" },
-
-    titulo: { es: "Ilustración Janus Cat", en: "Illustration Janus Cat" },
-    fecha: { es: "Trabajado en Noviembre 2026", en: "Worked on in November 2026" },
-    fechaISO: "2026-11",
-    programas: { es: ["Clip Studio Paint"], en: ["Clip Studio Paint"] },
-    thumbnail: "assets/img/Ilustraciones/Janus Cat/Janus cat.jpg",
-
-    galeria: ["assets/img/Ilustraciones/Janus Cat/Janus cat.jpg", "assets/img/Ilustraciones/Janus Cat/Janus cat_silueta.jpg",
-              "assets/img/Ilustraciones/Janus Cat/Janus cat_Blackwhite.jpg", "assets/img/Ilustraciones/Janus Cat/Janus cat_lineart.jpg"],
-    resumen: {
-      es: "Ilustración digital de un gato de dos cabezas, explorando nuevos estilos y modelos",
-      en: "Digital illustration of a two-headed cat, exploring new styles and designs"
-    },
-    tipoContenido: "galeria",
-    chips: {
-      es: ["Ilustración", "Animales"],
-      en: ["Illustration", "Animals"]
-    },
-    detalles: {
-      es: "Esta ilustración nació a partir de un pedido bonus dejado en los comentarios de Tumblr, donde un usuario pidió ver cómo se vería " +
-          "un gato de dos cabezas (Janus Cat) dibujado en mi estilo.\n\n" +
-          "Funcionó como medio para explorar distintas elecciones del diseño y modelo de lo típico, donde se terminó desarrollando diferentes " +
-          "acabados, como lo sería la versión blanco y negro, siluetas en colores y colores sólidos con lineart.",
-
-      en: "This illustration came about as a result of a bonus request left in the comments on Tumblr, where a user asked to see what a " +
-          "two-headed cat (Janus Cat) would look like drawn in my style.\n\n" +
-          "It served as a way to explore different design and stylistic choices within the typical framework, which led to the development of " +
-          "various finishes, such as the black-and-white version, coloured silhouettes and solid colours with line art."
-    }
-  },
-];
-
-
-
+  */
 
 /*
 Ideas de proyectos anteriores (guardadas como referencia; ya no se usan):

@@ -113,7 +113,7 @@ body.modal-open {
   flex-shrink: 0;
 }
 
-/* Animación: video contenido (nunca ocupa todo el modal) + storyboard debajo */
+/* Animación / video + imágenes debajo */
 .modal-gallery-col.modal-video-col {
   padding: 1rem;
   gap: 1rem;

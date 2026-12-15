@@ -878,41 +878,46 @@ function openProjectModal(p, listContext = proyectos, index = 0) {
           ${linkBtn}
         </div>
       </div>`;
-  } else if (p.tipoContenido === 'animacion') {
-    const storyboardImg = p.imagenStoryboard
-      ? `<img src="${p.imagenStoryboard}" alt="Storyboard" loading="lazy">`
-      : '';
-    contentHTML = `
-      <div class="modal-split-body">
-        <div class="modal-gallery-col modal-video-col">
-          <video class="modal-video" controls autoplay muted loop playsinline src="${p.mediaUrl}"></video>
-          ${storyboardImg}
-        </div>
-        <div class="modal-info-col">
-          <h2 class="modal-project-title">${t(p.titulo)}</h2>
-          <p class="modal-project-desc">${t(p.detalles)}</p>
-          ${p.guionTexto ? `<pre class="script-box">${t(p.guionTexto)}</pre>` : ''}
-          <div class="modal-chips">${chipsHTML}</div>
-          ${linkBtn}
-        </div>
-      </div>`;
   } else {
-    const imgs = (p.galeria && p.galeria.length > 0)
+    // Video/tráiler arriba (si existe) y galería / proceso / storyboard debajo
+    const videoSrc = p.mediaUrl ? t(p.mediaUrl) : '';
+    const trailerHTML = videoSrc
+      ? `<video class="modal-video" controls autoplay muted loop playsinline src="${videoSrc}"></video>`
+      : '';
+
+    const rawGaleria = Array.isArray(p.galeria)
       ? p.galeria
-      : [p.mediaUrl || p.thumbnail];
+      : (p.galeria && typeof p.galeria === 'object' ? (p.galeria[currentLang] || p.galeria.es || []) : []);
+    const procesoList = Array.isArray(p.galeriaProceso) ? p.galeriaProceso : [];
+    const storyboardList = p.imagenStoryboard ? [p.imagenStoryboard] : [];
+
+    const imgs = rawGaleria.length > 0
+      ? [...rawGaleria, ...procesoList, ...storyboardList]
+      : (procesoList.length > 0 || storyboardList.length > 0)
+        ? [...procesoList, ...storyboardList]
+        : (videoSrc ? [] : [p.thumbnail]);
 
     const galleryHTML = imgs
+      .filter(Boolean)
       .map(src => `<img ${imgAttrs(src)} alt="${t(p.titulo)}" loading="lazy">`)
       .join('');
 
+    const scriptHTML = p.guionTexto
+      ? `<pre class="script-box">${t(p.guionTexto)}</pre>`
+      : '';
+
+    const colClass = videoSrc ? 'modal-gallery-col modal-video-col' : 'modal-gallery-col';
+
     contentHTML = `
       <div class="modal-split-body">
-        <div class="modal-gallery-col">
+        <div class="${colClass}">
+          ${trailerHTML}
           ${galleryHTML}
         </div>
         <div class="modal-info-col">
           <h2 class="modal-project-title">${t(p.titulo)}</h2>
           <p class="modal-project-desc">${t(p.detalles)}</p>
+          ${scriptHTML}
           <div class="modal-chips">${chipsHTML}</div>
           ${linkBtn}
         </div>
