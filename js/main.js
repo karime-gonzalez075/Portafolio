@@ -1,68 +1,90 @@
-const featuredGrid = document.getElementById('featured-grid');
-const allProjectsGrid = document.getElementById('all-projects-grid');
-const allProjectsCounter = document.getElementById('all-projects-counter');
-const featuredSubtitle = document.getElementById('featured-subtitle');
-const techGrid = document.getElementById('tech-grid');
-const softSkillsList = document.getElementById('soft-skills-list');
-const pricingTableBody = document.getElementById('pricing-table-body');
-const paymentMethodsGrid = document.getElementById('payment-methods-grid');
-const profilesGrid = document.getElementById('profiles-grid');
+/* =========================================================
+   1. REFERENCIAS AL DOM
+   ========================================================= */
+const $ = (id) => document.getElementById(id);
 
-const cvStudiesList = document.getElementById('cv-studies-list');
-const cvExperienceList = document.getElementById('cv-experience-list');
-const cvDiplomadosList = document.getElementById('cv-diplomas-list');
-const printCvBtn = document.getElementById('print-cv-btn');
-
-const commCarouselTrack = document.getElementById('comm-carousel-track');
-const commCarouselDots = document.getElementById('comm-carousel-dots');
-const commCarouselCounter = document.getElementById('comm-carousel-counter');
-const commCarouselPrev = document.getElementById('comm-carousel-prev');
-const commCarouselNext = document.getElementById('comm-carousel-next');
-
-const contactForm = document.getElementById('contact-message-form');
-const senderNameInput = document.getElementById('sender-name');
-const messageSubjectInput = document.getElementById('message-subject');
-const preferredChannelSelect = document.getElementById('preferred-channel');
-const senderContactInput = document.getElementById('sender-contact');
-const messageBodyInput = document.getElementById('message-body');
-const acceptTermsInput = document.getElementById('accept-terms-checkbox');
-const formFeedback = document.getElementById('form-feedback');
-
+// Inicio y proyectos
+const featuredGrid = $('featured-grid');
+const allProjectsGrid = $('all-projects-grid');
+const allProjectsCounter = $('all-projects-counter');
 const featuredFilterBtns = document.querySelectorAll('#featured-filter-container .filter-btn');
 const allFilterBtns = document.querySelectorAll('#all-filter-container .filter-btn');
 
-// Controles del botón y panel de filtros avanzados en Todos los Proyectos
-const advancedFilterToggle = document.getElementById('advanced-filter-toggle');
-const advancedFilterPanel = document.getElementById('advanced-filter-panel');
-const activeAdvancedCount = document.getElementById('active-advanced-count');
-const sortDateSelect = document.getElementById('sort-date-select');
-const filterChipSelect = document.getElementById('filter-chip-select');
-const filterToolSelect = document.getElementById('filter-tool-select');
-const resetAdvancedFiltersBtn = document.getElementById('reset-advanced-filters');
+// Botón y panel de filtros (existen en Inicio y en Proyectos)
+const advancedFilterToggle = $('advanced-filter-toggle');
+const advancedFilterPanel = $('advanced-filter-panel');
+const activeAdvancedCount = $('active-advanced-count');
+const sortDateSelect = $('sort-date-select');
+const filterChipSelect = $('filter-chip-select');
+const filterToolSelect = $('filter-tool-select');
+const resetAdvancedFiltersBtn = $('reset-advanced-filters');
 
-const modal = document.getElementById('project-modal');
-const modalBody = document.getElementById('modal-body');
-const closeModal = document.getElementById('close-modal');
-const menuToggle = document.getElementById('menu-toggle');
-const navMenu = document.getElementById('nav-menu');
-const langToggle = document.getElementById('lang-toggle');
+// Ventana de proyecto
+const modal = $('project-modal');
+const modalBody = $('modal-body');
+const closeModal = $('close-modal');
 
-const TRADUCCIONES_ACTIVAS = true; // Cambiar a true si se quiere usar traducciones dinámicas
+// Sobre mí, CV, comisiones y perfiles
+const techGrid = $('tech-grid');
+const softSkillsList = $('soft-skills-list');
+const cvStudiesList = $('cv-studies-list');
+const cvExperienceList = $('cv-experience-list');
+const cvDiplomadosList = $('cv-diplomas-list');
+const printCvBtn = $('print-cv-btn');
+const pricingTableBody = $('pricing-table-body');
+const paymentMethodsGrid = $('payment-methods-grid');
+const profilesGrid = $('profiles-grid');
+const commCarouselTrack = $('comm-carousel-track');
+const commCarouselDots = $('comm-carousel-dots');
+const commCarouselPrev = $('comm-carousel-prev');
+const commCarouselNext = $('comm-carousel-next');
+
+// Contacto
+const contactForm = $('contact-message-form');
+const senderNameInput = $('sender-name');
+const messageSubjectInput = $('message-subject');
+const preferredChannelSelect = $('preferred-channel');
+const senderContactInput = $('sender-contact');
+const messageBodyInput = $('message-body');
+const acceptTermsInput = $('accept-terms-checkbox');
+const formFeedback = $('form-feedback');
+
+// Navegación e idioma
+const menuToggle = $('menu-toggle');
+const navMenu = $('nav-menu');
+const langToggle = $('lang-toggle');
+
+
+/* =========================================================
+   2. ESTADO
+   ========================================================= */
+const TRADUCCIONES_ACTIVAS = true; // false = la página queda solo en español y se oculta el botón EN/ES
 
 let currentLang = TRADUCCIONES_ACTIVAS ? (localStorage.getItem('portfolioLang') || 'es') : 'es';
 let currentFeaturedFilter = 'general';
 let currentAllFilter = 'all';
-let currentDateSort = 'score'; // 'score' = mejor calificado primero, 'desc' = más reciente primero, 'asc' = más antigua primero
+let currentDateSort = 'score'; // 'score' = mejor calificado primero, 'desc' = más reciente, 'asc' = más antiguo
 let currentChipFilter = 'all';
 let currentToolFilter = 'all';
 let currentCarouselIndex = 0;
 
 let activeModalList = [];
 let activeModalIndex = -1;
+let activeVersionImgs = null; // imágenes de la galería con versiones abierta en el modal
+let activeModalTitle = '';
 
-/* ---------- Utilidades ---------- */
+// Cada ventana que se puede cerrar con Escape registra aquí una función que devuelve true si cerró algo
+const escapeHandlers = [];
+document.addEventListener('keydown', (e) => {
+  if (e.key === 'Escape') escapeHandlers.some((cerrar) => cerrar());
+});
 
-// Traductor
+
+/* =========================================================
+   3. UTILIDADES
+   ========================================================= */
+
+// Traductor: acepta una clave del diccionario o un objeto { es: "...", en: "..." }
 function t(objOrKey) {
   if (typeof objOrKey === 'object' && objOrKey !== null) {
     const val = objOrKey[currentLang] || objOrKey.es;
@@ -72,14 +94,21 @@ function t(objOrKey) {
   return (dict && dict[objOrKey]) || objOrKey;
 }
 
-// Devuelve siempre un array (para chips u otros campos que pueden ser string o array)
 function toArray(val) {
   if (Array.isArray(val)) return val;
   return val ? [val] : [];
 }
 
+// Lista que puede venir como array o como { es: [...], en: [...] }
+function localizedList(value) {
+  const raw = value && typeof value === 'object' && !Array.isArray(value)
+    ? (value[currentLang] || value.es)
+    : value;
+  return toArray(raw);
+}
+
 // Ruta de imagen según el idioma: acepta "ruta.png" o { es: "ruta.png", en: "ruta_en.png" }
-// Si la imagen en inglés no carga, vuelve a mostrar la de español
+// Si la imagen en inglés no carga (o está vacía), se muestra la de español
 function imgAttrs(value) {
   const src = t(value);
   const original = typeof value === 'object' && value !== null ? value.es : src;
@@ -87,35 +116,24 @@ function imgAttrs(value) {
   return `src="${src}"${fallback}`;
 }
 
-// Funciona si categoria es string o array de strings
 function matchesCategory(p, filtro) {
-  const cats = Array.isArray(p.categoria) ? p.categoria : [p.categoria];
-  return cats.includes(filtro);
+  return toArray(p.categoria).includes(filtro);
 }
 
-// Obtiene los chips de un proyecto como array de strings
+function cleanStrings(list) {
+  return list.map((s) => String(s).trim()).filter(Boolean);
+}
+
 function getProjectChips(p) {
-  if (!p.chips) return [];
-  const raw = typeof p.chips === 'object' && !Array.isArray(p.chips)
-    ? (p.chips[currentLang] || p.chips.es)
-    : p.chips;
-  return toArray(raw).map(s => String(s).trim()).filter(Boolean);
+  return cleanStrings(localizedList(p.chips));
 }
 
-// Obtiene los programas utilizados en un proyecto (usa p.programas si existe; si no, toma chips)
+// Programas o técnicas (si el proyecto no los indica, se usan sus etiquetas)
 function getProjectTools(p) {
-  if (p.programas) {
-    const raw = typeof p.programas === 'object' && !Array.isArray(p.programas)
-      ? (p.programas[currentLang] || p.programas.es)
-      : p.programas;
-    return toArray(raw).map(s => String(s).trim()).filter(Boolean);
-  }
-  return getProjectChips(p);
+  return p.programas ? cleanStrings(localizedList(p.programas)) : getProjectChips(p);
 }
 
-
-
-// Convierte fechaISO o fecha de texto a timestamp numérico para ordenar ascendente/descendente
+// fechaISO ("AAAA-MM") o texto de fecha convertido a número para poder ordenar
 function getProjectTimestamp(p) {
   if (p.fechaISO) {
     const parsed = Date.parse(p.fechaISO);
@@ -128,6 +146,10 @@ function getProjectTimestamp(p) {
   return Number.isNaN(parsedFallback) ? 0 : parsedFallback;
 }
 
+
+/* =========================================================
+   4. IDIOMA (textos fijos del HTML)
+   ========================================================= */
 function applyStaticTranslations() {
   document.documentElement.lang = currentLang;
 
@@ -136,9 +158,8 @@ function applyStaticTranslations() {
     return;
   }
 
-  document.querySelectorAll('[data-i18n]').forEach(el => {
-    const key = el.dataset.i18n;
-    const translated = t(key);
+  document.querySelectorAll('[data-i18n]').forEach((el) => {
+    const translated = t(el.dataset.i18n);
     if (el.tagName === 'TITLE') {
       document.title = translated;
     } else {
@@ -146,32 +167,34 @@ function applyStaticTranslations() {
     }
   });
 
-  // Atributos traducibles
-  document.querySelectorAll('[data-i18n-placeholder]').forEach(el => {
-    el.setAttribute('placeholder', t(el.dataset.i18nPlaceholder));
+  // data-i18n-xxx => atributo xxx traducido
+  const atributos = {
+    'data-i18n-placeholder': 'placeholder',
+    'data-i18n-aria': 'aria-label',
+    'data-i18n-alt': 'alt',
+    'data-i18n-title': 'title'
+  };
+  Object.entries(atributos).forEach(([marca, atributo]) => {
+    document.querySelectorAll(`[${marca}]`).forEach((el) => {
+      el.setAttribute(atributo, t(el.getAttribute(marca)));
+    });
   });
-  document.querySelectorAll('[data-i18n-aria]').forEach(el => {
-    el.setAttribute('aria-label', t(el.dataset.i18nAria));
-  });
-  document.querySelectorAll('[data-i18n-alt]').forEach(el => {
-    el.setAttribute('alt', t(el.dataset.i18nAlt));
-  });
-  document.querySelectorAll('[data-i18n-title]').forEach(el => {
-    el.setAttribute('title', t(el.dataset.i18nTitle));
-  });
-  document.querySelectorAll('[data-i18n-asunto]').forEach(el => {
+
+  document.querySelectorAll('[data-i18n-asunto]').forEach((el) => {
     el.setAttribute('href', 'contacto.html?asunto=' + encodeURIComponent(t(el.dataset.i18nAsunto)));
   });
 
-  if (langToggle) {
-    langToggle.textContent = currentLang === 'es' ? 'EN' : 'ES';
-  }
+  if (langToggle) langToggle.textContent = currentLang === 'es' ? 'EN' : 'ES';
 }
 
-// Al cargar: va a la sección del enlace (#demo-reel, #portfolio...) o, si no hay, al inicio de la página
-if ('scrollRestoration' in history) {
-  history.scrollRestoration = 'manual';
-}
+
+/* =========================================================
+   5. NAVEGACIÓN
+   ========================================================= */
+
+// Al cargar: va a la sección del enlace (#demo-reel, #portfolio...) o, si no hay, al inicio
+if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
+
 function irAlDestinoDelEnlace() {
   if (location.hash) {
     let destino = null;
@@ -187,11 +210,7 @@ function irAlDestinoDelEnlace() {
   }
   window.scrollTo(0, 0);
 }
-window.addEventListener('load', () => {
-  setTimeout(irAlDestinoDelEnlace, 0);
-});
-
-// Menú móvil
+window.addEventListener('load', () => setTimeout(irAlDestinoDelEnlace, 0));
 
 if (menuToggle && navMenu) {
   menuToggle.addEventListener('click', () => {
@@ -199,7 +218,7 @@ if (menuToggle && navMenu) {
     menuToggle.setAttribute('aria-expanded', String(isOpen));
   });
 
-  navMenu.querySelectorAll('a').forEach(link => {
+  navMenu.querySelectorAll('a').forEach((link) => {
     link.addEventListener('click', () => {
       navMenu.classList.remove('open');
       menuToggle.setAttribute('aria-expanded', 'false');
@@ -207,21 +226,18 @@ if (menuToggle && navMenu) {
   });
 }
 
-if (printCvBtn) {
-  printCvBtn.addEventListener('click', () => {
-    window.print();
-  });
-}
+if (printCvBtn) printCvBtn.addEventListener('click', () => window.print());
 
-// Contacto
+
+/* =========================================================
+   6. CONTACTO
+   ========================================================= */
+const ENDPOINT_ENVIO = 'https://formsubmit.co/ajax/karidash2002@gmail.com';
 
 function prefillSubjectFromUrl() {
   if (!messageSubjectInput) return;
-  const params = new URLSearchParams(window.location.search);
-  const asuntoParam = params.get('asunto');
-  if (asuntoParam && !messageSubjectInput.value) {
-    messageSubjectInput.value = asuntoParam;
-  }
+  const asunto = new URLSearchParams(window.location.search).get('asunto');
+  if (asunto && !messageSubjectInput.value) messageSubjectInput.value = asunto;
 }
 
 function showFormFeedback(msg) {
@@ -240,69 +256,151 @@ function getFormData() {
   };
 }
 
-const ENDPOINT_ENVIO = 'https://formsubmit.co/ajax/karidash2002@gmail.com';
+async function sendContactForm() {
+  const data = getFormData();
+
+  if (!data.name || !data.subject || !data.channel || !data.contactDetail || !data.body) {
+    showFormFeedback(t('msg_missing_fields'));
+    return;
+  }
+
+  if (acceptTermsInput && !acceptTermsInput.checked) {
+    showFormFeedback(t('terms_required'));
+    acceptTermsInput.focus();
+    return;
+  }
+
+  const submitBtn = contactForm.querySelector('button[type="submit"]');
+  if (submitBtn) submitBtn.disabled = true;
+  showFormFeedback(t('msg_sending'));
+
+  try {
+    const res = await fetch(ENDPOINT_ENVIO, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+      body: JSON.stringify({
+        name: data.name,
+        subject: data.subject,
+        preferred_channel: data.channel,
+        contact: data.contactDetail,
+        message: data.body,
+        terms_accepted: 'yes',
+        language: currentLang,
+        _subject: `Nuevo mensaje del portafolio: ${data.subject}`,
+        _template: 'table',
+        _captcha: 'false'
+      })
+    });
+    const result = await res.json().catch(() => ({}));
+    const rechazado = result.success === false || result.success === 'false';
+
+    if (res.ok && !rechazado) {
+      contactForm.reset();
+      showFormFeedback(t('msg_endpoint_sent'));
+    } else {
+      console.warn('No se pudo enviar el formulario:', result.message || res.status);
+      showFormFeedback(t('msg_endpoint_error'));
+    }
+  } catch (err) {
+    console.warn('No se pudo enviar el formulario:', err);
+    showFormFeedback(t('msg_endpoint_error'));
+  } finally {
+    if (submitBtn) submitBtn.disabled = false;
+  }
+}
 
 if (contactForm) {
-  contactForm.addEventListener('submit', async (e) => {
+  contactForm.addEventListener('submit', (e) => {
     e.preventDefault();
-    const data = getFormData();
-
-    if (!data.name || !data.subject || !data.channel || !data.contactDetail || !data.body) {
-      showFormFeedback(t('msg_missing_fields'));
-      return;
-    }
-
-    if (acceptTermsInput && !acceptTermsInput.checked) {
-      showFormFeedback(t('terms_required'));
-      acceptTermsInput.focus();
-      return;
-    }
-
-    const submitBtn = contactForm.querySelector('button[type="submit"]');
-    if (submitBtn) submitBtn.disabled = true;
-    showFormFeedback(t('msg_sending'));
-
-    try {
-      const res = await fetch(ENDPOINT_ENVIO, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
-        body: JSON.stringify({
-          name: data.name,
-          subject: data.subject,
-          preferred_channel: data.channel,
-          contact: data.contactDetail,
-          message: data.body,
-          terms_accepted: 'yes',
-          language: currentLang,
-          _subject: `Nuevo mensaje del portafolio: ${data.subject}`,
-          _template: 'table',
-          _captcha: 'false'
-        })
-      });
-      const result = await res.json().catch(() => ({}));
-      const rechazado = result.success === false || result.success === 'false';
-      if (res.ok && !rechazado) {
-        contactForm.reset();
-        showFormFeedback(t('msg_endpoint_sent'));
-      } else {
-        console.warn('No se pudo enviar el formulario:', result.message || res.status);
-        showFormFeedback(t('msg_endpoint_error'));
-      }
-    } catch (err) {
-      console.warn('No se pudo enviar el formulario:', err);
-      showFormFeedback(t('msg_endpoint_error'));
-    } finally {
-      if (submitBtn) submitBtn.disabled = false;
-    }
+    sendContactForm();
   });
 }
 
-// Carrusel circular
 
+/* =========================================================
+   7. TÉRMINOS Y CONDICIONES (ventana emergente)
+   ========================================================= */
+function initTermsModal() {
+  if (!document.querySelector('[data-open-terms]') && !contactForm) return;
+
+  const termsModal = document.createElement('div');
+  termsModal.id = 'terms-modal';
+  termsModal.className = 'terms-modal-backdrop hidden';
+  termsModal.setAttribute('role', 'dialog');
+  termsModal.setAttribute('aria-modal', 'true');
+  termsModal.setAttribute('aria-labelledby', 'terms-modal-title');
+  termsModal.innerHTML = `
+    <div class="terms-modal-box">
+      <div class="terms-modal-header">
+        <h3 id="terms-modal-title"></h3>
+        <button type="button" id="close-terms-modal-btn" class="terms-modal-close">✕</button>
+      </div>
+      <div class="terms-modal-body"></div>
+      <div class="terms-modal-footer">
+        <button type="button" id="accept-and-close-terms-btn" class="btn-secondary"></button>
+        <button type="button" id="close-terms-modal-footer-btn" class="btn-primary"></button>
+      </div>
+    </div>
+  `;
+  document.body.appendChild(termsModal);
+
+  const closeBtn = termsModal.querySelector('#close-terms-modal-btn');
+  const acceptBtn = termsModal.querySelector('#accept-and-close-terms-btn');
+  const closeFooterBtn = termsModal.querySelector('#close-terms-modal-footer-btn');
+
+  function refreshText() {
+    termsModal.querySelector('#terms-modal-title').textContent = t('terms_modal_title');
+    closeBtn.setAttribute('aria-label', t('terms_close_aria'));
+    termsModal.querySelector('.terms-modal-body').innerHTML = t('terms_html');
+    acceptBtn.textContent = t('terms_accept_close');
+    closeFooterBtn.textContent = t('terms_close');
+  }
+
+  function open() {
+    refreshText();
+    termsModal.classList.remove('hidden');
+    document.body.style.overflow = 'hidden';
+  }
+
+  function close() {
+    termsModal.classList.add('hidden');
+    document.body.style.overflow = '';
+  }
+
+  window.abrirTerminos = open; // por si se quiere abrir desde otro script
+
+  document.addEventListener('click', (e) => {
+    if (e.target.closest('[data-open-terms]')) open();
+  });
+
+  closeBtn.addEventListener('click', close);
+  closeFooterBtn.addEventListener('click', close);
+  termsModal.addEventListener('click', (e) => {
+    if (e.target === termsModal) close();
+  });
+
+  acceptBtn.addEventListener('click', () => {
+    if (acceptTermsInput) acceptTermsInput.checked = true;
+    if (formFeedback) formFeedback.classList.add('hidden');
+    close();
+  });
+
+  escapeHandlers.push(() => {
+    if (termsModal.classList.contains('hidden')) return false;
+    close();
+    return true;
+  });
+}
+initTermsModal();
+
+
+/* =========================================================
+   8. CARRUSEL DE COMISIONES (solo imágenes, circular)
+   ========================================================= */
 function buildSlideArticle(item, realIndex, isActive) {
   return `
     <article class="carousel-slide ${isActive ? 'is-active' : ''}" data-real-index="${realIndex}">
-      <img src="${item.imagen}" alt="${t(item.titulo)}" loading="lazy">
+      <img ${imgAttrs(item.imagen)} alt="${t(item.titulo)}" loading="lazy">
     </article>
   `;
 }
@@ -312,31 +410,15 @@ function updateCarouselPosition() {
   const total = ejemplosComisiones.length;
   currentCarouselIndex = ((currentCarouselIndex % total) + total) % total;
 
-  if (total === 1) {
-    commCarouselTrack.innerHTML = buildSlideArticle(ejemplosComisiones[0], 0, true);
-    commCarouselTrack.style.transform = 'translateX(0%)';
-  } else if (total === 2) {
-    const prevIdx = (currentCarouselIndex - 1 + total) % total;
-    const nextIdx = (currentCarouselIndex + 1) % total;
-    commCarouselTrack.innerHTML = [
-      buildSlideArticle(ejemplosComisiones[prevIdx], prevIdx, false),
-      buildSlideArticle(ejemplosComisiones[currentCarouselIndex], currentCarouselIndex, true),
-      buildSlideArticle(ejemplosComisiones[nextIdx], nextIdx, false)
-    ].join('');
-    commCarouselTrack.style.transform = 'translateX(-100%)';
-  } else {
-    const windowSlides = [];
-    for (let offset = -2; offset <= 2; offset += 1) {
-      const idx = ((currentCarouselIndex + offset) % total + total) % total;
-      windowSlides.push(buildSlideArticle(ejemplosComisiones[idx], idx, offset === 0));
-    }
-    commCarouselTrack.innerHTML = windowSlides.join('');
-    commCarouselTrack.style.transform = 'translateX(-200%)';
+  // Ventana de diapositivas visibles: la actual en el centro y vecinas a los lados
+  const alrededor = total === 1 ? 0 : (total === 2 ? 1 : 2);
+  const slides = [];
+  for (let offset = -alrededor; offset <= alrededor; offset += 1) {
+    const idx = ((currentCarouselIndex + offset) % total + total) % total;
+    slides.push(buildSlideArticle(ejemplosComisiones[idx], idx, offset === 0));
   }
-
-  if (commCarouselCounter) {
-    commCarouselCounter.textContent = `${currentCarouselIndex + 1} / ${total}`;
-  }
+  commCarouselTrack.innerHTML = slides.join('');
+  commCarouselTrack.style.transform = `translateX(-${alrededor * 100}%)`;
 
   if (commCarouselDots) {
     commCarouselDots.querySelectorAll('.carousel-dot').forEach((dot, idx) => {
@@ -354,7 +436,7 @@ function renderCommissionsCarousel() {
       <button type="button" class="carousel-dot ${idx === currentCarouselIndex ? 'active' : ''}" aria-label="${dotLabel} ${idx + 1}" data-slide="${idx}"></button>
     `).join('');
 
-    commCarouselDots.querySelectorAll('.carousel-dot').forEach(dot => {
+    commCarouselDots.querySelectorAll('.carousel-dot').forEach((dot) => {
       dot.addEventListener('click', () => {
         currentCarouselIndex = Number(dot.dataset.slide) || 0;
         updateCarouselPosition();
@@ -379,101 +461,13 @@ if (commCarouselNext) {
   });
 }
 
-// Modal dinamico con los terminos y servicios (esta un chingo de largo)
-(function initTermsModalDynamic() {
-  function ensureModalElement() {
-    let modal = document.getElementById('terms-modal');
-    if (modal) return modal;
 
-    // Crea el modal una sola vez si no existe en el DOM
-    modal = document.createElement('div');
-    modal.id = 'terms-modal';
-    modal.className = 'terms-modal-backdrop hidden';
-    modal.setAttribute('role', 'dialog');
-    modal.setAttribute('aria-modal', 'true');
-    modal.setAttribute('aria-labelledby', 'terms-modal-title');
-
-    modal.innerHTML = `
-      <div class="terms-modal-box">
-        <div class="terms-modal-header">
-          <h3 id="terms-modal-title">${t('terms_modal_title')}</h3>
-          <button type="button" id="close-terms-modal-btn" class="terms-modal-close" aria-label="${t('terms_close_aria')}">✕</button>
-        </div>
-        <div class="terms-modal-body">${t('terms_html')}</div>
-        <div class="terms-modal-footer">
-          <button type="button" id="accept-and-close-terms-btn" class="btn-secondary">${t('terms_accept_close')}</button>
-          <button type="button" id="close-terms-modal-footer-btn" class="btn-primary">${t('terms_close')}</button>
-        </div>
-      </div>
-    `;
-
-    document.body.appendChild(modal);
-    return modal;
-  }
-
-  const acceptTermsCheckbox = document.getElementById('accept-terms-checkbox');
-  const contactForm = document.getElementById('contact-message-form');
-  const formFeedback = document.getElementById('form-feedback');
-  const openTriggers = document.querySelectorAll('[data-open-terms]');
-
-  if (!openTriggers.length && !contactForm) return;
-
-  const termsModal = ensureModalElement();
-  const closeTermsBtn = document.getElementById('close-terms-modal-btn');
-  const closeTermsFooterBtn = document.getElementById('close-terms-modal-footer-btn');
-  const acceptAndCloseBtn = document.getElementById('accept-and-close-terms-btn');
-
-  // Función global por si quieres llamarla desde cualquier otro script con window.abrirTerminos()
-  function refreshTermsText() {
-    termsModal.querySelector('#terms-modal-title').textContent = t('terms_modal_title');
-    closeTermsBtn.setAttribute('aria-label', t('terms_close_aria'));
-    termsModal.querySelector('.terms-modal-body').innerHTML = t('terms_html');
-    acceptAndCloseBtn.textContent = t('terms_accept_close');
-    closeTermsFooterBtn.textContent = t('terms_close');
-  }
-
-  window.abrirTerminos = function openTermsModal() {
-    refreshTermsText();
-    termsModal.classList.remove('hidden');
-    document.body.style.overflow = 'hidden';
-  };
-
-  function closeTermsModal() {
-    termsModal.classList.add('hidden');
-    document.body.style.overflow = '';
-  }
-
-  document.addEventListener('click', (e) => {
-    if (e.target.closest('[data-open-terms]')) window.abrirTerminos();
-  });
-
-  if (closeTermsBtn) closeTermsBtn.addEventListener('click', closeTermsModal);
-  if (closeTermsFooterBtn) closeTermsFooterBtn.addEventListener('click', closeTermsModal);
-
-  if (acceptAndCloseBtn) {
-    acceptAndCloseBtn.addEventListener('click', () => {
-      if (acceptTermsCheckbox) acceptTermsCheckbox.checked = true;
-      if (formFeedback) formFeedback.classList.add('hidden');
-      closeTermsModal();
-    });
-  }
-
-  termsModal.addEventListener('click', (e) => {
-    if (e.target === termsModal) closeTermsModal();
-  });
-
-  document.addEventListener('keydown', (e) => {
-    if (e.key === 'Escape' && !termsModal.classList.contains('hidden')) {
-      closeTermsModal();
-    }
-  });
-
-})();
-
-// CV
+/* =========================================================
+   9. CV, HABILIDADES, PRECIOS Y PERFILES
+   ========================================================= */
 function renderCvItems(container, items) {
   if (!container || !Array.isArray(items)) return;
-  container.innerHTML = items.map(item => `
+  container.innerHTML = items.map((item) => `
     <article class="cv-item-card">
       <span class="cv-item-period">${t(item.periodo)}</span>
       <h3>${t(item.titulo)}</h3>
@@ -489,67 +483,77 @@ function renderCvPage() {
   if (typeof cvDiplomados !== 'undefined') renderCvItems(cvDiplomadosList, cvDiplomados);
 }
 
-//Proyectos
-function createProjectCard(proyecto, listContext) {
-  const card = document.createElement('div');
-  card.className = 'project-card';
-  card.innerHTML = `
-    <img src="${proyecto.thumbnail}" alt="${t(proyecto.titulo)}" loading="lazy">
-    <div class="card-info">
-      <span class="card-tag">${t(proyecto.etiqueta)}</span>
-      <h3>${t(proyecto.titulo)}</h3>
-      <p>${t(proyecto.resumen)}</p>
-    </div>
-  `;
-  card.addEventListener('click', () => {
-    const idx = listContext.findIndex(item => item.id === proyecto.id);
-    openProjectModal(proyecto, listContext, idx >= 0 ? idx : 0);
-  });
-  return card;
+function renderSkills() {
+  if (techGrid && typeof habilidadesTecnicas !== 'undefined') {
+    techGrid.innerHTML = habilidadesTecnicas.map((grupo) => `
+      <div class="tech-card">
+        <h4>${t(grupo.area)}</h4>
+        <div class="tags">
+          ${grupo.items.map((skill) => `<span>${t(skill)}</span>`).join('')}
+        </div>
+      </div>
+    `).join('');
+  }
+
+  if (softSkillsList && typeof habilidadesBlandas !== 'undefined') {
+    softSkillsList.innerHTML = habilidadesBlandas.map((skill) => `
+      <li>
+        <strong>${t(skill.titulo)}</strong>
+        <span>${t(skill.desc)}</span>
+      </li>
+    `).join('');
+  }
 }
 
-// Demo Reel
-(function initDemoReelAutoMute() {
-  const reelVideo = document.getElementById('demo-reel-video');
-  if (!reelVideo || !('IntersectionObserver' in window)) return;
+function renderPricingTable() {
+  if (pricingTableBody && typeof tablaPrecios !== 'undefined') {
+    pricingTableBody.innerHTML = tablaPrecios.map((row) => `
+      <tr>
+        <td><strong>${t(row.servicio)}</strong></td>
+        <td>${t(row.incluye)}</td>
+        <td>${t(row.tiempo)}</td>
+        <td><span class="price-badge">${row.precio}</span></td>
+      </tr>
+    `).join('');
+  }
 
-  let userTouchedAudio = false;
+  if (paymentMethodsGrid && typeof metodosPago !== 'undefined') {
+    paymentMethodsGrid.innerHTML = metodosPago.map((m) => `
+      <article class="payment-card">
+        <h3>${t(m.titulo)}</h3>
+        <p>${t(m.desc)}</p>
+        <span class="meta-note">${t(m.nota)}</span>
+      </article>
+    `).join('');
+  }
+}
 
-  // Registra si el usuario cambia el volumen/mute manualmente desde los controles
-  reelVideo.addEventListener('volumechange', () => {
-    if (!reelVideo.muted && reelVideo.volume > 0) {
-      userTouchedAudio = true;
-    }
-  });
+function renderProfiles() {
+  if (!profilesGrid || typeof perfilesProfesionales === 'undefined') return;
 
-  const observer = new IntersectionObserver(
-    (entries) => {
-      entries.forEach((entry) => {
-        if (!entry.isIntersecting) {
-          // Si el usuario baja y ya no ve el video, se silencia
-          reelVideo.muted = true;
-        } else if (userTouchedAudio) {
-          // Si vuelve a estar visible y el usuario ya había activado sonido antes, intenta restaurarlo
-          reelVideo.muted = false;
-          reelVideo.play().catch(() => {});
-        }
-      });
-    },
-    {
-      threshold: 0.25 // Se considera visible cuando al menos el 25% del video está en pantalla
-    }
-  );
+  const isContactPage = profilesGrid.dataset.page === 'contacto' || window.location.pathname.includes('contacto');
+  const listaVisible = isContactPage
+    ? perfilesProfesionales.filter((p) => !toArray(p.excluirEn).includes('contacto'))
+    : perfilesProfesionales;
 
-  observer.observe(reelVideo);
-})();
+  profilesGrid.innerHTML = listaVisible.map((perfil) => `
+    <a href="${perfil.url}" target="_blank" rel="noopener noreferrer" class="profile-link-card">
+      <strong>${perfil.nombre}</strong>
+      <span>${t(perfil.desc)}</span>
+    </a>
+  `).join('');
+}
 
-// Sistema de destacados
+
+/* =========================================================
+   10. PROYECTOS: DESTACADOS Y LISTADO
+   ========================================================= */
 function getProjectScore(p) {
   return typeof p.puntaje === 'number' ? p.puntaje : 0;
 }
 
 function getPrimaryCategory(p) {
-  return Array.isArray(p.categoria) ? p.categoria[0] : p.categoria;
+  return toArray(p.categoria)[0];
 }
 
 // Mayor puntaje primero; si empatan, el más reciente
@@ -568,11 +572,11 @@ function getFeaturedProjects(filtro) {
 
   // Por área: los mejores de esa categoría
   if (filtro !== 'general') {
-    return ranked.filter(p => matchesCategory(p, filtro)).slice(0, n);
+    return ranked.filter((p) => matchesCategory(p, filtro)).slice(0, n);
   }
 
   // General: primero los fijados a mano
-  const result = ranked.filter(p => p.fijarDestacado).slice(0, n);
+  const result = ranked.filter((p) => p.fijarDestacado).slice(0, n);
 
   // Luego el mejor de cada clase (primera categoría) que aún no esté representada
   if (cfg.diversificar) {
@@ -596,10 +600,11 @@ function getFeaturedProjects(filtro) {
   return result.sort(compareByScore);
 }
 
+// Para ver el ranking en la consola del navegador: verRankingDestacados()
 window.verRankingDestacados = function () {
   if (typeof proyectos === 'undefined') return;
   const elegidos = getFeaturedProjects('general');
-  console.table([...proyectos].sort(compareByScore).map(p => ({
+  console.table([...proyectos].sort(compareByScore).map((p) => ({
     id: p.id,
     proyecto: t(p.titulo),
     clase: getPrimaryCategory(p),
@@ -608,16 +613,31 @@ window.verRankingDestacados = function () {
   })));
 };
 
+// La portada de la tarjeta es siempre la misma, sin importar el idioma
+function createProjectCard(proyecto, listContext) {
+  const card = document.createElement('div');
+  card.className = 'project-card';
+  card.innerHTML = `
+    <img src="${proyecto.thumbnail}" alt="${t(proyecto.titulo)}" loading="lazy">
+    <div class="card-info">
+      <span class="card-tag">${t(proyecto.etiqueta)}</span>
+      <h3>${t(proyecto.titulo)}</h3>
+      <p>${t(proyecto.resumen)}</p>
+    </div>
+  `;
+  card.addEventListener('click', () => {
+    const idx = listContext.findIndex((item) => item.id === proyecto.id);
+    openProjectModal(proyecto, listContext, idx >= 0 ? idx : 0);
+  });
+  return card;
+}
+
 function renderFeaturedProjects(filtro = currentFeaturedFilter) {
   if (!featuredGrid || typeof proyectos === 'undefined') return;
   currentFeaturedFilter = filtro;
   featuredGrid.innerHTML = '';
 
-  if (featuredSubtitle) {
-    featuredSubtitle.textContent = t(filtro === 'general' ? 'featured_sub_general' : 'featured_sub_skill');
-  }
-
-  const featuredLabel = document.getElementById('featured-current-label');
+  const featuredLabel = $('featured-current-label');
   const activeFilterBtn = document.querySelector(`#featured-filter-container .filter-btn[data-filter="${filtro}"]`);
   if (featuredLabel && activeFilterBtn) {
     featuredLabel.textContent = filtro === 'general'
@@ -626,51 +646,52 @@ function renderFeaturedProjects(filtro = currentFeaturedFilter) {
   }
 
   const top = getFeaturedProjects(filtro);
-  top.forEach(proyecto => {
-    featuredGrid.appendChild(createProjectCard(proyecto, top));
-  });
+  top.forEach((proyecto) => featuredGrid.appendChild(createProjectCard(proyecto, top)));
 }
 
-// Filtros avanzados
+// Llena los selectores de etiquetas y programas con lo que existe en los proyectos
 function populateAdvancedFilterOptions() {
   if (typeof proyectos === 'undefined') return;
 
   const chipsSet = new Set();
   const toolsSet = new Set();
-
-  proyectos.forEach(p => {
-    getProjectChips(p).forEach(chip => chipsSet.add(chip));
-    getProjectTools(p).forEach(tool => toolsSet.add(tool));
+  proyectos.forEach((p) => {
+    getProjectChips(p).forEach((chip) => chipsSet.add(chip));
+    getProjectTools(p).forEach((tool) => toolsSet.add(tool));
   });
 
-  if (filterChipSelect) {
-    const sortedChips = [...chipsSet].sort((a, b) => a.localeCompare(b, currentLang));
-    filterChipSelect.innerHTML = `<option value="all">${t('opt_all_tags')}</option>` +
-      sortedChips.map(chip => `<option value="${chip}">${chip}</option>`).join('');
-    filterChipSelect.value = currentChipFilter;
-  }
+  const fillSelect = (select, valores, textoTodos, actual) => {
+    if (!select) return;
+    const ordenados = [...valores].sort((a, b) => a.localeCompare(b, currentLang));
+    select.innerHTML = `<option value="all">${textoTodos}</option>` +
+      ordenados.map((v) => `<option value="${v}">${v}</option>`).join('');
+    select.value = actual;
+  };
 
-  if (filterToolSelect) {
-    const sortedTools = [...toolsSet].sort((a, b) => a.localeCompare(b, currentLang));
-    filterToolSelect.innerHTML = `<option value="all">${t('opt_all_tools')}</option>` +
-      sortedTools.map(tool => `<option value="${tool}">${tool}</option>`).join('');
-    filterToolSelect.value = currentToolFilter;
-  }
-
-  if (sortDateSelect) {
-    sortDateSelect.value = currentDateSort;
-  }
+  fillSelect(filterChipSelect, chipsSet, t('opt_all_tags'), currentChipFilter);
+  fillSelect(filterToolSelect, toolsSet, t('opt_all_tools'), currentToolFilter);
+  if (sortDateSelect) sortDateSelect.value = currentDateSort;
 }
 
 function updateAdvancedBadge() {
   if (!activeAdvancedCount) return;
-  let activeCount = 0;
-  if (currentChipFilter !== 'all') activeCount += 1;
-  if (currentToolFilter !== 'all') activeCount += 1;
-  if (currentDateSort !== 'score') activeCount += 1;
+  const activos = [
+    currentChipFilter !== 'all',
+    currentToolFilter !== 'all',
+    currentDateSort !== 'score'
+  ].filter(Boolean).length;
 
-  activeAdvancedCount.textContent = String(activeCount);
-  activeAdvancedCount.classList.toggle('hidden', activeCount === 0);
+  activeAdvancedCount.textContent = String(activos);
+  activeAdvancedCount.classList.toggle('hidden', activos === 0);
+}
+
+function sortProjects(lista) {
+  return lista.sort((a, b) => {
+    if (currentDateSort === 'score') return compareByScore(a, b);
+    const diff = getProjectTimestamp(a) - getProjectTimestamp(b);
+    if (diff !== 0) return currentDateSort === 'asc' ? diff : -diff;
+    return currentDateSort === 'asc' ? a.id - b.id : b.id - a.id;
+  });
 }
 
 function renderAllProjects(filtro = currentAllFilter) {
@@ -680,275 +701,212 @@ function renderAllProjects(filtro = currentAllFilter) {
 
   let filtrados = filtro === 'all'
     ? [...proyectos]
-    : proyectos.filter(p => matchesCategory(p, filtro));
+    : proyectos.filter((p) => matchesCategory(p, filtro));
 
   if (currentChipFilter !== 'all') {
-    filtrados = filtrados.filter(p => getProjectChips(p).includes(currentChipFilter));
+    filtrados = filtrados.filter((p) => getProjectChips(p).includes(currentChipFilter));
   }
-
   if (currentToolFilter !== 'all') {
-    filtrados = filtrados.filter(p => getProjectTools(p).includes(currentToolFilter));
+    filtrados = filtrados.filter((p) => getProjectTools(p).includes(currentToolFilter));
   }
 
-  // Ordenar por calificación (de 10 a 1) o por fecha; si empatan, conserva orden por id
-  filtrados.sort((a, b) => {
-    if (currentDateSort === 'score') return compareByScore(a, b);
-    const diff = getProjectTimestamp(a) - getProjectTimestamp(b);
-    if (diff !== 0) {
-      return currentDateSort === 'asc' ? diff : -diff;
-    }
-    return currentDateSort === 'asc' ? a.id - b.id : b.id - a.id;
-  });
-
+  sortProjects(filtrados);
   updateAdvancedBadge();
 
   if (allProjectsCounter) {
+    const total = filtrados.length;
     allProjectsCounter.textContent = currentLang === 'es'
-      ? `${filtrados.length} ${filtrados.length === 1 ? 'proyecto' : 'proyectos'}`
-      : `${filtrados.length} ${filtrados.length === 1 ? 'project' : 'projects'}`;
+      ? `${total} ${total === 1 ? 'proyecto' : 'proyectos'}`
+      : `${total} ${total === 1 ? 'project' : 'projects'}`;
   }
 
-  filtrados.forEach(proyecto => {
-    allProjectsGrid.appendChild(createProjectCard(proyecto, filtrados));
-  });
+  if (filtrados.length === 0) {
+    const mensaje = currentLang === 'es'
+      ? 'No hay proyectos con estos filtros. Prueba quitando alguno.'
+      : 'No projects match these filters. Try removing one.';
+    allProjectsGrid.innerHTML = `<p class="projects-empty">${mensaje}</p>`;
+    return;
+  }
+
+  filtrados.forEach((proyecto) => allProjectsGrid.appendChild(createProjectCard(proyecto, filtrados)));
 }
 
-if (advancedFilterToggle && advancedFilterPanel) {
-  advancedFilterToggle.addEventListener('click', () => {
-    const isHidden = advancedFilterPanel.classList.toggle('hidden');
-    advancedFilterToggle.setAttribute('aria-expanded', String(!isHidden));
+// Botones de categoría (uno activo a la vez)
+function bindCategoryButtons(buttons, containerSelector, render) {
+  buttons.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const activo = document.querySelector(`${containerSelector} .filter-btn.active`);
+      if (activo) activo.classList.remove('active');
+      btn.classList.add('active');
+      render(btn.dataset.filter);
+    });
   });
 }
+bindCategoryButtons(featuredFilterBtns, '#featured-filter-container', renderFeaturedProjects);
+bindCategoryButtons(allFilterBtns, '#all-filter-container', renderAllProjects);
 
-if (sortDateSelect) {
-  sortDateSelect.addEventListener('change', () => {
-    currentDateSort = sortDateSelect.value;
+// Selectores de orden, etiqueta y programa
+function bindSelect(select, onChange) {
+  if (!select) return;
+  select.addEventListener('change', () => {
+    onChange(select.value);
     renderAllProjects(currentAllFilter);
   });
 }
-
-if (filterChipSelect) {
-  filterChipSelect.addEventListener('change', () => {
-    currentChipFilter = filterChipSelect.value;
-    renderAllProjects(currentAllFilter);
-  });
-}
-
-if (filterToolSelect) {
-  filterToolSelect.addEventListener('change', () => {
-    currentToolFilter = filterToolSelect.value;
-    renderAllProjects(currentAllFilter);
-  });
-}
+bindSelect(sortDateSelect, (v) => { currentDateSort = v; });
+bindSelect(filterChipSelect, (v) => { currentChipFilter = v; });
+bindSelect(filterToolSelect, (v) => { currentToolFilter = v; });
 
 if (resetAdvancedFiltersBtn) {
   resetAdvancedFiltersBtn.addEventListener('click', () => {
     currentDateSort = 'score';
     currentChipFilter = 'all';
     currentToolFilter = 'all';
-    if (sortDateSelect) sortDateSelect.value = 'score';
-    if (filterChipSelect) filterChipSelect.value = 'all';
-    if (filterToolSelect) filterToolSelect.value = 'all';
+    populateAdvancedFilterOptions();
     renderAllProjects(currentAllFilter);
   });
 }
 
-// Habilidades, precios y perfiles
+// Panel del embudo (Inicio y Proyectos): se abre con el botón y se cierra al elegir, al hacer clic fuera o con Escape
+function initFilterPanel() {
+  if (!advancedFilterToggle || !advancedFilterPanel) return;
 
-function renderSkills() {
-  if (techGrid && typeof habilidadesTecnicas !== 'undefined') {
-    techGrid.innerHTML = habilidadesTecnicas.map(grupo => `
-      <div class="tech-card">
-        <h4>${t(grupo.area)}</h4>
-        <div class="tags">
-          ${grupo.items.map(skill => `<span>${t(skill)}</span>`).join('')}
-        </div>
-      </div>
-    `).join('');
-  }
+  const cerrar = () => {
+    advancedFilterPanel.classList.add('hidden');
+    advancedFilterToggle.setAttribute('aria-expanded', 'false');
+  };
 
-  if (softSkillsList && typeof habilidadesBlandas !== 'undefined') {
-    softSkillsList.innerHTML = habilidadesBlandas.map(skill => `
-      <li>
-        <strong>${t(skill.titulo)}</strong>
-        <span>${t(skill.desc)}</span>
-      </li>
-    `).join('');
-  }
+  advancedFilterToggle.addEventListener('click', () => {
+    const oculto = advancedFilterPanel.classList.toggle('hidden');
+    advancedFilterToggle.setAttribute('aria-expanded', String(!oculto));
+  });
+
+  document.addEventListener('click', (e) => {
+    if (advancedFilterPanel.classList.contains('hidden')) return;
+    if (advancedFilterPanel.contains(e.target) || advancedFilterToggle.contains(e.target)) return;
+    cerrar();
+  });
+
+  advancedFilterPanel.querySelectorAll('.filter-btn').forEach((btn) => btn.addEventListener('click', cerrar));
+
+  escapeHandlers.push(() => {
+    if (advancedFilterPanel.classList.contains('hidden')) return false;
+    cerrar();
+    advancedFilterToggle.focus();
+    return true;
+  });
+}
+initFilterPanel();
+
+
+/* =========================================================
+   11. VENTANA DE PROYECTO
+   ========================================================= */
+
+// Galería con versiones: una imagen principal grande y debajo las demás en fila pequeña
+function buildVersionsHTML(imgs, mainIndex, alt) {
+  const miniaturas = imgs.map((src, i) => i === mainIndex ? '' : `
+    <button type="button" class="modal-version-thumb" data-index="${i}" aria-label="${alt} (${i + 1})">
+      <img ${imgAttrs(src)} alt="" loading="lazy">
+    </button>`).join('');
+
+  return `
+    <img class="modal-version-main" ${imgAttrs(imgs[mainIndex])} alt="${alt}">
+    <div class="modal-version-row">${miniaturas}</div>`;
 }
 
-function renderPricingTable() {
-  if (pricingTableBody && typeof tablaPrecios !== 'undefined') {
-    pricingTableBody.innerHTML = tablaPrecios.map(row => `
-      <tr>
-        <td><strong>${t(row.servicio)}</strong></td>
-        <td>${t(row.incluye)}</td>
-        <td>${t(row.tiempo)}</td>
-        <td><span class="price-badge">${row.precio}</span></td>
-      </tr>
-    `).join('');
-  }
+// Modelo 3D de Sketchfab con, si existen, imágenes de referencia o proceso debajo
+function buildSketchfabGallery(p, title) {
+  const embed = Array.isArray(p.embedUrl) ? p.embedUrl[0] : p.embedUrl;
+  const sketchfabSrc = embed || p.sketchfabUrl || '';
+  const proceso = toArray(p.galeriaProceso);
 
-  if (paymentMethodsGrid && typeof metodosPago !== 'undefined') {
-    paymentMethodsGrid.innerHTML = metodosPago.map(m => `
-      <article class="payment-card">
-        <h3>${t(m.titulo)}</h3>
-        <p>${t(m.desc)}</p>
-        <span class="meta-note">${t(m.nota)}</span>
-      </article>
-    `).join('');
-  }
+  // Si todavía no hay URL del modelo, se muestra la portada en su lugar
+  const viewer = sketchfabSrc
+    ? `<iframe class="modal-sketchfab-iframe" title="${title}" allowfullscreen
+         allow="autoplay; fullscreen; xr-spatial-tracking" src="${sketchfabSrc}"></iframe>`
+    : `<img src="${p.thumbnail}" alt="${title}" style="width:100%; border-radius:10px;">`;
+
+  const procesoHTML = proceso
+    .map((src) => `<img ${imgAttrs(src)} alt="${title}" loading="lazy" class="modal-proceso-img">`)
+    .join('');
+
+  return {
+    className: `modal-gallery-col modal-sketchfab-col ${proceso.length ? 'has-proceso' : ''}`,
+    html: viewer + procesoHTML
+  };
 }
 
-function renderProfiles() {
-  if (!profilesGrid || typeof perfilesProfesionales === 'undefined') return;
+// Video / tráiler arriba (si existe) y galería, proceso y storyboard debajo
+function buildMediaGallery(p, title) {
+  const videoSrc = p.mediaUrl ? t(p.mediaUrl) : '';
+  const trailerHTML = videoSrc
+    ? `<video class="modal-video" controls autoplay muted loop playsinline src="${videoSrc}"></video>`
+    : '';
 
-  const pageAttr = profilesGrid.dataset.page || '';
-  const isContactPage = pageAttr === 'contacto' || window.location.pathname.includes('contacto');
+  let imgs = [
+    ...localizedList(p.galeria),
+    ...toArray(p.galeriaProceso),
+    ...(p.imagenStoryboard ? [p.imagenStoryboard] : [])
+  ].filter(Boolean);
+  if (imgs.length === 0 && !videoSrc) imgs = [p.thumbnail];
 
-  const listaVisible = isContactPage
-    ? perfilesProfesionales.filter(p => !(Array.isArray(p.excluirEn) && p.excluirEn.includes('contacto')))
-    : perfilesProfesionales;
+  const conVersiones = Boolean(p.versiones) && imgs.length > 1;
+  activeVersionImgs = conVersiones ? imgs : null;
 
-  profilesGrid.innerHTML = listaVisible.map(perfil => `
-    <a href="${perfil.url}" target="_blank" rel="noopener noreferrer" class="profile-link-card">
-      <strong>${perfil.nombre}</strong>
-      <span>${t(perfil.desc)}</span>
-    </a>
-  `).join('');
+  const galleryHTML = conVersiones
+    ? `<div class="modal-versions">${buildVersionsHTML(imgs, 0, title)}</div>`
+    : imgs.map((src) => `<img ${imgAttrs(src)} alt="${title}" loading="lazy">`).join('');
+
+  return {
+    className: `modal-gallery-col ${videoSrc ? 'modal-video-col' : ''}`,
+    html: trailerHTML + galleryHTML
+  };
 }
 
-// Modal
 function openProjectModal(p, listContext = proyectos, index = 0) {
   if (!modal || !modalBody) return;
   activeModalList = listContext;
   activeModalIndex = index;
+  activeVersionImgs = null;
+  activeModalTitle = t(p.titulo);
 
-  const hasPrev = activeModalIndex > 0;
-  const hasNext = activeModalIndex >= 0 && activeModalIndex < activeModalList.length - 1;
-  const dateLabel = p.fecha ? t(p.fecha) : '';
-  const linkBtn = p.linkExterno
-    ? `<p style="margin-top:0.5rem;"><a href="${p.linkExterno}" target="_blank" rel="noopener noreferrer" class="btn-primary btn-small">${t('btn_project_link')}</a></p>`
-    : '';
-
-  const rawChips = p.chips ? (p.chips[currentLang] || p.chips.es) : null;
-  const chipsList = toArray(rawChips).length > 0
-    ? toArray(rawChips)
-    : toArray(p.etiqueta && (p.etiqueta[currentLang] || p.etiqueta.es));
-  const chipsHTML = chipsList
-    .map(chip => `<span class="modal-chip">${chip}</span>`)
-    .join('');
-
+  const hasPrev = index > 0;
+  const hasNext = index >= 0 && index < listContext.length - 1;
   const prevLabel = currentLang === 'es' ? 'Anterior' : 'Previous';
   const nextLabel = currentLang === 'es' ? 'Siguiente' : 'Next';
 
-  let contentHTML = '';
+  const chips = getProjectChips(p);
+  const chipsHTML = (chips.length ? chips : (p.etiqueta ? [t(p.etiqueta)] : []))
+    .map((chip) => `<span class="modal-chip">${chip}</span>`)
+    .join('');
 
-  if (p.tipoContenido === 'sketchfab') {
-    const embed = Array.isArray(p.embedUrl) ? p.embedUrl[0] : p.embedUrl;
-    const sketchfabSrc = embed || p.sketchfabUrl || '';
+  const linkBtn = p.linkExterno
+    ? `<p style="margin-top:0.5rem;"><a href="${p.linkExterno}" target="_blank" rel="noopener noreferrer" class="btn-primary btn-small">${t('btn_project_link')}</a></p>`
+    : '';
+  const scriptHTML = p.guionTexto ? `<pre class="script-box">${t(p.guionTexto)}</pre>` : '';
 
-    // Si todavía no hay URL del modelo, se muestra el thumbnail en su lugar
-    const viewerHTML = sketchfabSrc
-      ? `<iframe
-            class="modal-sketchfab-iframe"
-            title="${t(p.titulo)}"
-            allowfullscreen
-            allow="autoplay; fullscreen; xr-spatial-tracking"
-            src="${sketchfabSrc}">
-          </iframe>`
-      : `<img src="${p.thumbnail}" alt="${t(p.titulo)}" style="width:100%; border-radius:10px;">`;
-
-    // Imágenes adicionales de referencia o proceso del modelo 3D
-    const hasProceso = Array.isArray(p.galeriaProceso) && p.galeriaProceso.length > 0;
-    const procesoImgs = hasProceso
-      ? p.galeriaProceso.map(src => `<img ${imgAttrs(src)} alt="${t(p.titulo)}" loading="lazy" class="modal-proceso-img">`).join('')
-      : '';
-
-    contentHTML = `
-      <div class="modal-split-body">
-        <div class="modal-gallery-col modal-sketchfab-col ${hasProceso ? 'has-proceso' : ''}">
-          ${viewerHTML}
-          ${procesoImgs}
-        </div>
-        <div class="modal-info-col">
-          <h2 class="modal-project-title">${t(p.titulo)}</h2>
-          <p class="modal-project-desc">${t(p.detalles)}</p>
-          <div class="modal-chips">${chipsHTML}</div>
-          ${linkBtn}
-        </div>
-      </div>`;
-  } else {
-    // Video/tráiler arriba (si existe) y galería / proceso / storyboard debajo
-    const videoSrc = p.mediaUrl ? t(p.mediaUrl) : '';
-    const trailerHTML = videoSrc
-      ? `<video class="modal-video" controls autoplay muted loop playsinline src="${videoSrc}"></video>`
-      : '';
-
-    const rawGaleria = Array.isArray(p.galeria)
-      ? p.galeria
-      : (p.galeria && typeof p.galeria === 'object' ? (p.galeria[currentLang] || p.galeria.es || []) : []);
-    const procesoList = Array.isArray(p.galeriaProceso) ? p.galeriaProceso : [];
-    const storyboardList = p.imagenStoryboard ? [p.imagenStoryboard] : [];
-
-    const imgs = rawGaleria.length > 0
-      ? [...rawGaleria, ...procesoList, ...storyboardList]
-      : (procesoList.length > 0 || storyboardList.length > 0)
-        ? [...procesoList, ...storyboardList]
-        : (videoSrc ? [] : [p.thumbnail]);
-
-    const galleryHTML = imgs
-      .filter(Boolean)
-      .map(src => `<img ${imgAttrs(src)} alt="${t(p.titulo)}" loading="lazy">`)
-      .join('');
-
-    const scriptHTML = p.guionTexto
-      ? `<pre class="script-box">${t(p.guionTexto)}</pre>`
-      : '';
-
-    const colClass = videoSrc ? 'modal-gallery-col modal-video-col' : 'modal-gallery-col';
-
-    contentHTML = `
-      <div class="modal-split-body">
-        <div class="${colClass}">
-          ${trailerHTML}
-          ${galleryHTML}
-        </div>
-        <div class="modal-info-col">
-          <h2 class="modal-project-title">${t(p.titulo)}</h2>
-          <p class="modal-project-desc">${t(p.detalles)}</p>
-          ${scriptHTML}
-          <div class="modal-chips">${chipsHTML}</div>
-          ${linkBtn}
-        </div>
-      </div>`;
-  }
+  const gallery = p.tipoContenido === 'sketchfab'
+    ? buildSketchfabGallery(p, activeModalTitle)
+    : buildMediaGallery(p, activeModalTitle);
 
   modalBody.innerHTML = `
-    ${contentHTML}
+    <div class="modal-split-body">
+      <div class="${gallery.className}">${gallery.html}</div>
+      <div class="modal-info-col">
+        <h2 class="modal-project-title">${activeModalTitle}</h2>
+        <p class="modal-project-desc">${t(p.detalles)}</p>
+        ${scriptHTML}
+        <div class="modal-chips">${chipsHTML}</div>
+        ${linkBtn}
+      </div>
+    </div>
     <div class="modal-footer-bar">
       <button type="button" class="modal-nav-btn" id="modal-prev-btn" aria-label="${prevLabel}" ${hasPrev ? '' : 'disabled'}>&lsaquo;</button>
-      <span class="modal-date-label">${dateLabel}</span>
+      <span class="modal-date-label">${p.fecha ? t(p.fecha) : ''}</span>
       <button type="button" class="modal-nav-btn" id="modal-next-btn" aria-label="${nextLabel}" ${hasNext ? '' : 'disabled'}>&rsaquo;</button>
     </div>
   `;
-
-  const prevBtn = document.getElementById('modal-prev-btn');
-  const nextBtn = document.getElementById('modal-next-btn');
-
-  if (prevBtn && hasPrev) {
-    prevBtn.addEventListener('click', () => {
-      const prevProj = activeModalList[activeModalIndex - 1];
-      openProjectModal(prevProj, activeModalList, activeModalIndex - 1);
-    });
-  }
-
-  if (nextBtn && hasNext) {
-    nextBtn.addEventListener('click', () => {
-      const nextProj = activeModalList[activeModalIndex + 1];
-      openProjectModal(nextProj, activeModalList, activeModalIndex + 1);
-    });
-  }
 
   modal.classList.remove('hidden');
   document.body.classList.add('modal-open');
@@ -961,92 +919,77 @@ function cerrarModal() {
   document.body.classList.remove('modal-open');
 }
 
-if (closeModal) {
-  closeModal.addEventListener('click', cerrarModal);
-}
+if (modal && modalBody) {
+  // Un solo manejador para los botones anterior/siguiente y las miniaturas de versiones
+  modalBody.addEventListener('click', (e) => {
+    const navBtn = e.target.closest('.modal-nav-btn');
+    if (navBtn) {
+      const paso = navBtn.id === 'modal-prev-btn' ? -1 : 1;
+      const destino = activeModalList[activeModalIndex + paso];
+      if (destino) openProjectModal(destino, activeModalList, activeModalIndex + paso);
+      return;
+    }
 
-if (modal) {
+    const miniatura = e.target.closest('.modal-version-thumb');
+    if (miniatura && activeVersionImgs) {
+      const caja = miniatura.closest('.modal-versions');
+      caja.innerHTML = buildVersionsHTML(activeVersionImgs, Number(miniatura.dataset.index), activeModalTitle);
+    }
+  });
+
   modal.addEventListener('click', (e) => {
     if (e.target === modal) cerrarModal();
   });
+
+  if (closeModal) closeModal.addEventListener('click', cerrarModal);
+
+  escapeHandlers.push(() => {
+    if (modal.classList.contains('hidden')) return false;
+    cerrarModal();
+    return true;
+  });
 }
 
-document.addEventListener('keydown', (e) => {
-  if (e.key === 'Escape' && modal && !modal.classList.contains('hidden')) {
-    cerrarModal();
-  }
-});
 
-// Más Filtros
+/* =========================================================
+   12. EFECTOS
+   ========================================================= */
 
-featuredFilterBtns.forEach(btn => {
-  btn.addEventListener('click', () => {
-    const activeBtn = document.querySelector('#featured-filter-container .filter-btn.active');
-    if (activeBtn) activeBtn.classList.remove('active');
-    btn.classList.add('active');
-    renderFeaturedProjects(btn.dataset.filter);
+// Demo Reel: se silencia al salir de pantalla y recupera el sonido si el usuario ya lo había activado
+function initDemoReelAutoMute() {
+  const reelVideo = $('demo-reel-video');
+  if (!reelVideo || !('IntersectionObserver' in window)) return;
+
+  let userTouchedAudio = false;
+
+  reelVideo.addEventListener('volumechange', () => {
+    if (!reelVideo.muted && reelVideo.volume > 0) userTouchedAudio = true;
   });
-});
 
-allFilterBtns.forEach(btn => {
-  btn.addEventListener('click', () => {
-    const activeBtn = document.querySelector('#all-filter-container .filter-btn.active');
-    if (activeBtn) activeBtn.classList.remove('active');
-    btn.classList.add('active');
-    renderAllProjects(btn.dataset.filter);
-  });
-});
-
-//Pagina de inicio
-(function initInicio() {
-  const toggle = document.getElementById('advanced-filter-toggle');
-  const panel = document.getElementById('advanced-filter-panel');
-  const label = document.getElementById('featured-current-label');
-
-  // Menú de categorías del embudo
-  if (toggle && panel) {
-    const cerrarPanel = () => {
-      panel.classList.add('hidden');
-      toggle.setAttribute('aria-expanded', 'false');
-    };
-
-    // Clic fuera del menú lo cierra
-    document.addEventListener('click', (e) => {
-      if (panel.classList.contains('hidden')) return;
-      if (panel.contains(e.target) || toggle.contains(e.target)) return;
-      cerrarPanel();
-    });
-
-    // Escape lo cierra
-    document.addEventListener('keydown', (e) => {
-      if (e.key === 'Escape' && !panel.classList.contains('hidden')) {
-        cerrarPanel();
-        toggle.focus();
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((entry) => {
+      if (!entry.isIntersecting) {
+        reelVideo.muted = true;
+      } else if (userTouchedAudio) {
+        reelVideo.muted = false;
+        reelVideo.play().catch(() => {});
       }
     });
+  }, { threshold: 0.25 }); // visible cuando al menos el 25% del video está en pantalla
 
-    // Al elegir una categoría: se actualiza la etiqueta y se cierra el menú
-    panel.querySelectorAll('.filter-btn').forEach((btn) => {
-      btn.addEventListener('click', () => {
-        if (label) {
-          label.textContent = btn.dataset.filter === 'general'
-            ? 'Top 3'
-            : `Top 3 · ${btn.textContent.trim()}`;
-        }
-        cerrarPanel();
-      });
-    });
-  }
-})();
+  observer.observe(reelVideo);
+}
+initDemoReelAutoMute();
 
-//Animación de aparición al bajar
-(function initScrollReveal() {
+// Aparición suave de las secciones al bajar
+function initScrollReveal() {
   const reducirMovimiento = window.matchMedia &&
     window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   if (reducirMovimiento || !('IntersectionObserver' in window)) return;
 
   // Contenedores cuyos hijos aparecen uno tras otro, en vez de aparecer el contenedor entero
   const SE_DIVIDEN = '.commissions-grid, .cv-sections-stack, .contact-layout';
+  const DURACION_MS = 700;
 
   const objetivos = new Set();
   document.querySelectorAll('main > *, .section-container > *').forEach((el) => {
@@ -1061,8 +1004,6 @@ allFilterBtns.forEach(btn => {
   });
   if (objetivos.size === 0) return;
 
-  const DURACION_MS = 700;
-
   const observer = new IntersectionObserver((entradas) => {
     entradas.forEach((entrada) => {
       if (!entrada.isIntersecting) return;
@@ -1070,7 +1011,7 @@ allFilterBtns.forEach(btn => {
       observer.unobserve(el);
       el.classList.add('is-visible');
 
-      // Al terminar, se quita todo para que el elemento vuelva a ser normal (hover, sombras, etc.)
+      // Al terminar se quita todo para que el elemento vuelva a ser normal (hover, sombras, etc.)
       const retraso = (parseFloat(getComputedStyle(el).transitionDelay) || 0) * 1000;
       setTimeout(() => {
         el.classList.remove('reveal', 'is-visible');
@@ -1083,9 +1024,13 @@ allFilterBtns.forEach(btn => {
     el.classList.add('reveal');
     observer.observe(el);
   });
-})();
+}
+initScrollReveal();
 
 
+/* =========================================================
+   13. ARRANQUE Y CAMBIO DE IDIOMA
+   ========================================================= */
 function renderAllViews() {
   applyStaticTranslations();
   populateAdvancedFilterOptions();
@@ -1105,7 +1050,7 @@ if (langToggle && TRADUCCIONES_ACTIVAS) {
   langToggle.addEventListener('click', () => {
     currentLang = currentLang === 'es' ? 'en' : 'es';
     localStorage.setItem('portfolioLang', currentLang);
-    currentChipFilter = 'all';
+    currentChipFilter = 'all'; // las etiquetas y programas cambian de nombre según el idioma
     currentToolFilter = 'all';
     renderAllViews();
   });
