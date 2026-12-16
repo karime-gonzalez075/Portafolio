@@ -238,54 +238,6 @@ const obrasGaleria = [
 
   {
     id: 6,
-    tipo: "animacion",
-    etiqueta: { es: "Animación 2D", en: "2D Animation" },
-
-    titulo: { es: "Blueprint Vs. Modelado de marioneta", en: "Blueprint Vs. Puppet Modeling" },
-    fecha: { es: "Trabajado en Agosto 2023", en: "Worked on in August 2023" },
-    fechaISO: "2023-08",
-    programas: { es: ["Tradicional", "Premiere Pro"], en: ["Traditional", "Premiere Pro"] },
-    thumbnail: "assets/img/Portadas/Animaciones/Blueprint VS Modelado.png",
-    mediaUrl: "assets/video/Blueprint Vs. Modelado.mp4",
-    galeria: [
-      {
-        es: "assets/img/ES/Marioneta_Peru.png",
-        en: "assets/img/EN/Puppet_Peru.png"
-      }
-    ],
-
-    resumen: {
-      es: "Muestra de muñeco base modelado a mano con su plano técnico",
-      en: "Sample of a hand-modelled base doll with its blueprint"
-    },
-
-    tipoContenido: "animacion",
-    chips: {
-      es: ["Animación"],
-      en: ["Animation"]
-    },
-    detalles: {
-      es: "Presentación comparativa entre el plano técnico y la marioneta física terminada para animación stop-motion, " +
-          "mostrada mediante un giro continuo de 360° sobre su propio eje. Esta rotación permite apreciar la fidelidad volumétrica " +
-          "entre el diseño 2D y la escultura desde todos sus ángulos: frente, tres cuartos frontal, perfil, tres cuartos posterior " +
-          "y espalda, tanto hacia la derecha como hacia la izquierda.\n\n" +
-          "Para la fabricación del personaje, construí primero un esqueleto interno articulado con alambre dulce que permite posar " +
-          "y animar sus extremidades con precisión. Sobre esta estructura base, modelé a mano los volúmenes, el rostro y el vestuario " +
-          "en porcelanicrón, cuidando cada proporción para trasladar fielmente las líneas guía del plano a un modelo tridimensional funcional.",
-
-      en: "A comparative presentation of the blueprint and the finished physical puppet for stop-motion animation, " +
-          "shown via a continuous 360° rotation around its own axis. This rotation allows the volumetric fidelity between " +
-          "the 2D design and the sculpture to be appreciated from all angles: front, three-quarter front, profile, three-quarter " +
-          "rear and back, both to the right and to the left.\n\n" +
-          "To create the character, I first constructed an internal articulated skeleton using soft wire, which allows the limbs " +
-          "to be posed and animated with precision. On top of this base structure, I hand-modelled the body, face and costume in " +
-          "Porcelanicrón, paying close attention to every proportion to faithfully translate the guide lines from the sketch into " +
-          "a functional three-dimensional model."
-    }
-  },
-
-  {
-    id: 7,
     tipo: "ilustracion",
     etiqueta: { es: "Ilustración", en: "Illustration" },
 
@@ -324,4 +276,83 @@ const obrasGaleria = [
           "various finishes, such as the black-and-white version, coloured silhouettes and solid colours with line art."
     }
   },
+
+  {
+  id: 7,
+    tipo: "ilustracion",
+    etiqueta: { es: "Ilustración", en: "Illustration" },
+
+    titulo: { es: "Satoru Gojo trend", en: "Satoru Gojo trend" },
+    fecha: { es: "Trabajado en Diciembre 2026", en: "Worked on in December 2026" },
+    fechaISO: "2026-12",
+    programas: { es: ["Clip Studio Paint"], en: ["Clip Studio Paint"] },
+    thumbnail: "assets/img/Ilustraciones/RageClip_Gojo/RageClip_Gojo.jpg",
+
+    galeria: [
+      "assets/img/Ilustraciones/RageClip_Gojo/RageClip_Gojo.jpg",
+      "assets/img/Ilustraciones/RageClip_Gojo/RageClip_Gojo_ByN.jpg"
+    ],
+    versiones: false,
+
+    resumen: {
+      es: "Ilustración digital de un gato de dos cabezas, explorando nuevos estilos y modelos",
+      en: "Digital illustration of a two-headed cat, exploring new styles and designs"
+    },
+    tipoContenido: "galeria",
+    chips: {
+      es: ["Ilustración", "FanArt"],
+      en: ["Illustration", "FanArt"]
+    },
+    detalles: {
+      es: "Esta ilustración nació a partir de un pedido bonus dejado en los comentarios de Tumblr, donde un usuario pidió ver cómo se vería " +
+          "un gato de dos cabezas (Janus Cat) dibujado en mi estilo.\n\n" +
+          "Funcionó como medio para explorar distintas elecciones del diseño y modelo de lo típico, donde se terminó desarrollando diferentes " +
+          "acabados, como lo sería la versión blanco y negro, siluetas en colores y colores sólidos con lineart.",
+
+      en: "This illustration came about as a result of a bonus request left in the comments on Tumblr, where a user asked to see what a " +
+          "two-headed cat (Janus Cat) would look like drawn in my style.\n\n" +
+          "It served as a way to explore different design and stylistic choices within the typical framework, which led to the development of " +
+          "various finishes, such as the black-and-white version, coloured silhouettes and solid colours with line art."
+    }
+  },
+    {
+  id: 7,
+    tipo: "ilustracion",
+    etiqueta: { es: "Ilustración", en: "Illustration" },
+
+    titulo: { es: "Toy Freddy Redibujo", en: "Toy Freddy Redrawn" },
+    fecha: { es: "Trabajado en Diciembre 2025", en: "Worked on in December 2025" },
+    fechaISO: "2025-12",
+    programas: { es: ["Clip Studio Paint"], en: ["Clip Studio Paint"] },
+    thumbnail: "assets/img/Ilustraciones/ToyFreddy_Rework/ToyFreddy_Original.jpg",
+
+    galeria: [
+      "assets/img/Ilustraciones/ToyFreddy_Rework/ToyFreddy_Original.jpg",
+      "assets/img/Ilustraciones/ToyFreddy_Rework/ToyFreddy_Oscuro.jpg",
+      "assets/img/Ilustraciones/ToyFreddy_Rework/ToyFreddy_Lineart.jpg"
+    ],
+    versiones: true,
+
+    resumen: {
+      es: "Ilustración digital de un gato de dos cabezas, explorando nuevos estilos y modelos",
+      en: "Digital illustration of a two-headed cat, exploring new styles and designs"
+    },
+    tipoContenido: "galeria",
+    chips: {
+      es: ["Ilustración", "FanArt"],
+      en: ["Illustration", "FanArt"]
+    },
+    detalles: {
+      es: "Esta ilustración nació a partir de un pedido bonus dejado en los comentarios de Tumblr, donde un usuario pidió ver cómo se vería " +
+          "un gato de dos cabezas (Janus Cat) dibujado en mi estilo.\n\n" +
+          "Funcionó como medio para explorar distintas elecciones del diseño y modelo de lo típico, donde se terminó desarrollando diferentes " +
+          "acabados, como lo sería la versión blanco y negro, siluetas en colores y colores sólidos con lineart.",
+
+      en: "This illustration came about as a result of a bonus request left in the comments on Tumblr, where a user asked to see what a " +
+          "two-headed cat (Janus Cat) would look like drawn in my style.\n\n" +
+          "It served as a way to explore different design and stylistic choices within the typical framework, which led to the development of " +
+          "various finishes, such as the black-and-white version, coloured silhouettes and solid colours with line art."
+    }
+  }
+
 ];
