@@ -10,6 +10,11 @@ const allProjectsCounter = $('all-projects-counter');
 const featuredFilterBtns = document.querySelectorAll('#featured-filter-container .filter-btn');
 const allFilterBtns = document.querySelectorAll('#all-filter-container .filter-btn');
 
+// Galería (ilustraciones y animaciones)
+const galleryGrid = $('gallery-grid');
+const galleryCounter = $('gallery-counter');
+const galleryFilterBtns = document.querySelectorAll('#gallery-filter-container .filter-btn');
+
 // Botón y panel de filtros (existen en Inicio y en Proyectos)
 const advancedFilterToggle = $('advanced-filter-toggle');
 const advancedFilterPanel = $('advanced-filter-panel');
@@ -63,6 +68,7 @@ const TRADUCCIONES_ACTIVAS = true; // false = la página queda solo en español 
 let currentLang = TRADUCCIONES_ACTIVAS ? (localStorage.getItem('portfolioLang') || 'es') : 'es';
 let currentFeaturedFilter = 'general';
 let currentAllFilter = 'all';
+let currentGalleryFilter = 'all';
 let currentDateSort = 'score'; // 'score' = mejor calificado primero, 'desc' = más reciente, 'asc' = más antiguo
 let currentChipFilter = 'all';
 let currentToolFilter = 'all';
@@ -800,7 +806,70 @@ initFilterPanel();
 
 
 /* =========================================================
-   11. VENTANA DE PROYECTO
+   11. GALERÍA (ilustraciones y animaciones, como una cuadrícula tipo Instagram)
+   ========================================================= */
+const ICON_VIDEO = '<svg class="gallery-badge" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>';
+const ICON_MULTIPLE = '<svg class="gallery-badge" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="7" width="13" height="13" rx="2"/><path d="M8 3h11a2 2 0 0 1 2 2v11h-2V5H8z"/></svg>';
+
+// Las obras más recientes primero
+function getGalleryItems(filtro) {
+  if (typeof obrasGaleria === 'undefined') return [];
+  const lista = filtro === 'all' ? [...obrasGaleria] : obrasGaleria.filter((o) => o.tipo === filtro);
+  return lista.sort((a, b) => (b.fechaISO || '').localeCompare(a.fechaISO || '') || a.id - b.id);
+}
+
+function createGalleryTile(obra, listContext) {
+  const titulo = t(obra.titulo);
+  const cantidadImagenes = localizedList(obra.galeria).length + toArray(obra.galeriaProceso).length;
+  const icono = obra.mediaUrl ? ICON_VIDEO : (cantidadImagenes > 1 ? ICON_MULTIPLE : '');
+
+  const tile = document.createElement('button');
+  tile.type = 'button';
+  tile.className = 'gallery-tile';
+  tile.setAttribute('aria-label', titulo);
+  tile.innerHTML = `
+    <img src="${obra.thumbnail}" alt="${titulo}" loading="lazy">
+    ${icono}
+    <span class="gallery-overlay">
+      <span class="gallery-overlay-title">${titulo}</span>
+      <span class="gallery-overlay-type">${obra.etiqueta ? t(obra.etiqueta) : ''}</span>
+    </span>
+  `;
+  tile.addEventListener('click', () => {
+    const idx = listContext.findIndex((item) => item.id === obra.id);
+    openProjectModal(obra, listContext, idx >= 0 ? idx : 0);
+  });
+  return tile;
+}
+
+function renderGallery(filtro = currentGalleryFilter) {
+  if (!galleryGrid) return;
+  currentGalleryFilter = filtro;
+  const obras = getGalleryItems(filtro);
+  galleryGrid.innerHTML = '';
+
+  if (galleryCounter) {
+    galleryCounter.textContent = currentLang === 'es'
+      ? `${obras.length} ${obras.length === 1 ? 'obra' : 'obras'}`
+      : `${obras.length} ${obras.length === 1 ? 'piece' : 'pieces'}`;
+  }
+
+  if (obras.length === 0) {
+    const mensaje = currentLang === 'es'
+      ? 'Todavía no hay obras en esta categoría.'
+      : 'There are no pieces in this category yet.';
+    galleryGrid.innerHTML = `<p class="gallery-empty">${mensaje}</p>`;
+    return;
+  }
+
+  obras.forEach((obra) => galleryGrid.appendChild(createGalleryTile(obra, obras)));
+}
+
+bindCategoryButtons(galleryFilterBtns, '#gallery-filter-container', renderGallery);
+
+
+/* =========================================================
+   12. VENTANA DE PROYECTO (también se usa para abrir las obras de la galería)
    ========================================================= */
 
 // Galería con versiones: una imagen principal grande y debajo las demás en fila pequeña
@@ -952,7 +1021,7 @@ if (modal && modalBody) {
 
 
 /* =========================================================
-   12. EFECTOS
+   13. EFECTOS
    ========================================================= */
 
 // Demo Reel: se silencia al salir de pantalla y recupera el sonido si el usuario ya lo había activado
@@ -1029,13 +1098,14 @@ initScrollReveal();
 
 
 /* =========================================================
-   13. ARRANQUE Y CAMBIO DE IDIOMA
+   14. ARRANQUE Y CAMBIO DE IDIOMA
    ========================================================= */
 function renderAllViews() {
   applyStaticTranslations();
   populateAdvancedFilterOptions();
   renderFeaturedProjects(currentFeaturedFilter);
   renderAllProjects(currentAllFilter);
+  renderGallery();
   renderSkills();
   renderCvPage();
   renderCommissionsCarousel();

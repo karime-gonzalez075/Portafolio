@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title data-i18n="title_gallery">Galería | Patata Kali</title>
+  <link rel="stylesheet" href="css/styles.css?v=6" />
+  <link rel="stylesheet" href="css/modal.css?v=6" />
+  <link rel="stylesheet" href="css/galeria.css?v=6" />
+</head>
+<body>
+
+  <!-- Menú de navegación -->
+  <header class="navbar">
+    <a href="index.html" class="logo">Patata <span>Kali</span> <small class="logo-handle">@Karidream075</small></a>
+
+    <nav id="nav-menu">
+      <a href="about.html" data-i18n="nav_about">Sobre mí</a>
+      <a href="index.html#demo-reel" data-i18n="nav_reel">Demo Reel</a>
+      <a href="index.html#portfolio" data-i18n="nav_featured">Destacados</a>
+      <a href="proyectos.html" data-i18n="nav_projects">Proyectos</a>
+      <a href="galeria.html" class="active-link" data-i18n="nav_gallery">Galería</a>
+      <a href="comisiones.html" data-i18n="nav_commissions">Comisiones</a>
+      <a href="contacto.html" data-i18n="nav_contact">Contacto</a>
+      <a href="CV.html" data-i18n="nav_cv">CV</a>
+      <button type="button" class="lang-btn_Traducido" id="lang-toggle" aria-label="Cambiar idioma" data-i18n-aria="aria_lang">EN</button>
+    </nav>
+
+    <button type="button" class="menu-toggle" id="menu-toggle" aria-label="Abrir menú" data-i18n-aria="aria_menu" aria-expanded="false">☰</button>
+  </header>
+
+  <main class="section-container projects-page">
+    <div class="projects-card">
+      <div class="projects-header">
+        <h1 class="projects-title" data-i18n="nav_gallery">Galería</h1>
+        <!-- Contador de obras -->
+        <span class="projects-counter" id="gallery-counter">0 obras</span>
+      </div>
+
+      <!-- Filtros por tipo de obra -->
+      <div class="projects-toolbar">
+        <div class="projects-categories" id="gallery-filter-container">
+          <button type="button" class="filter-btn active" data-filter="all" data-i18n="gallery_all">Todo</button>
+          <button type="button" class="filter-btn" data-filter="ilustracion" data-i18n="gallery_illustrations">Ilustraciones</button>
+          <button type="button" class="filter-btn" data-filter="animacion" data-i18n="gallery_animations">Animaciones</button>
+        </div>
+      </div>
+
+      <!-- Cuadrícula de obras -->
+      <div class="gallery-grid" id="gallery-grid"></div>
+    </div>
+  </main>
+
+  <!-- Ventana modal con los proyectos -->
+  <div id="project-modal" class="modal hidden" role="dialog" aria-modal="true">
+    <div class="modal-content">
+      <button type="button" class="close-modal" id="close-modal" aria-label="Cerrar" data-i18n-aria="aria_close">&times;</button>
+      <div id="modal-body"></div>
+    </div>
+  </div>
+
+  <script src="js/traducciones.js?v=6"></script>
+  <script src="js/data.js?v=6"></script>
+  <script src="js/data_galeria.js?v=6"></script>
+  <script src="js/main.js?v=6"></script>
+</body>
+</html>

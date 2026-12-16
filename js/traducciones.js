@@ -9,6 +9,11 @@ const traducciones = {
     nav_commissions: "Comisiones",
     nav_contact: "Contacto",
     nav_cv: "CV",
+    nav_gallery: "Galería",
+    title_gallery: "Galería | Patata Kali",
+    gallery_all: "Todo",
+    gallery_illustrations: "Ilustraciones",
+    gallery_animations: "Animaciones",
     aria_lang: "Cambiar idioma",
     aria_menu: "Abrir menú",
     //Título de pestaña
@@ -26,8 +31,6 @@ const traducciones = {
     f_char_design: "Diseño de Personajes",
     f_3d_modeling: "Modelado 3D",
     f_games: "Videojuegos",
-    f_anim2d: "Animación 2D",
-    f_anim3d: "Animación 3D",
     socials_title: "Redes Sociales",
     programs_title: "Programas",
     ready_title: "¿Listo para empezar un nuevo proyecto?",
@@ -35,7 +38,7 @@ const traducciones = {
     btn_view_terms: "Ver Términos y Condiciones",
     aria_close: "Cerrar",
     //Título de pestaña
-    title_about: "Sobre mi uwu| patata Kali (@Karidream075)",
+    title_about: "Sobre mí uwu | patata Kali (@Karidream075)",
     //Sobre mí
     about_title: "Introducción ✦",
     about_p1: "¡Hallo! Soy Patata Kali, artista y diseñadora multimedia apasionada por la creación de contenido visual, creación de personajes, mundos, la construcción de historias y el desarrollo de videojuegos, áreas en las que combino mi visión artística con mis conocimientos técnicos.",
@@ -60,11 +63,10 @@ const traducciones = {
     //Proyectos
     af_title: "Filtrar proyectos",
     f_all: "Todos",
-    f_illustration: "Ilustración",
     f_3d_models: "Modelos 3D",
     aria_filters_region: "Filtros de proyectos",
-    af_sort: "Ordenar por fecha",
-    opt_top_rated:"Mejor calificado",
+    af_sort: "Ordenar por",
+    opt_top_rated: "Mejor calificado",
     opt_newest: "Más recientes",
     opt_oldest: "Más antiguos",
     af_tags: "Etiquetas",
@@ -112,14 +114,14 @@ const traducciones = {
     btn_submit_message: "Enviar Mensaje",
     side_title: "Redes y Perfiles",
     side_desc1: "Perfil artístico y comercial: <strong>Patata Kali</strong>.",
-    side_desc2: "También puedes revisar el Mi hoja de vida o las Tablas de comisiones.",
+    side_desc2: "También puedes revisar mi hoja de vida o las tablas de comisiones.",
     btn_view_cv: "Ver CV",
     btn_view_comm: "Ver Comisiones",
     //Título de pestaña
     title_cv: "CV | Estudios, Experiencia y Diplomados",
     //CV
     cv_role: "Técnico en diseño e integración multimedia",
-    cv_bio1: "Estudiante de decimo semestre de ingeniería en multimedia, de la Universidad Militar Nueva Granada. Me caracterizo por mi creatividad, atención al detalle, adaptabilidad y aprendizaje continuo. Disfruto dar vida a personajes, mundos y narrativas, explorando la conexión entre el diseño visual y la interactividad.",
+    cv_bio1: "Estudiante de décimo semestre de ingeniería en multimedia, de la Universidad Militar Nueva Granada. Me caracterizo por mi creatividad, atención al detalle, adaptabilidad y aprendizaje continuo. Disfruto dar vida a personajes, mundos y narrativas, explorando la conexión entre el diseño visual y la interactividad.",
     cv_bio2: "También cuento con experiencia realizando comisiones y proyectos independientes, lo que me ha permitido desarrollar habilidades de comunicación, organización y adaptación a diferentes estilos y necesidades creativas.",
     btn_save_pdf: "Guardar PDF",
     btn_contact: "Contactar",
@@ -132,7 +134,6 @@ const traducciones = {
     msg_sending: "Enviando mensaje...",
     msg_endpoint_error: "No se pudo enviar el mensaje. Inténtalo de nuevo en unos minutos o escríbeme por mis redes.",
     subject_art_commission: "Comisión de Arte",
-    subject_commission: "Comisión",
     terms_required: "Debes leer y aceptar los Términos y Condiciones para enviar tu mensaje.",
     //Proyectos y filtros
     btn_project_link: "Link del proyecto",
@@ -190,7 +191,7 @@ const traducciones = {
     <h4>Revisiones y cambios</h4>
     <ul>
       <li>
-        Se incluyen un máximo de <strong>2 a 3 rondas de revisiones gratuitas</strong> de correcciones por
+        Se incluye un máximo de <strong>2 a 3 rondas de revisiones gratuitas</strong> de correcciones por
         etapas clave (como boceto/composición, color base antes de iniciar el renderizado o
         <em>rigging</em>/animación). Al finalizar solo se aceptarán cambios menores.
       </li>
@@ -242,7 +243,7 @@ const traducciones = {
         utilizará para monetizar, se cobrará la tarifa correspondiente.
       </li>
       <li>
-        <strong>Uso <em>streaming</em>:</strong> Recargo de entre el <strong>50 % extra</strong> sobre el valor
+        <strong>Uso <em>streaming</em>:</strong> Recargo del <strong>50 % extra</strong> sobre el valor
         base para derechos de uso en transmisiones y creación de contenido en canales (modelos VTuber,
         emotes, alertas).
       </li>
@@ -283,6 +284,11 @@ const traducciones = {
     nav_commissions: "Commissions",
     nav_contact: "Contact",
     nav_cv: "CV",
+    nav_gallery: "Gallery",
+    title_gallery: "Gallery | Patata Kali",
+    gallery_all: "All",
+    gallery_illustrations: "Illustrations",
+    gallery_animations: "Animations",
     aria_lang: "Change language",
     aria_menu: "Open menu",
     //Título de pestaña
@@ -300,8 +306,6 @@ const traducciones = {
     f_char_design: "Character Design",
     f_3d_modeling: "3D Modeling",
     f_games: "Video Games",
-    f_anim2d: "2D Animation",
-    f_anim3d: "3D Animation",
     socials_title: "Social Media",
     programs_title: "Software",
     ready_title: "Ready to start a new project?",
@@ -334,11 +338,10 @@ const traducciones = {
     //Proyectos
     af_title: "Filter projects",
     f_all: "All",
-    f_illustration: "Illustration",
     f_3d_models: "3D Models",
     aria_filters_region: "Project filters",
-    af_sort: "Sort by date",
-    opt_top_rated:"Top Rated",
+    af_sort: "Sort by",
+    opt_top_rated: "Top Rated",
     opt_newest: "Newest first",
     opt_oldest: "Oldest first",
     af_tags: "Tags",
@@ -406,7 +409,6 @@ const traducciones = {
     msg_sending: "Sending message...",
     msg_endpoint_error: "The message could not be sent. Please try again in a few minutes or reach out through my social media.",
     subject_art_commission: "Art Commission",
-    subject_commission: "Commission",
     terms_required: "You must read and accept the Terms and Conditions to send your message.",
     //Proyectos y filtros
     btn_project_link: "Project link",

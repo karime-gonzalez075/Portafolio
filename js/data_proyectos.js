@@ -527,51 +527,7 @@ const proyectos = [
           "a functional three-dimensional model."
     }
   },
-
-  {
-    id: 11,
-    puntaje: 9,
-    categoria: "character-illustration",
-    etiqueta: { es: "Personaje ilustrado", en: "Character Illustration" },
-
-    titulo: { es: "Ilustración Janus Cat", en: "Illustration Janus Cat" },
-    fecha: { es: "Trabajado en Noviembre 2026", en: "Worked on in November 2026" },
-    fechaISO: "2026-11",
-    programas: { es: ["Clip Studio Paint"], en: ["Clip Studio Paint"] },
-    thumbnail: "assets/img/Ilustraciones/Janus Cat/Janus cat.jpg",
-
-    galeria: [
-      "assets/img/Ilustraciones/Janus Cat/Janus cat.jpg",
-      "assets/img/Ilustraciones/Janus Cat/Janus cat_silueta.jpg",
-      "assets/img/Ilustraciones/Janus Cat/Janus cat_Blackwhite.jpg",
-      "assets/img/Ilustraciones/Janus Cat/Janus cat_lineart.jpg"
-    ],
-    versiones: true,
-
-    resumen: {
-      es: "Ilustración digital de un gato de dos cabezas, explorando nuevos estilos y modelos",
-      en: "Digital illustration of a two-headed cat, exploring new styles and designs"
-    },
-    tipoContenido: "galeria",
-    chips: {
-      es: ["Ilustración"],
-      en: ["Illustration"]
-    },
-    detalles: {
-      es: "Esta ilustración nació a partir de un pedido bonus dejado en los comentarios de Tumblr, donde un usuario pidió ver cómo se vería " +
-          "un gato de dos cabezas (Janus Cat) dibujado en mi estilo.\n\n" +
-          "Funcionó como medio para explorar distintas elecciones del diseño y modelo de lo típico, donde se terminó desarrollando diferentes " +
-          "acabados, como lo sería la versión blanco y negro, siluetas en colores y colores sólidos con lineart.",
-
-      en: "This illustration came about as a result of a bonus request left in the comments on Tumblr, where a user asked to see what a " +
-          "two-headed cat (Janus Cat) would look like drawn in my style.\n\n" +
-          "It served as a way to explore different design and stylistic choices within the typical framework, which led to the development of " +
-          "various finishes, such as the black-and-white version, coloured silhouettes and solid colours with line art."
-    }
-  },
-];
-
-
+]
 /*
 PROYECTOS DESACTIVADOS (para volver a usarlos, pásalos arriba dentro de la lista y cámbiales el id)
 
