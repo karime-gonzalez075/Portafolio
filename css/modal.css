@@ -140,6 +140,11 @@ body.modal-open {
   border-radius: 10px;
 }
 
+/* Un solo video o una sola imagen: se centra en la columna en vez de quedar arriba */
+.modal-gallery-col.modal-media-solo > * {
+  margin-block: auto;
+}
+
 /* Galería con versiones: imagen principal y miniaturas debajo */
 .modal-versions {
   display: flex;

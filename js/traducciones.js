@@ -14,6 +14,7 @@ const traducciones = {
     gallery_all: "Todo",
     gallery_illustrations: "Ilustraciones",
     gallery_animations: "Animaciones",
+    gallery_filter_title: "Filtrar galería",
     aria_lang: "Cambiar idioma",
     aria_menu: "Abrir menú",
     //Título de pestaña
@@ -28,9 +29,6 @@ const traducciones = {
     btn_explore_all: "Explorar todos los proyectos",
     aria_filter_featured: "Filtrar destacados por categoría",
     f_top3: "Top 3",
-    f_char_design: "Diseño de Personajes",
-    f_3d_modeling: "Modelado 3D",
-    f_games: "Videojuegos",
     socials_title: "Redes Sociales",
     programs_title: "Programas",
     ready_title: "¿Listo para empezar un nuevo proyecto?",
@@ -63,7 +61,6 @@ const traducciones = {
     //Proyectos
     af_title: "Filtrar proyectos",
     f_all: "Todos",
-    f_3d_models: "Modelos 3D",
     aria_filters_region: "Filtros de proyectos",
     af_sort: "Ordenar por",
     opt_top_rated: "Mejor calificado",
@@ -137,7 +134,7 @@ const traducciones = {
     terms_required: "Debes leer y aceptar los Términos y Condiciones para enviar tu mensaje.",
     //Proyectos y filtros
     btn_project_link: "Link del proyecto",
-    opt_all_tags: "Todos los chips",
+    opt_all_tags: "Todas las etiquetas",
     opt_all_tools: "Todos los programas",
     //Ventana de términos y condiciones
     terms_modal_title: "TÉRMINOS Y CONDICIONES",
@@ -289,6 +286,7 @@ const traducciones = {
     gallery_all: "All",
     gallery_illustrations: "Illustrations",
     gallery_animations: "Animations",
+    gallery_filter_title: "Filter gallery",
     aria_lang: "Change language",
     aria_menu: "Open menu",
     //Título de pestaña
@@ -303,9 +301,6 @@ const traducciones = {
     btn_explore_all: "Explore all projects",
     aria_filter_featured: "Filter featured projects by category",
     f_top3: "Top 3",
-    f_char_design: "Character Design",
-    f_3d_modeling: "3D Modeling",
-    f_games: "Video Games",
     socials_title: "Social Media",
     programs_title: "Software",
     ready_title: "Ready to start a new project?",
@@ -338,7 +333,6 @@ const traducciones = {
     //Proyectos
     af_title: "Filter projects",
     f_all: "All",
-    f_3d_models: "3D Models",
     aria_filters_region: "Project filters",
     af_sort: "Sort by",
     opt_top_rated: "Top Rated",

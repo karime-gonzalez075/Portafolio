@@ -7,15 +7,15 @@ const $ = (id) => document.getElementById(id);
 const featuredGrid = $('featured-grid');
 const allProjectsGrid = $('all-projects-grid');
 const allProjectsCounter = $('all-projects-counter');
-const featuredFilterBtns = document.querySelectorAll('#featured-filter-container .filter-btn');
-const allFilterBtns = document.querySelectorAll('#all-filter-container .filter-btn');
+const featuredFilterContainer = $('featured-filter-container');
+const allFilterContainer = $('all-filter-container');
 
 // Galería (ilustraciones y animaciones)
 const galleryGrid = $('gallery-grid');
 const galleryCounter = $('gallery-counter');
-const galleryFilterBtns = document.querySelectorAll('#gallery-filter-container .filter-btn');
+const galleryFilterContainer = $('gallery-filter-container');
 
-// Botón y panel de filtros (existen en Inicio y en Proyectos)
+// Botón y panel de filtros (Inicio, Proyectos y Galería)
 const advancedFilterToggle = $('advanced-filter-toggle');
 const advancedFilterPanel = $('advanced-filter-panel');
 const activeAdvancedCount = $('active-advanced-count');
@@ -69,7 +69,9 @@ let currentLang = TRADUCCIONES_ACTIVAS ? (localStorage.getItem('portfolioLang') 
 let currentFeaturedFilter = 'general';
 let currentAllFilter = 'all';
 let currentGalleryFilter = 'all';
-let currentDateSort = 'score'; // 'score' = mejor calificado primero, 'desc' = más reciente, 'asc' = más antiguo
+// Orden por defecto: los proyectos por calificación y la galería por fecha (más reciente primero)
+const DEFAULT_SORT = galleryGrid ? 'desc' : 'score';
+let currentDateSort = DEFAULT_SORT; // 'score' = mejor calificado primero, 'desc' = más reciente, 'asc' = más antiguo
 let currentChipFilter = 'all';
 let currentToolFilter = 'all';
 let currentCarouselIndex = 0;
@@ -120,6 +122,12 @@ function imgAttrs(value) {
   const original = typeof value === 'object' && value !== null ? value.es : src;
   const fallback = src !== original ? ` onerror="this.onerror=null;this.src='${original}'"` : '';
   return `src="${src}"${fallback}`;
+}
+
+// Lo que filtra el embudo: las obras en la Galería y los proyectos en el resto de páginas
+function filterableItems() {
+  if (galleryGrid) return typeof obrasGaleria !== 'undefined' ? obrasGaleria : [];
+  return typeof proyectos !== 'undefined' ? proyectos : [];
 }
 
 function matchesCategory(p, filtro) {
@@ -467,6 +475,96 @@ if (commCarouselNext) {
   });
 }
 
+// Imagen ampliada: se abre desde el carrusel de comisiones y permite pasar a las demás con las flechas
+const lightbox = { el: null, items: [], index: 0, onChange: null };
+
+function showLightboxImage(index) {
+  const total = lightbox.items.length;
+  lightbox.index = ((index % total) + total) % total;
+  const { src, alt } = lightbox.items[lightbox.index];
+  const img = lightbox.el.querySelector('.lightbox-img');
+  img.src = src;
+  img.alt = alt;
+  if (lightbox.onChange) lightbox.onChange(lightbox.index);
+}
+
+function closeLightbox() {
+  if (!lightbox.el || lightbox.el.classList.contains('hidden')) return false;
+  lightbox.el.classList.add('hidden');
+  lightbox.el.querySelector('.lightbox-img').removeAttribute('src');
+  document.body.style.overflow = '';
+  return true;
+}
+
+function ensureLightbox() {
+  if (lightbox.el) return;
+  const el = document.createElement('div');
+  el.id = 'image-lightbox';
+  el.className = 'lightbox hidden';
+  el.setAttribute('role', 'dialog');
+  el.setAttribute('aria-modal', 'true');
+  el.innerHTML = `
+    <button type="button" class="lightbox-close">✕</button>
+    <button type="button" class="lightbox-nav lightbox-prev">&lsaquo;</button>
+    <img class="lightbox-img" alt="">
+    <button type="button" class="lightbox-nav lightbox-next">&rsaquo;</button>
+  `;
+  document.body.appendChild(el);
+  lightbox.el = el;
+
+  // Las flechas pasan de imagen; cualquier otro clic (fondo, imagen o X) cierra
+  el.addEventListener('click', (e) => {
+    if (e.target.closest('.lightbox-prev')) return showLightboxImage(lightbox.index - 1);
+    if (e.target.closest('.lightbox-next')) return showLightboxImage(lightbox.index + 1);
+    closeLightbox();
+  });
+
+  document.addEventListener('keydown', (e) => {
+    if (el.classList.contains('hidden') || lightbox.items.length < 2) return;
+    if (e.key === 'ArrowLeft') showLightboxImage(lightbox.index - 1);
+    if (e.key === 'ArrowRight') showLightboxImage(lightbox.index + 1);
+  });
+
+  escapeHandlers.push(closeLightbox);
+}
+
+// items: [{ src, alt }]; onChange(index) se llama al cambiar de imagen
+function openLightbox(items, index, onChange) {
+  if (!items.length) return;
+  ensureLightbox();
+  lightbox.items = items;
+  lightbox.onChange = onChange || null;
+
+  lightbox.el.querySelector('.lightbox-close').setAttribute('aria-label', t('aria_close'));
+  lightbox.el.querySelector('.lightbox-prev').setAttribute('aria-label', t('aria_carousel_prev'));
+  lightbox.el.querySelector('.lightbox-next').setAttribute('aria-label', t('aria_carousel_next'));
+  lightbox.el.querySelectorAll('.lightbox-nav').forEach((btn) => { btn.hidden = items.length < 2; });
+
+  lightbox.el.classList.remove('hidden');
+  document.body.style.overflow = 'hidden';
+  showLightboxImage(index);
+}
+
+// Clic en la imagen central: se amplía. Clic en una vecina: pasa a ser la central
+if (commCarouselTrack) {
+  commCarouselTrack.addEventListener('click', (e) => {
+    const slide = e.target.closest('.carousel-slide');
+    if (!slide || typeof ejemplosComisiones === 'undefined') return;
+    const idx = Number(slide.dataset.realIndex);
+
+    if (slide.classList.contains('is-active')) {
+      const items = ejemplosComisiones.map((item) => ({ src: t(item.imagen), alt: t(item.titulo) }));
+      openLightbox(items, idx, (i) => {
+        currentCarouselIndex = i;
+        updateCarouselPosition();
+      });
+    } else {
+      currentCarouselIndex = idx;
+      updateCarouselPosition();
+    }
+  });
+}
+
 
 /* =========================================================
    9. CV, HABILIDADES, PRECIOS Y PERFILES
@@ -657,11 +755,12 @@ function renderFeaturedProjects(filtro = currentFeaturedFilter) {
 
 // Llena los selectores de etiquetas y programas con lo que existe en los proyectos
 function populateAdvancedFilterOptions() {
-  if (typeof proyectos === 'undefined') return;
+  const items = filterableItems();
+  if (items.length === 0) return;
 
   const chipsSet = new Set();
   const toolsSet = new Set();
-  proyectos.forEach((p) => {
+  items.forEach((p) => {
     getProjectChips(p).forEach((chip) => chipsSet.add(chip));
     getProjectTools(p).forEach((tool) => toolsSet.add(tool));
   });
@@ -684,20 +783,33 @@ function updateAdvancedBadge() {
   const activos = [
     currentChipFilter !== 'all',
     currentToolFilter !== 'all',
-    currentDateSort !== 'score'
+    currentDateSort !== DEFAULT_SORT
   ].filter(Boolean).length;
 
   activeAdvancedCount.textContent = String(activos);
   activeAdvancedCount.classList.toggle('hidden', activos === 0);
 }
 
-function sortProjects(lista) {
+// Orden elegido en el embudo; si dos fechas empatan se respeta el orden por id (así una serie queda en orden)
+function sortItems(lista) {
   return lista.sort((a, b) => {
     if (currentDateSort === 'score') return compareByScore(a, b);
     const diff = getProjectTimestamp(a) - getProjectTimestamp(b);
     if (diff !== 0) return currentDateSort === 'asc' ? diff : -diff;
-    return currentDateSort === 'asc' ? a.id - b.id : b.id - a.id;
+    return a.id - b.id;
   });
+}
+
+// Etiqueta y programa elegidos en el embudo
+function applyAdvancedFilters(lista) {
+  let resultado = lista;
+  if (currentChipFilter !== 'all') {
+    resultado = resultado.filter((p) => getProjectChips(p).includes(currentChipFilter));
+  }
+  if (currentToolFilter !== 'all') {
+    resultado = resultado.filter((p) => getProjectTools(p).includes(currentToolFilter));
+  }
+  return resultado;
 }
 
 function renderAllProjects(filtro = currentAllFilter) {
@@ -709,14 +821,7 @@ function renderAllProjects(filtro = currentAllFilter) {
     ? [...proyectos]
     : proyectos.filter((p) => matchesCategory(p, filtro));
 
-  if (currentChipFilter !== 'all') {
-    filtrados = filtrados.filter((p) => getProjectChips(p).includes(currentChipFilter));
-  }
-  if (currentToolFilter !== 'all') {
-    filtrados = filtrados.filter((p) => getProjectTools(p).includes(currentToolFilter));
-  }
-
-  sortProjects(filtrados);
+  filtrados = sortItems(applyAdvancedFilters(filtrados));
   updateAdvancedBadge();
 
   if (allProjectsCounter) {
@@ -737,26 +842,51 @@ function renderAllProjects(filtro = currentAllFilter) {
   filtrados.forEach((proyecto) => allProjectsGrid.appendChild(createProjectCard(proyecto, filtrados)));
 }
 
-// Botones de categoría (uno activo a la vez)
-function bindCategoryButtons(buttons, containerSelector, render) {
-  buttons.forEach((btn) => {
-    btn.addEventListener('click', () => {
-      const activo = document.querySelector(`${containerSelector} .filter-btn.active`);
-      if (activo) activo.classList.remove('active');
-      btn.classList.add('active');
-      render(btn.dataset.filter);
-    });
+// Botones de categoría: el primero ("Todos" o "Top 3") y una categoría de categoriasProyectos
+// por cada una que tenga al menos un proyecto. Devuelve el filtro que queda activo.
+function renderCategoryButtons(container, primeraClave, primerValor, actual) {
+  if (!container || typeof proyectos === 'undefined') return actual;
+
+  const categorias = (typeof categoriasProyectos !== 'undefined' ? categoriasProyectos : [])
+    .filter((c) => proyectos.some((p) => matchesCategory(p, c.id)));
+  const botones = [
+    { value: primerValor, label: t(primeraClave) },
+    ...categorias.map((c) => ({ value: c.id, label: t(c.nombre) }))
+  ];
+  const activo = botones.some((b) => b.value === actual) ? actual : primerValor;
+
+  container.innerHTML = botones.map((b) => `
+    <button type="button" class="filter-btn ${b.value === activo ? 'active' : ''}" data-filter="${b.value}">${b.label}</button>
+  `).join('');
+  return activo;
+}
+
+// Clic en un botón de categoría (uno activo a la vez)
+function bindCategoryContainer(container, render) {
+  if (!container) return;
+  container.addEventListener('click', (e) => {
+    const btn = e.target.closest('.filter-btn');
+    if (!btn) return;
+    container.querySelectorAll('.filter-btn.active').forEach((b) => b.classList.remove('active'));
+    btn.classList.add('active');
+    render(btn.dataset.filter);
   });
 }
-bindCategoryButtons(featuredFilterBtns, '#featured-filter-container', renderFeaturedProjects);
-bindCategoryButtons(allFilterBtns, '#all-filter-container', renderAllProjects);
+bindCategoryContainer(featuredFilterContainer, renderFeaturedProjects);
+bindCategoryContainer(allFilterContainer, renderAllProjects);
+
+// Vuelve a dibujar la lista de la página con los filtros actuales
+function renderFilteredLists() {
+  renderAllProjects(currentAllFilter);
+  renderGallery(currentGalleryFilter);
+}
 
 // Selectores de orden, etiqueta y programa
 function bindSelect(select, onChange) {
   if (!select) return;
   select.addEventListener('change', () => {
     onChange(select.value);
-    renderAllProjects(currentAllFilter);
+    renderFilteredLists();
   });
 }
 bindSelect(sortDateSelect, (v) => { currentDateSort = v; });
@@ -765,15 +895,15 @@ bindSelect(filterToolSelect, (v) => { currentToolFilter = v; });
 
 if (resetAdvancedFiltersBtn) {
   resetAdvancedFiltersBtn.addEventListener('click', () => {
-    currentDateSort = 'score';
+    currentDateSort = DEFAULT_SORT;
     currentChipFilter = 'all';
     currentToolFilter = 'all';
     populateAdvancedFilterOptions();
-    renderAllProjects(currentAllFilter);
+    renderFilteredLists();
   });
 }
 
-// Panel del embudo (Inicio y Proyectos): se abre con el botón y se cierra al elegir, al hacer clic fuera o con Escape
+// Panel del embudo (Inicio, Proyectos y Galería): se abre con el botón y se cierra al elegir, al hacer clic fuera o con Escape
 function initFilterPanel() {
   if (!advancedFilterToggle || !advancedFilterPanel) return;
 
@@ -793,7 +923,9 @@ function initFilterPanel() {
     cerrar();
   });
 
-  advancedFilterPanel.querySelectorAll('.filter-btn').forEach((btn) => btn.addEventListener('click', cerrar));
+  advancedFilterPanel.addEventListener('click', (e) => {
+    if (e.target.closest('.filter-btn')) cerrar();
+  });
 
   escapeHandlers.push(() => {
     if (advancedFilterPanel.classList.contains('hidden')) return false;
@@ -811,11 +943,11 @@ initFilterPanel();
 const ICON_VIDEO = '<svg class="gallery-badge" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>';
 const ICON_MULTIPLE = '<svg class="gallery-badge" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="7" width="13" height="13" rx="2"/><path d="M8 3h11a2 2 0 0 1 2 2v11h-2V5H8z"/></svg>';
 
-// Las obras más recientes primero
+// Obras del tipo elegido, con los filtros y el orden del embudo
 function getGalleryItems(filtro) {
   if (typeof obrasGaleria === 'undefined') return [];
   const lista = filtro === 'all' ? [...obrasGaleria] : obrasGaleria.filter((o) => o.tipo === filtro);
-  return lista.sort((a, b) => (b.fechaISO || '').localeCompare(a.fechaISO || '') || a.id - b.id);
+  return sortItems(applyAdvancedFilters(lista));
 }
 
 function createGalleryTile(obra, listContext) {
@@ -847,6 +979,7 @@ function renderGallery(filtro = currentGalleryFilter) {
   currentGalleryFilter = filtro;
   const obras = getGalleryItems(filtro);
   galleryGrid.innerHTML = '';
+  updateAdvancedBadge();
 
   if (galleryCounter) {
     galleryCounter.textContent = currentLang === 'es'
@@ -856,8 +989,8 @@ function renderGallery(filtro = currentGalleryFilter) {
 
   if (obras.length === 0) {
     const mensaje = currentLang === 'es'
-      ? 'Todavía no hay obras en esta categoría.'
-      : 'There are no pieces in this category yet.';
+      ? 'No hay obras con estos filtros. Prueba quitando alguno.'
+      : 'No pieces match these filters. Try removing one.';
     galleryGrid.innerHTML = `<p class="gallery-empty">${mensaje}</p>`;
     return;
   }
@@ -865,7 +998,7 @@ function renderGallery(filtro = currentGalleryFilter) {
   obras.forEach((obra) => galleryGrid.appendChild(createGalleryTile(obra, obras)));
 }
 
-bindCategoryButtons(galleryFilterBtns, '#gallery-filter-container', renderGallery);
+bindCategoryContainer(galleryFilterContainer, renderGallery);
 
 
 /* =========================================================
@@ -920,6 +1053,8 @@ function buildMediaGallery(p, title) {
   ].filter(Boolean);
   if (imgs.length === 0 && !videoSrc) imgs = [p.thumbnail];
 
+  // Con un solo elemento (un video o una imagen) se centra en la columna en vez de quedar arriba
+  const solo = videoSrc ? imgs.length === 0 : imgs.length === 1;
   const conVersiones = Boolean(p.versiones) && imgs.length > 1;
   activeVersionImgs = conVersiones ? imgs : null;
 
@@ -928,7 +1063,7 @@ function buildMediaGallery(p, title) {
     : imgs.map((src) => `<img ${imgAttrs(src)} alt="${title}" loading="lazy">`).join('');
 
   return {
-    className: `modal-gallery-col ${videoSrc ? 'modal-video-col' : ''}`,
+    className: `modal-gallery-col ${videoSrc ? 'modal-video-col' : ''} ${solo ? 'modal-media-solo' : ''}`,
     html: trailerHTML + galleryHTML
   };
 }
@@ -1102,6 +1237,8 @@ initScrollReveal();
    ========================================================= */
 function renderAllViews() {
   applyStaticTranslations();
+  currentFeaturedFilter = renderCategoryButtons(featuredFilterContainer, 'f_top3', 'general', currentFeaturedFilter);
+  currentAllFilter = renderCategoryButtons(allFilterContainer, 'f_all', 'all', currentAllFilter);
   populateAdvancedFilterOptions();
   renderFeaturedProjects(currentFeaturedFilter);
   renderAllProjects(currentAllFilter);
