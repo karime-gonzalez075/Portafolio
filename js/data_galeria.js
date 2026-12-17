@@ -45,8 +45,8 @@ const obrasGaleria = [
 
     tipoContenido: "animacion",
     chips: {
-      es: ["Animación", "Animación en papel", "Cuadro a cuadro"],
-      en: ["Animation", "Paper animation", "Frame by frame"]
+      es: ["Animación en papel", "Cuadro a cuadro"],
+      en: ["Paper animation", "Frame by frame"]
     },
     detalles: {
       es: "<strong>✦ Sinopsis: </strong>\n" +
@@ -86,8 +86,8 @@ const obrasGaleria = [
 
     tipoContenido: "animacion",
     chips: {
-      es: ["Animación", "Animación en papel", "Cuadro a cuadro"],
-      en: ["Animation", "Paper animation", "Frame by frame"]
+      es: ["Animación en papel", "Cuadro a cuadro"],
+      en: ["Paper animation", "Frame by frame"]
     },
     detalles: {
       es: "<strong>✦ Sinopsis:</strong>\n" +
@@ -127,8 +127,8 @@ const obrasGaleria = [
 
     tipoContenido: "animacion",
     chips: {
-      es: ["Animación", "Animación en papel", "Cuadro a cuadro"],
-      en: ["Animation", "Paper animation", "Frame by frame"]
+      es: ["Animación en papel", "Cuadro a cuadro"],
+      en: ["Paper animation", "Frame by frame"]
     },
     detalles: {
       es: "<strong>✦ Sinopsis:</strong>\n" +
@@ -168,8 +168,8 @@ const obrasGaleria = [
 
     tipoContenido: "animacion",
     chips: {
-      es: ["Animación", "Animación en papel", "Cuadro a cuadro"],
-      en: ["Animation", "Paper animation", "Frame by frame"]
+      es: ["Animación en papel", "Cuadro a cuadro"],
+      en: ["Paper animation", "Frame by frame"]
     },
     detalles: {
       es: "Corto de animación tradicional 2D centrado en una acrobacia sobre azoteas, desarrollado como continuación de una " +
@@ -211,8 +211,8 @@ const obrasGaleria = [
 
     tipoContenido: "animacion",
     chips: {
-      es: ["Animación", "Animación en papel", "Cuadro a cuadro"],
-      en: ["Animation", "Paper animation", "Frame by frame"]
+      es: ["Animación en papel", "Cuadro a cuadro"],
+      en: ["Paper animation", "Frame by frame"]
     },
     detalles: {
       es: "Corto independiente de animación tradicional 2D centrado en la caída de una gota de lluvia desde la rama " +
@@ -261,8 +261,8 @@ const obrasGaleria = [
     },
     tipoContenido: "galeria",
     chips: {
-      es: ["Ilustración"],
-      en: ["Illustration"]
+      es: ["Criaturas y Monstruos"],
+      en: ["Creature & Monsters"]
     },
     detalles: {
       es: "Esta ilustración nació a partir de un pedido bonus dejado en los comentarios de Tumblr, donde un usuario pidió ver cómo se vería " +
@@ -295,28 +295,22 @@ const obrasGaleria = [
     versiones: false,
 
     resumen: {
-      es: "Ilustración digital de un gato de dos cabezas, explorando nuevos estilos y modelos",
-      en: "Digital illustration of a two-headed cat, exploring new styles and designs"
+      es: "Ilustración digital del personaje de Jujutso no kaiser",
+      en: "Digital illustration of charater of jujutso no kaiser"
     },
     tipoContenido: "galeria",
     chips: {
-      es: ["Ilustración", "FanArt"],
-      en: ["Illustration", "FanArt"]
+      es: ["FanArt"],
+      en: ["FanArt"]
     },
     detalles: {
-      es: "Esta ilustración nació a partir de un pedido bonus dejado en los comentarios de Tumblr, donde un usuario pidió ver cómo se vería " +
-          "un gato de dos cabezas (Janus Cat) dibujado en mi estilo.\n\n" +
-          "Funcionó como medio para explorar distintas elecciones del diseño y modelo de lo típico, donde se terminó desarrollando diferentes " +
-          "acabados, como lo sería la versión blanco y negro, siluetas en colores y colores sólidos con lineart.",
+      es: "",
 
-      en: "This illustration came about as a result of a bonus request left in the comments on Tumblr, where a user asked to see what a " +
-          "two-headed cat (Janus Cat) would look like drawn in my style.\n\n" +
-          "It served as a way to explore different design and stylistic choices within the typical framework, which led to the development of " +
-          "various finishes, such as the black-and-white version, coloured silhouettes and solid colours with line art."
+      en: ""
     }
   },
-    {
-  id: 7,
+  {
+  id: 8,
     tipo: "ilustracion",
     etiqueta: { es: "Ilustración", en: "Illustration" },
 
@@ -334,25 +328,50 @@ const obrasGaleria = [
     versiones: true,
 
     resumen: {
-      es: "Ilustración digital de un gato de dos cabezas, explorando nuevos estilos y modelos",
-      en: "Digital illustration of a two-headed cat, exploring new styles and designs"
+      es: "Ilustración digital de",
+      en: "Digital illustration "
     },
     tipoContenido: "galeria",
     chips: {
-      es: ["Ilustración", "FanArt"],
-      en: ["Illustration", "FanArt"]
+      es: ["FanArt", "Diseños de Personajes"],
+      en: ["FanArt", "Character Design"]
     },
     detalles: {
-      es: "Esta ilustración nació a partir de un pedido bonus dejado en los comentarios de Tumblr, donde un usuario pidió ver cómo se vería " +
-          "un gato de dos cabezas (Janus Cat) dibujado en mi estilo.\n\n" +
-          "Funcionó como medio para explorar distintas elecciones del diseño y modelo de lo típico, donde se terminó desarrollando diferentes " +
-          "acabados, como lo sería la versión blanco y negro, siluetas en colores y colores sólidos con lineart.",
+      es: "",
 
-      en: "This illustration came about as a result of a bonus request left in the comments on Tumblr, where a user asked to see what a " +
-          "two-headed cat (Janus Cat) would look like drawn in my style.\n\n" +
-          "It served as a way to explore different design and stylistic choices within the typical framework, which led to the development of " +
-          "various finishes, such as the black-and-white version, coloured silhouettes and solid colours with line art."
+      en: ""
+    }
+  },
+  {
+
+    id: 9,
+    tipo: "ilustracion",
+    etiqueta: { es: "Ilustración", en: "Illustration" },
+
+    titulo: { es: "Vela Assets2D", en: "Vela Assets2D" },
+    fecha: { es: "Trabajado en Noviembre 2026", en: "Worked on in November 2026" },
+    fechaISO: "2026-11",
+    programas: { es: ["Clip Studio Paint"], en: ["Clip Studio Paint"] },
+    thumbnail: "assets/img/Ilustraciones/Vela.png",
+
+    galeria: [
+      "assets/img/Ilustraciones/Vela.png",
+    ],
+    versiones: true,
+
+    resumen: {
+      es: "",
+      en: ""
+    },
+    tipoContenido: "galeria",
+    chips: {
+      es: ["Asset2D"],
+      en: ["Asset2D"]
+    },
+    detalles: {
+      es: "",
+
+      en: ""
     }
   }
-
 ];
